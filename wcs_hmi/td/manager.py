@@ -567,6 +567,9 @@ class TdManager(QObject):
         self.history.append(
             {"event": "ACCEPTED", "target_id": target_id, "target_timestamp": latest.timestamp, "at": self._clock()}
         )
+        self._accepted_positions[target_id] = (request.pan_deg, request.tilt_deg)
+        if len(self._accepted_positions) > 1000:
+            self._accepted_positions.pop(next(iter(self._accepted_positions)))
         self._suppress(target_id)
         self._review = None
         self._move = {
@@ -628,9 +631,6 @@ class TdManager(QObject):
             fb = None
         if fb is not None and fb.valid and fb.pan_deg is not None and fb.tilt_deg is not None:
             if abs(float(fb.pan_deg) - move["pan"]) <= tol and abs(float(fb.tilt_deg) - move["tilt"]) <= tol:
-                self._accepted_positions[move["target_id"]] = (move["pan"], move["tilt"])
-                if len(self._accepted_positions) > 1000:
-                    self._accepted_positions.pop(next(iter(self._accepted_positions)))
                 self._suppressed.pop(move["target_id"], None)
                 self._move = None
                 self._message("INFO", f"TD drive arrived at target {move['target_id']}")
@@ -639,7 +639,13 @@ class TdManager(QObject):
                 return
         if self._mono() >= float(move["deadline"]):
             self._move = None
-            self._message("WARN", f"TD move timeout for target {move['target_id']}; monitoring resumed")
+            actual = (
+                f"PAN {fb.pan_deg:+.2f} TILT {fb.tilt_deg:+.2f}"
+                if fb is not None and fb.pan_deg is not None and fb.tilt_deg is not None else "unavailable"
+            )
+            valid = bool(fb is not None and fb.valid)
+            self._message("WARN", f"TD move timeout for target {move['target_id']}; "
+                          f"feedback valid={valid} actual={actual}; monitoring resumed")
             self._set_state(TdState.MONITORING)
             self._schedule_selection()
 

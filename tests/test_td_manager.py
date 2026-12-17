@@ -114,7 +114,10 @@ def test_move_timeout_releases_drive_busy():
     assert manager.state is TdState.MONITORING
     clock.advance(0.1)
     feed(manager, clock, {"target_id": "A", "range": 1000, "bearing": 20, "elevation_angle": 10})
-    assert manager.run_selection() is not None  # no arrival: the same position remains eligible
+    assert manager.run_selection() is None  # accepted position stays handled even on timeout
+    clock.advance(0.1)
+    feed(manager, clock, {"target_id": "A", "range": 1000, "bearing": 21, "elevation_angle": 10})
+    assert manager.run_selection() is not None
 
 
 def test_accepted_position_stays_hidden_until_target_moves():
@@ -156,6 +159,27 @@ def test_changed_position_can_be_reviewed_immediately_after_arrival():
     clock.advance(0.1)
     feed(manager, clock, {"target_id": "A", "range": 1000, "bearing": 21, "elevation_angle": 10})
     assert manager.run_selection() is not None  # does not wait for target_suppress_s
+
+
+def test_accepted_position_does_not_repeat_after_timeout_with_pan_error():
+    manager, drive, clock, reviews, _closed = setup()
+    original = {"target_id": "A", "range": 1000, "bearing": 0, "elevation_angle": 35}
+    feed(manager, clock, original)
+    review = manager.run_selection()
+    assert review is not None  # first offer is allowed even when drive is already there
+    assert manager.accept(review.session_id, review.review_id)[0]
+    drive.pan, drive.tilt = 0.97, 34.8
+    manager.mono.advance(30.1)
+    manager.poll()
+    assert manager.state is TdState.MONITORING
+    clock.advance(0.1)
+    feed(manager, clock, original)
+    assert manager.run_selection() is None and len(reviews) == 1
+
+    assert manager.run_selection() is None  # PAN is outside arrival tolerance; popup still stays hidden
+    clock.advance(0.1)
+    feed(manager, clock, {**original, "elevation_angle": 36})
+    assert manager.run_selection() is not None
 
 
 def test_interlock_failure_blocks_send():
