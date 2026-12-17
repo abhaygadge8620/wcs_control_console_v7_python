@@ -1,0 +1,63 @@
+\doxysection{logger.\+py}
+\hypertarget{logger_8py_source}{}\label{logger_8py_source}\index{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/logger.py@{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/logger.py}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00001}00001\ \textcolor{comment}{\#\ ==============================================================================}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00002}00002\ \textcolor{comment}{\#\ @file\ \ \ \ logger.py}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00003}00003\ \textcolor{comment}{\#\ @brief\ \ \ Logging\ utility\ module\ for\ OWL\ MD-\/860\ Camera\ Interface}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00004}00004\ \textcolor{comment}{\#\ @version\ 1.2}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00005}00005\ \textcolor{comment}{\#\ @date\ \ \ \ 2025-\/04-\/29}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00006}00006\ \textcolor{comment}{\#}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00007}00007\ \textcolor{comment}{\#\ @details}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00008}00008\ \textcolor{comment}{\#\ Logs\ events\ to\ both\ a\ central\ file\ (`logs/owl\_camera.log`)\ and\ a\ module-\/specific}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00009}00009\ \textcolor{comment}{\#\ log\ file\ (e.g.,\ \`{}logs/camera\_serial.log`)\ based\ on\ logger\ name.}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00010}00010\ \textcolor{comment}{\#\ ==============================================================================}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00012}00012\ \textcolor{keyword}{import}\ logging}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00013}00013\ \textcolor{keyword}{import}\ os}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00015}00015\ DEFAULT\_LOG\_FILE\ =\ \textcolor{stringliteral}{"{}logs/owl\_camera.log"{}}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00016}00016\ LOG\_DIR\ =\ \textcolor{stringliteral}{"{}logs"{}}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00018}00018\ \textcolor{keyword}{def\ }get\_logger(name:\ str\ =\ \textcolor{stringliteral}{"{}owl\_camera"{}},\ level=logging.INFO)\ -\/>\ logging.Logger:}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00019}00019\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00020}00020\ \textcolor{stringliteral}{\ \ \ \ Get\ a\ configured\ logger\ instance\ }\textcolor{keyword}{with}\ timestamped\ messages.}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00021}00021\ \ \ \ \ Logs\ to\ both\ a\ shared\ file\ \textcolor{keywordflow}{and}\ a\ module-\/specific\ file.}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00023}00023\ \ \ \ \ Args:}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00024}00024\ \ \ \ \ \ \ \ \ name\ (str):\ Logger\ name\ (also\ used\ \textcolor{keywordflow}{for}\ module-\/specific\ log\ file).}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00025}00025\ \ \ \ \ \ \ \ \ level\ (int):\ Logging\ level\ (e.g.,\ logging.INFO,\ logging.DEBUG).}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00027}00027\ \ \ \ \ Returns:}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00028}00028\ \ \ \ \ \ \ \ \ logging.Logger:\ Configured\ logger\ instance}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00029}00029\ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00030}00030\ \textcolor{stringliteral}{\ \ \ \ logger\ =\ logging.getLogger(name)}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00031}00031\ \textcolor{stringliteral}{\ \ \ \ logger.setLevel(level)}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00032}00032\ \textcolor{stringliteral}{}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00033}00033\ \textcolor{stringliteral}{\ \ \ \ }\textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ logger.handlers:}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00034}00034\ \ \ \ \ \ \ \ \ os.makedirs(LOG\_DIR,\ exist\_ok=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00036}00036\ \ \ \ \ \ \ \ \ formatter\ =\ logging.Formatter(}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00037}00037\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}[\%(asctime)s]\ [\%(levelname)s]\ \%(message)s"{}},}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00038}00038\ \ \ \ \ \ \ \ \ \ \ \ \ datefmt=\textcolor{stringliteral}{"{}\%Y-\/\%m-\/\%d\ \%H:\%M:\%S"{}}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00039}00039\ \ \ \ \ \ \ \ \ )}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00041}00041\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Console\ handler}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00042}00042\ \ \ \ \ \ \ \ \ ch\ =\ logging.StreamHandler()}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00043}00043\ \ \ \ \ \ \ \ \ ch.setFormatter(formatter)}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00044}00044\ \ \ \ \ \ \ \ \ logger.addHandler(ch)}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00046}00046\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Global\ log\ file\ handler\ (shared)}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00047}00047\ \ \ \ \ \ \ \ \ global\_log\ =\ logging.FileHandler(DEFAULT\_LOG\_FILE,\ mode=\textcolor{stringliteral}{'a'})}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00048}00048\ \ \ \ \ \ \ \ \ global\_log.setFormatter(formatter)}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00049}00049\ \ \ \ \ \ \ \ \ logger.addHandler(global\_log)}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00051}00051\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Module-\/specific\ log\ file\ handler}}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00052}00052\ \ \ \ \ \ \ \ \ module\_log\_path\ =\ os.path.join(LOG\_DIR,\ f\textcolor{stringliteral}{"{}\{name\}.log"{}})}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00053}00053\ \ \ \ \ \ \ \ \ module\_log\ =\ logging.FileHandler(module\_log\_path,\ mode=\textcolor{stringliteral}{'a'})}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00054}00054\ \ \ \ \ \ \ \ \ module\_log.setFormatter(formatter)}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00055}00055\ \ \ \ \ \ \ \ \ logger.addHandler(module\_log)}
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{logger_8py_source_l00057}00057\ \ \ \ \ \textcolor{keywordflow}{return}\ logger}
+
+\end{DoxyCode}

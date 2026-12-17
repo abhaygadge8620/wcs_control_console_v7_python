@@ -1,0 +1,644 @@
+2026-12-16 13:05:50,635 INFO wcs_hmi.ui: MAIN WINDOW LOADED: source=D:\C DRIVE in data\wcs_control_console_v7\wcs_hmi\ui\main_window.py config=D:\C DRIVE in data\wcs_control_console_v7\config.ini tracker_settle_alert={enabled=True threshold_deg=0.800 dwell_ms=1000 hz=1000 duration_ms=200}
+2026-12-16 13:05:51,579 INFO wcs_hmi.imu_multicast: IMU starting group=239.255.0.2 port=50000 iface=ANY root=IMU staleness_ms=500
+2026-12-16 13:05:51,581 INFO wcs_hmi.imu_multicast: IMU socket bound=('0.0.0.0', 50000) joined=239.255.0.2 iface=ANY
+2026-12-16 13:05:51,728 INFO wcs_hmi.panel_io: Panel I/O status: connected=True desc=CONNECTED 239.255.2.3:50103 age=0ms
+2026-12-16 13:06:09,346 INFO wcs_hmi.ui: MAIN WINDOW LOADED: source=D:\C DRIVE in data\wcs_control_console_v7\wcs_hmi\ui\main_window.py config=D:\C DRIVE in data\wcs_control_console_v7\config.ini tracker_settle_alert={enabled=True threshold_deg=0.800 dwell_ms=1000 hz=1000 duration_ms=200}
+2026-12-16 13:06:10,170 INFO wcs_hmi.imu_multicast: IMU starting group=239.255.0.2 port=50000 iface=ANY root=IMU staleness_ms=500
+2026-12-16 13:06:10,171 INFO wcs_hmi.imu_multicast: IMU socket bound=('0.0.0.0', 50000) joined=239.255.0.2 iface=ANY
+2026-12-16 13:06:10,243 INFO wcs_hmi.panel_io: Panel I/O status: connected=True desc=CONNECTED 239.255.2.3:50103 age=0ms
+2026-12-16 13:07:09,478 INFO wcs_hmi.ui: MAIN WINDOW LOADED: source=D:\C DRIVE in data\wcs_control_console_v7\wcs_hmi\ui\main_window.py config=D:\C DRIVE in data\wcs_control_console_v7\config.ini tracker_settle_alert={enabled=True threshold_deg=0.800 dwell_ms=1000 hz=1000 duration_ms=200}
+2026-12-16 13:07:10,291 INFO wcs_hmi.imu_multicast: IMU starting group=239.255.0.2 port=50000 iface=ANY root=IMU staleness_ms=500
+2026-12-16 13:07:10,291 INFO wcs_hmi.imu_multicast: IMU socket bound=('0.0.0.0', 50000) joined=239.255.0.2 iface=ANY
+2026-12-16 13:07:10,350 INFO wcs_hmi.panel_io: Panel I/O status: connected=True desc=CONNECTED 239.255.2.3:50103 age=0ms
+2026-12-16 13:08:01,585 INFO wcs_hmi.ui: MAIN WINDOW LOADED: source=D:\C DRIVE in data\wcs_control_console_v7\wcs_hmi\ui\main_window.py config=D:\C DRIVE in data\wcs_control_console_v7\config.ini tracker_settle_alert={enabled=True threshold_deg=0.800 dwell_ms=1000 hz=1000 duration_ms=200}
+2026-12-16 13:08:02,502 INFO wcs_hmi.imu_multicast: IMU starting group=239.255.0.2 port=50000 iface=ANY root=IMU staleness_ms=500
+2026-12-16 13:08:02,503 INFO wcs_hmi.imu_multicast: IMU socket bound=('0.0.0.0', 50000) joined=239.255.0.2 iface=ANY
+2026-12-16 13:08:02,557 INFO wcs_hmi.panel_io: Panel I/O status: connected=True desc=CONNECTED 239.255.2.3:50103 age=0ms
+2026-12-16 13:08:50,314 INFO wcs_hmi.ui: MAIN WINDOW LOADED: source=D:\C DRIVE in data\wcs_control_console_v7\wcs_hmi\ui\main_window.py config=D:\C DRIVE in data\wcs_control_console_v7\config.ini tracker_settle_alert={enabled=True threshold_deg=0.800 dwell_ms=1000 hz=1000 duration_ms=200}
+2026-12-16 13:08:51,870 INFO wcs_hmi.imu_multicast: IMU starting group=239.255.0.2 port=50000 iface=ANY root=IMU staleness_ms=500
+2026-12-16 13:08:51,871 INFO wcs_hmi.imu_multicast: IMU socket bound=('0.0.0.0', 50000) joined=239.255.0.2 iface=ANY
+2026-12-16 13:08:52,008 INFO wcs_hmi.panel_io: Panel I/O status: connected=True desc=CONNECTED 239.255.2.3:50103 age=0ms
+2026-12-16 13:09:32,586 INFO wcs_hmi.ui: MAIN WINDOW LOADED: source=D:\C DRIVE in data\wcs_control_console_v7\wcs_hmi\ui\main_window.py config=D:\C DRIVE in data\wcs_control_console_v7\config.ini tracker_settle_alert={enabled=True threshold_deg=0.800 dwell_ms=1000 hz=1000 duration_ms=200}
+2026-12-16 13:09:33,376 INFO wcs_hmi.imu_multicast: IMU starting group=239.255.0.2 port=50000 iface=ANY root=IMU staleness_ms=500
+2026-12-16 13:09:33,377 INFO wcs_hmi.imu_multicast: IMU socket bound=('0.0.0.0', 50000) joined=239.255.0.2 iface=ANY
+2026-12-16 13:09:33,573 INFO wcs_hmi.panel_io: Panel I/O status: connected=True desc=CONNECTED 239.255.2.3:50103 age=0ms
+2026-12-16 14:38:43,890 INFO wcs_hmi.ui: MAIN WINDOW LOADED: source=D:\C DRIVE in data\wcs_control_console_v7\wcs_hmi\ui\main_window.py config=D:\C DRIVE in data\wcs_control_console_v7\config.ini tracker_settle_alert={enabled=True threshold_deg=0.800 dwell_ms=1000 hz=1000 duration_ms=200}
+2026-12-16 14:38:44,824 INFO wcs_hmi.imu_multicast: IMU starting group=239.255.0.2 port=50000 iface=ANY root=IMU staleness_ms=500
+2026-12-16 14:38:44,825 INFO wcs_hmi.imu_multicast: IMU socket bound=('0.0.0.0', 50000) joined=239.255.0.2 iface=ANY
+2026-12-16 14:39:03,455 INFO wcs_hmi.panel_io: Panel I/O status: connected=False desc=WAITING 239.255.2.3:50103
+2026-12-16 14:41:49,331 INFO wcs_hmi.ui: MAIN WINDOW LOADED: source=D:\C DRIVE in data\wcs_control_console_v7\wcs_hmi\ui\main_window.py config=D:\C DRIVE in data\wcs_control_console_v7\config.ini tracker_settle_alert={enabled=True threshold_deg=0.500 dwell_ms=1000 hz=800 duration_ms=200}
+2026-12-16 14:41:50,231 INFO wcs_hmi.imu_multicast: IMU starting group=239.255.0.20 port=50020 iface=169.254.214.172 root=IMU staleness_ms=5000
+2026-12-16 14:41:50,232 INFO wcs_hmi.imu_multicast: IMU socket bound=('0.0.0.0', 50020) joined=239.255.0.20 iface=169.254.214.172
+2026-12-16 14:41:50,238 INFO wcs_hmi.td.manager: TD session 1: start
+2026-12-16 14:41:50,240 INFO wcs_hmi.td.manager: TD receiver started (MULTICAST 239.255.2.15:50115)
+2026-12-16 14:41:50,241 INFO wcs_hmi.td.receiver: TD receiver listening on MULTICAST 239.255.2.15:50115
+2026-12-16 14:41:50,241 INFO wcs_hmi.td.manager: TD state DISABLED -> MONITORING
+2026-12-16 14:41:50,242 INFO wcs_hmi.td.manager: TD module started: td_on=True mode=CENTRALISED drive_output_enabled=False dry_run=True
+2026-12-16 14:41:58,448 INFO wcs_hmi.td.manager: TD state MONITORING -> DISABLED
+2026-12-16 14:41:58,449 INFO wcs_hmi.td.manager: TD module stopped
+2026-12-16 14:41:58,698 INFO wcs_hmi.panel_io: Panel I/O status: connected=False desc=WAITING 239.255.2.3:50103
+2026-12-16 14:43:09,434 INFO wcs_hmi.ui: MAIN WINDOW LOADED: source=D:\C DRIVE in data\wcs_control_console_v7\wcs_hmi\ui\main_window.py config=D:\C DRIVE in data\wcs_control_console_v7\config.ini tracker_settle_alert={enabled=True threshold_deg=0.500 dwell_ms=1000 hz=800 duration_ms=200}
+2026-12-16 14:43:10,349 INFO wcs_hmi.imu_multicast: IMU starting group=239.255.0.20 port=50020 iface=169.254.214.172 root=IMU staleness_ms=5000
+2026-12-16 14:43:10,349 INFO wcs_hmi.imu_multicast: IMU socket bound=('0.0.0.0', 50020) joined=239.255.0.20 iface=169.254.214.172
+2026-12-16 14:43:10,356 INFO wcs_hmi.td.manager: TD session 1: start
+2026-12-16 14:43:10,358 INFO wcs_hmi.td.manager: TD receiver started (MULTICAST 239.255.2.15:50115)
+2026-12-16 14:43:10,358 INFO wcs_hmi.td.manager: TD state DISABLED -> MONITORING
+2026-12-16 14:43:10,359 INFO wcs_hmi.td.receiver: TD receiver listening on MULTICAST 239.255.2.15:50115
+2026-12-16 14:43:10,359 INFO wcs_hmi.td.manager: TD module started: td_on=True mode=CENTRALISED drive_output_enabled=True dry_run=False
+2026-12-16 14:43:22,475 INFO wcs_hmi.td.manager: TD state MONITORING -> DISABLED
+2026-12-16 14:43:22,476 INFO wcs_hmi.td.manager: TD module stopped
+2026-12-16 14:43:22,655 INFO wcs_hmi.panel_io: Panel I/O status: connected=False desc=WAITING 239.255.2.3:50103
+2026-12-16 14:43:37,327 INFO wcs_hmi.ui: MAIN WINDOW LOADED: source=D:\C DRIVE in data\wcs_control_console_v7\wcs_hmi\ui\main_window.py config=D:\C DRIVE in data\wcs_control_console_v7\config.ini tracker_settle_alert={enabled=True threshold_deg=0.500 dwell_ms=1000 hz=800 duration_ms=200}
+2026-12-16 14:43:38,268 INFO wcs_hmi.imu_multicast: IMU starting group=239.255.0.20 port=50020 iface=169.254.214.172 root=IMU staleness_ms=5000
+2026-12-16 14:43:38,269 INFO wcs_hmi.imu_multicast: IMU socket bound=('0.0.0.0', 50020) joined=239.255.0.20 iface=169.254.214.172
+2026-12-16 14:44:05,334 INFO wcs_hmi.panel_io: Panel I/O status: connected=True desc=CONNECTED 239.255.2.3:50103 age=0ms
+2026-12-16 14:44:32,423 INFO wcs_hmi.imu_multicast: IMU first datagram source=('169.254.214.174', 53717) bytes=72
+2026-12-16 14:44:32,426 WARNING wcs_hmi.imu_multicast: IMU rejected reason=json_utf8 count=1 error=Expecting value: line 1 column 1 (char 0)
+2026-12-16 14:44:32,524 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/NAV_PARA1 seq=2 packet_ms=1797412472524 age_ms=0
+2026-12-16 14:44:32,525 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/NAV_PARA2 seq=3 packet_ms=1797412472524 age_ms=1
+2026-12-16 14:44:32,526 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/SENS_PARA seq=4 packet_ms=1797412472524 age_ms=2
+2026-12-16 14:44:32,527 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/GPS_PARA seq=5 packet_ms=1797412472525 age_ms=2
+2026-12-16 14:44:32,528 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/PURE_INS seq=6 packet_ms=1797412472525 age_ms=3
+2026-12-16 14:44:32,552 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/DEV_INFO seq=7 packet_ms=1797412472525 age_ms=27
+2026-12-16 14:44:32,590 INFO wcs_hmi.td.imu: TD IMU GPS_PARA status format not verified (status=3084 dop={'pdop': 1.197, 'hdop': 0.782, 'gdop': 1.582}); gps_fix_ok=None, td_reference.require_gps_fix decides whether the IMU position may be used
+2026-12-16 14:46:09,781 INFO wcs_hmi.ui: CMD PAN ui_deg=0.00 drive_deg=0.00
+2026-12-16 14:51:07,111 INFO wcs_hmi.ui: MAIN WINDOW LOADED: source=D:\C DRIVE in data\wcs_control_console_v7\wcs_hmi\ui\main_window.py config=D:\C DRIVE in data\wcs_control_console_v7\config.ini tracker_settle_alert={enabled=True threshold_deg=0.500 dwell_ms=1000 hz=800 duration_ms=200}
+2026-12-16 14:51:07,871 INFO wcs_hmi.imu_multicast: IMU starting group=239.255.0.20 port=50020 iface=169.254.214.172 root=IMU staleness_ms=5000
+2026-12-16 14:51:07,871 INFO wcs_hmi.imu_multicast: IMU socket bound=('0.0.0.0', 50020) joined=239.255.0.20 iface=169.254.214.172
+2026-12-16 14:51:07,878 INFO wcs_hmi.td.manager: TD session 1: start
+2026-12-16 14:51:07,884 INFO wcs_hmi.td.manager: TD receiver started (MULTICAST 239.255.2.10:50110)
+2026-12-16 14:51:07,885 INFO wcs_hmi.td.receiver: TD receiver listening on MULTICAST 239.255.2.10:50110
+2026-12-16 14:51:07,885 INFO wcs_hmi.td.manager: TD state DISABLED -> MONITORING
+2026-12-16 14:51:07,887 INFO wcs_hmi.td.manager: TD module started: td_on=True mode=CENTRALISED drive_output_enabled=True dry_run=False
+2026-12-16 14:51:07,917 INFO wcs_hmi.imu_multicast: IMU first datagram source=('169.254.214.174', 53717) bytes=333
+2026-12-16 14:51:07,918 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/NAV_PARA1 seq=18116 packet_ms=1797412867916 age_ms=2
+2026-12-16 14:51:07,919 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/NAV_PARA2 seq=18117 packet_ms=1797412867917 age_ms=2
+2026-12-16 14:51:07,920 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/SENS_PARA seq=18118 packet_ms=1797412867917 age_ms=3
+2026-12-16 14:51:07,921 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/GPS_PARA seq=18119 packet_ms=1797412867918 age_ms=3
+2026-12-16 14:51:07,922 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/PURE_INS seq=18120 packet_ms=1797412867918 age_ms=4
+2026-12-16 14:51:07,967 INFO wcs_hmi.td.imu: TD IMU GPS_PARA status format not verified (status=3084 dop={'pdop': 1.194, 'hdop': 0.78, 'gdop': 1.553}); gps_fix_ok=None, td_reference.require_gps_fix decides whether the IMU position may be used
+2026-12-16 14:51:08,089 INFO wcs_hmi.panel_io: Panel I/O status: connected=True desc=CONNECTED 239.255.2.3:50103 age=0ms
+2026-12-16 14:51:09,002 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 14:51:09,002 INFO wcs_hmi.td.manager: TD review 1: target=TGT-001 source=GEN1 pan=-47.74 tilt=7.04 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 14:51:10,768 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/DEV_INFO seq=18251 packet_ms=1797412870768 age_ms=0
+2026-12-16 14:51:15,763 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 14:51:15,764 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 14:51:15,764 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 14:51:19,994 INFO wcs_hmi.td.manager: TD state MONITORING -> DISABLED
+2026-12-16 14:51:19,994 INFO wcs_hmi.td.manager: TD module stopped
+2026-12-16 14:51:46,832 INFO wcs_hmi.ui: MAIN WINDOW LOADED: source=D:\C DRIVE in data\wcs_control_console_v7\wcs_hmi\ui\main_window.py config=D:\C DRIVE in data\wcs_control_console_v7\config.ini tracker_settle_alert={enabled=True threshold_deg=0.500 dwell_ms=1000 hz=800 duration_ms=200}
+2026-12-16 14:51:47,739 INFO wcs_hmi.imu_multicast: IMU starting group=239.255.0.20 port=50020 iface=169.254.214.172 root=IMU staleness_ms=5000
+2026-12-16 14:51:47,739 INFO wcs_hmi.imu_multicast: IMU socket bound=('0.0.0.0', 50020) joined=239.255.0.20 iface=169.254.214.172
+2026-12-16 14:51:47,789 INFO wcs_hmi.imu_multicast: IMU first datagram source=('169.254.214.174', 53717) bytes=333
+2026-12-16 14:51:47,789 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/NAV_PARA1 seq=19944 packet_ms=1797412907788 age_ms=1
+2026-12-16 14:51:47,790 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/NAV_PARA2 seq=19945 packet_ms=1797412907789 age_ms=1
+2026-12-16 14:51:47,790 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/SENS_PARA seq=19946 packet_ms=1797412907789 age_ms=1
+2026-12-16 14:51:47,790 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/GPS_PARA seq=19947 packet_ms=1797412907789 age_ms=1
+2026-12-16 14:51:47,791 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/PURE_INS seq=19948 packet_ms=1797412907790 age_ms=1
+2026-12-16 14:51:47,808 INFO wcs_hmi.td.imu: TD IMU GPS_PARA status format not verified (status=3084 dop={'pdop': 1.166, 'hdop': 0.822, 'gdop': 1.558}); gps_fix_ok=None, td_reference.require_gps_fix decides whether the IMU position may be used
+2026-12-16 14:51:48,004 INFO wcs_hmi.panel_io: Panel I/O status: connected=True desc=CONNECTED 239.255.2.3:50103 age=0ms
+2026-12-16 14:51:51,088 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/DEV_INFO seq=20099 packet_ms=1797412911079 age_ms=9
+2026-12-16 14:53:33,440 INFO wcs_hmi.ui: MAIN WINDOW LOADED: source=D:\C DRIVE in data\wcs_control_console_v7\wcs_hmi\ui\main_window.py config=D:\C DRIVE in data\wcs_control_console_v7\config.ini tracker_settle_alert={enabled=True threshold_deg=0.500 dwell_ms=1000 hz=800 duration_ms=200}
+2026-12-16 14:53:34,450 INFO wcs_hmi.imu_multicast: IMU starting group=239.255.0.20 port=50020 iface=169.254.214.172 root=IMU staleness_ms=5000
+2026-12-16 14:53:34,451 INFO wcs_hmi.imu_multicast: IMU socket bound=('0.0.0.0', 50020) joined=239.255.0.20 iface=169.254.214.172
+2026-12-16 14:53:34,459 INFO wcs_hmi.td.manager: TD session 1: start
+2026-12-16 14:53:34,463 INFO wcs_hmi.td.manager: TD receiver started (MULTICAST 239.255.2.10:50110)
+2026-12-16 14:53:34,464 INFO wcs_hmi.td.manager: TD module started: td_on=False mode=CENTRALISED drive_output_enabled=True dry_run=False
+2026-12-16 14:53:34,464 INFO wcs_hmi.td.receiver: TD receiver listening on MULTICAST 239.255.2.10:50110
+2026-12-16 14:53:34,483 INFO wcs_hmi.imu_multicast: IMU first datagram source=('169.254.214.174', 53717) bytes=334
+2026-12-16 14:53:34,484 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/NAV_PARA1 seq=24835 packet_ms=1797413014481 age_ms=3
+2026-12-16 14:53:34,485 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/NAV_PARA2 seq=24836 packet_ms=1797413014481 age_ms=4
+2026-12-16 14:53:34,485 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/SENS_PARA seq=24837 packet_ms=1797413014482 age_ms=3
+2026-12-16 14:53:34,486 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/GPS_PARA seq=24838 packet_ms=1797413014483 age_ms=3
+2026-12-16 14:53:34,486 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/PURE_INS seq=24839 packet_ms=1797413014483 age_ms=3
+2026-12-16 14:53:34,509 INFO wcs_hmi.panel_io: Panel I/O status: connected=True desc=CONNECTED 239.255.2.3:50103 age=0ms
+2026-12-16 14:53:34,558 INFO wcs_hmi.td.imu: TD IMU GPS_PARA status format not verified (status=3084 dop={'pdop': 1.22, 'hdop': 0.795, 'gdop': 1.596}); gps_fix_ok=None, td_reference.require_gps_fix decides whether the IMU position may be used
+2026-12-16 14:53:36,888 INFO wcs_hmi.imu_multicast: IMU first accepted topic=IMU/DEV_INFO seq=24950 packet_ms=1797413016887 age_ms=1
+2026-12-16 14:53:47,403 INFO wcs_hmi.td.manager: TD session 2: TD ON (panel button 82)
+2026-12-16 14:53:47,403 INFO wcs_hmi.td.manager: TD state DISABLED -> MONITORING
+2026-12-16 14:53:47,403 INFO wcs_hmi.td.manager: TD ON (panel button 82); mode=CENTRALISED
+2026-12-16 14:53:47,537 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: TILT +68.60 outside [0, 50]
+2026-12-16 14:53:47,537 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target
+2026-12-16 14:53:51,346 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 14:53:51,347 INFO wcs_hmi.td.manager: TD review 1: target=TGT-001 source=GEN1 pan=-9.95 tilt=47.10 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 14:53:55,261 INFO wcs_hmi.ui: CMD PAN ui_deg=-86.16 drive_deg=-86.16
+2026-12-16 14:53:55,262 INFO wcs_hmi.ui: CMD TILT ui_deg=16.37 drive_deg=16.37
+2026-12-16 14:53:55,296 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -86.16 deg (v=6 a=8 d=8) TILT +16.37 deg (v=5 a=6 d=6)
+2026-12-16 14:53:55,297 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 14:54:25,344 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 14:54:25,345 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 14:54:25,450 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: TILT +63.04 outside [0, 50] (+3 similar suppressed)
+2026-12-16 14:54:25,451 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target (+3 similar suppressed)
+2026-12-16 14:54:26,632 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 14:54:26,632 INFO wcs_hmi.td.manager: TD review 2: target=TGT-001 source=GEN1 pan=-78.17 tilt=9.10 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 14:54:29,054 INFO wcs_hmi.ui: CMD PAN ui_deg=35.43 drive_deg=35.43
+2026-12-16 14:54:29,054 INFO wcs_hmi.ui: CMD TILT ui_deg=1.80 drive_deg=1.80
+2026-12-16 14:54:29,070 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +35.43 deg (v=6 a=8 d=8) TILT +1.80 deg (v=5 a=6 d=6)
+2026-12-16 14:54:29,070 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 14:54:59,087 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 14:54:59,087 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 14:54:59,197 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 14:54:59,197 INFO wcs_hmi.td.manager: TD review 3: target=TGT-001 source=GEN1 pan=72.99 tilt=6.53 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 14:55:01,735 INFO wcs_hmi.ui: CMD PAN ui_deg=68.59 drive_deg=68.59
+2026-12-16 14:55:01,735 INFO wcs_hmi.ui: CMD TILT ui_deg=38.95 drive_deg=38.95
+2026-12-16 14:55:01,755 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +68.59 deg (v=6 a=8 d=8) TILT +38.95 deg (v=5 a=6 d=6)
+2026-12-16 14:55:01,756 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 14:55:31,779 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 14:55:31,780 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 14:55:31,906 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 14:55:31,906 INFO wcs_hmi.td.manager: TD review 4: target=TGT-001 source=GEN1 pan=-12.75 tilt=19.12 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 14:55:33,705 INFO wcs_hmi.ui: CMD PAN ui_deg=39.27 drive_deg=39.27
+2026-12-16 14:55:33,705 INFO wcs_hmi.ui: CMD TILT ui_deg=34.06 drive_deg=34.06
+2026-12-16 14:55:33,722 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +39.27 deg (v=6 a=8 d=8) TILT +34.06 deg (v=5 a=6 d=6)
+2026-12-16 14:55:33,723 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 14:56:03,732 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 14:56:03,732 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 14:56:03,850 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 14:56:03,850 INFO wcs_hmi.td.manager: TD review 5: target=TGT-001 source=GEN1 pan=34.21 tilt=12.40 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 14:56:08,331 INFO wcs_hmi.ui: CMD PAN ui_deg=14.19 drive_deg=14.19
+2026-12-16 14:56:08,331 INFO wcs_hmi.ui: CMD TILT ui_deg=44.47 drive_deg=44.47
+2026-12-16 14:56:08,348 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +14.19 deg (v=6 a=8 d=8) TILT +44.47 deg (v=5 a=6 d=6)
+2026-12-16 14:56:08,349 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 14:56:18,043 INFO wcs_hmi.ui: CMD TILT ui_deg=0.00 drive_deg=0.00
+2026-12-16 14:56:38,373 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 14:56:38,373 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 14:56:38,486 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 14:56:38,487 INFO wcs_hmi.td.manager: TD review 6: target=TGT-001 source=GEN1 pan=-78.89 tilt=24.49 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 14:56:45,527 INFO wcs_hmi.ui: CMD PAN ui_deg=40.79 drive_deg=40.79
+2026-12-16 14:56:45,527 INFO wcs_hmi.ui: CMD TILT ui_deg=36.85 drive_deg=36.85
+2026-12-16 14:56:45,544 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +40.79 deg (v=6 a=8 d=8) TILT +36.85 deg (v=5 a=6 d=6)
+2026-12-16 14:56:45,545 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 14:56:56,690 INFO wcs_hmi.ui: CMD TILT ui_deg=0.00 drive_deg=0.00
+2026-12-16 14:57:15,559 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 14:57:15,560 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 14:57:15,667 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 14:57:15,667 INFO wcs_hmi.td.manager: TD review 7: target=TGT-001 source=GEN1 pan=57.89 tilt=19.10 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 14:57:19,080 INFO wcs_hmi.ui: CMD PAN ui_deg=-33.09 drive_deg=-33.09
+2026-12-16 14:57:19,081 INFO wcs_hmi.ui: CMD TILT ui_deg=1.87 drive_deg=1.87
+2026-12-16 14:57:19,096 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -33.09 deg (v=6 a=8 d=8) TILT +1.87 deg (v=5 a=6 d=6)
+2026-12-16 14:57:19,097 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 14:57:49,142 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 14:57:49,142 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 14:57:49,246 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 14:57:49,246 INFO wcs_hmi.td.manager: TD review 8: target=TGT-001 source=GEN1 pan=51.25 tilt=43.98 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 14:57:54,151 INFO wcs_hmi.ui: CMD PAN ui_deg=-7.78 drive_deg=-7.78
+2026-12-16 14:57:54,152 INFO wcs_hmi.ui: CMD TILT ui_deg=48.68 drive_deg=48.68
+2026-12-16 14:57:54,168 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -7.78 deg (v=6 a=8 d=8) TILT +48.68 deg (v=5 a=6 d=6)
+2026-12-16 14:57:54,168 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 14:58:24,201 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 14:58:24,202 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 14:58:24,309 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 14:58:24,310 INFO wcs_hmi.td.manager: TD review 9: target=TGT-001 source=GEN1 pan=-78.59 tilt=42.53 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 14:58:27,819 INFO wcs_hmi.ui: CMD PAN ui_deg=14.79 drive_deg=14.79
+2026-12-16 14:58:27,820 INFO wcs_hmi.ui: CMD TILT ui_deg=42.36 drive_deg=42.36
+2026-12-16 14:58:27,836 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +14.79 deg (v=6 a=8 d=8) TILT +42.36 deg (v=5 a=6 d=6)
+2026-12-16 14:58:27,836 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 14:58:57,968 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 14:58:57,969 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 14:58:58,168 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: PAN +103.92 outside [-90, 90] (+1 similar suppressed)
+2026-12-16 14:58:58,170 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target (+1 similar suppressed)
+2026-12-16 14:58:59,133 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 14:58:59,137 INFO wcs_hmi.td.manager: TD review 10: target=TGT-001 source=GEN1 pan=-11.01 tilt=47.61 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 14:59:10,443 INFO wcs_hmi.ui: CMD PAN ui_deg=11.19 drive_deg=11.19
+2026-12-16 14:59:10,444 INFO wcs_hmi.ui: CMD TILT ui_deg=8.76 drive_deg=8.76
+2026-12-16 14:59:10,458 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +11.19 deg (v=6 a=8 d=8) TILT +8.76 deg (v=5 a=6 d=6)
+2026-12-16 14:59:10,459 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 14:59:40,467 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 14:59:40,468 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 14:59:40,594 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 14:59:40,595 INFO wcs_hmi.td.manager: TD review 11: target=TGT-001 source=GEN1 pan=-42.12 tilt=1.62 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 14:59:50,759 INFO wcs_hmi.ui: CMD PAN ui_deg=15.46 drive_deg=15.46
+2026-12-16 14:59:50,765 INFO wcs_hmi.ui: CMD TILT ui_deg=13.63 drive_deg=13.63
+2026-12-16 14:59:50,791 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +15.46 deg (v=6 a=8 d=8) TILT +13.63 deg (v=5 a=6 d=6)
+2026-12-16 14:59:50,797 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:00:20,824 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:00:20,825 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:00:20,940 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: PAN +98.61 outside [-90, 90]
+2026-12-16 15:00:20,940 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target
+2026-12-16 15:00:22,767 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:00:22,768 INFO wcs_hmi.td.manager: TD review 12: target=TGT-001 source=GEN1 pan=-76.69 tilt=48.34 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:00:26,833 INFO wcs_hmi.ui: CMD PAN ui_deg=-79.62 drive_deg=-79.62
+2026-12-16 15:00:26,834 INFO wcs_hmi.ui: CMD TILT ui_deg=14.51 drive_deg=14.51
+2026-12-16 15:00:26,858 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -79.62 deg (v=6 a=8 d=8) TILT +14.51 deg (v=5 a=6 d=6)
+2026-12-16 15:00:26,859 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:00:56,896 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:00:56,897 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:00:57,016 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: TILT +65.04 outside [0, 50] (+1 similar suppressed)
+2026-12-16 15:00:57,017 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target (+1 similar suppressed)
+2026-12-16 15:00:59,110 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:00:59,110 INFO wcs_hmi.td.manager: TD review 13: target=TGT-001 source=GEN1 pan=83.25 tilt=33.42 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:01:03,625 INFO wcs_hmi.ui: CMD PAN ui_deg=16.31 drive_deg=16.31
+2026-12-16 15:01:03,625 INFO wcs_hmi.ui: CMD TILT ui_deg=37.46 drive_deg=37.46
+2026-12-16 15:01:03,640 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +16.31 deg (v=6 a=8 d=8) TILT +37.46 deg (v=5 a=6 d=6)
+2026-12-16 15:01:03,641 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:01:33,660 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:01:33,661 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:01:33,785 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:01:33,789 INFO wcs_hmi.td.manager: TD review 14: target=TGT-001 source=GEN1 pan=86.93 tilt=49.25 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:01:39,219 INFO wcs_hmi.ui: CMD PAN ui_deg=54.50 drive_deg=54.50
+2026-12-16 15:01:39,219 INFO wcs_hmi.ui: CMD TILT ui_deg=42.40 drive_deg=42.40
+2026-12-16 15:01:39,237 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +54.50 deg (v=6 a=8 d=8) TILT +42.40 deg (v=5 a=6 d=6)
+2026-12-16 15:01:39,239 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:02:09,281 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:02:09,282 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:02:09,389 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:02:09,389 INFO wcs_hmi.td.manager: TD review 15: target=TGT-001 source=GEN1 pan=35.59 tilt=37.75 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:02:11,416 INFO wcs_hmi.ui: CMD PAN ui_deg=-70.74 drive_deg=-70.74
+2026-12-16 15:02:11,416 INFO wcs_hmi.ui: CMD TILT ui_deg=37.61 drive_deg=37.61
+2026-12-16 15:02:11,430 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -70.74 deg (v=6 a=8 d=8) TILT +37.61 deg (v=5 a=6 d=6)
+2026-12-16 15:02:11,431 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:02:41,506 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:02:41,509 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:02:41,629 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:02:41,630 INFO wcs_hmi.td.manager: TD review 16: target=TGT-001 source=GEN1 pan=-18.41 tilt=10.45 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:02:44,721 INFO wcs_hmi.ui: CMD PAN ui_deg=-43.84 drive_deg=-43.84
+2026-12-16 15:02:44,722 INFO wcs_hmi.ui: CMD TILT ui_deg=49.53 drive_deg=49.53
+2026-12-16 15:02:44,736 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -43.84 deg (v=6 a=8 d=8) TILT +49.53 deg (v=5 a=6 d=6)
+2026-12-16 15:02:44,738 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:02:52,503 INFO wcs_hmi.ui: CMD TILT ui_deg=0.00 drive_deg=0.00
+2026-12-16 15:03:14,783 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:03:14,783 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:03:14,888 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:03:14,889 INFO wcs_hmi.td.manager: TD review 17: target=TGT-001 source=GEN1 pan=-76.47 tilt=23.09 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:03:17,709 INFO wcs_hmi.ui: CMD PAN ui_deg=40.67 drive_deg=40.67
+2026-12-16 15:03:17,712 INFO wcs_hmi.ui: CMD TILT ui_deg=18.01 drive_deg=18.01
+2026-12-16 15:03:17,743 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +40.67 deg (v=6 a=8 d=8) TILT +18.01 deg (v=5 a=6 d=6)
+2026-12-16 15:03:17,745 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:03:47,780 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:03:47,781 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:03:47,890 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:03:47,890 INFO wcs_hmi.td.manager: TD review 18: target=TGT-001 source=GEN1 pan=-26.56 tilt=38.69 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:03:50,001 INFO wcs_hmi.ui: CMD PAN ui_deg=-72.30 drive_deg=-72.30
+2026-12-16 15:03:50,001 INFO wcs_hmi.ui: CMD TILT ui_deg=34.99 drive_deg=34.99
+2026-12-16 15:03:50,040 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -72.30 deg (v=6 a=8 d=8) TILT +34.99 deg (v=5 a=6 d=6)
+2026-12-16 15:03:50,041 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:04:20,064 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:04:20,065 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:04:20,176 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: PAN -91.95 outside [-90, 90] (+1 similar suppressed)
+2026-12-16 15:04:20,177 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target (+1 similar suppressed)
+2026-12-16 15:04:20,601 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:04:20,602 INFO wcs_hmi.td.manager: TD review 19: target=TGT-001 source=GEN1 pan=46.57 tilt=44.37 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:04:21,845 INFO wcs_hmi.ui: CMD PAN ui_deg=52.72 drive_deg=52.72
+2026-12-16 15:04:21,846 INFO wcs_hmi.ui: CMD TILT ui_deg=22.17 drive_deg=22.17
+2026-12-16 15:04:21,859 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +52.72 deg (v=6 a=8 d=8) TILT +22.17 deg (v=5 a=6 d=6)
+2026-12-16 15:04:21,860 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:04:51,876 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:04:51,877 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:04:51,999 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:04:51,999 INFO wcs_hmi.td.manager: TD review 20: target=TGT-001 source=GEN1 pan=-1.98 tilt=40.31 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:04:53,649 INFO wcs_hmi.ui: CMD PAN ui_deg=-56.67 drive_deg=-56.67
+2026-12-16 15:04:53,649 INFO wcs_hmi.ui: CMD TILT ui_deg=26.32 drive_deg=26.32
+2026-12-16 15:04:53,665 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -56.67 deg (v=6 a=8 d=8) TILT +26.32 deg (v=5 a=6 d=6)
+2026-12-16 15:04:53,667 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:05:23,736 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:05:23,737 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:05:23,838 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:05:23,838 INFO wcs_hmi.td.manager: TD review 21: target=TGT-001 source=GEN1 pan=0.10 tilt=24.15 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:05:28,119 INFO wcs_hmi.ui: CMD PAN ui_deg=-9.83 drive_deg=-9.83
+2026-12-16 15:05:28,120 INFO wcs_hmi.ui: CMD TILT ui_deg=14.48 drive_deg=14.48
+2026-12-16 15:05:28,149 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -9.83 deg (v=6 a=8 d=8) TILT +14.48 deg (v=5 a=6 d=6)
+2026-12-16 15:05:28,151 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:05:58,176 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:05:58,177 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:05:58,283 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:05:58,283 INFO wcs_hmi.td.manager: TD review 22: target=TGT-001 source=GEN1 pan=2.38 tilt=29.28 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:06:00,102 INFO wcs_hmi.ui: CMD PAN ui_deg=-69.13 drive_deg=-69.13
+2026-12-16 15:06:00,103 INFO wcs_hmi.ui: CMD TILT ui_deg=44.49 drive_deg=44.49
+2026-12-16 15:06:00,126 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -69.13 deg (v=6 a=8 d=8) TILT +44.49 deg (v=5 a=6 d=6)
+2026-12-16 15:06:00,127 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:06:30,185 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:06:30,186 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:06:30,290 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:06:30,291 INFO wcs_hmi.td.manager: TD review 23: target=TGT-001 source=GEN1 pan=-73.48 tilt=9.75 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:06:33,466 INFO wcs_hmi.ui: CMD PAN ui_deg=-48.16 drive_deg=-48.16
+2026-12-16 15:06:33,466 INFO wcs_hmi.ui: CMD TILT ui_deg=37.71 drive_deg=37.71
+2026-12-16 15:06:33,478 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -48.16 deg (v=6 a=8 d=8) TILT +37.71 deg (v=5 a=6 d=6)
+2026-12-16 15:06:33,479 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:07:03,498 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:07:03,498 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:07:03,604 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: TILT +60.04 outside [0, 50]
+2026-12-16 15:07:03,604 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target
+2026-12-16 15:07:03,993 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:07:03,994 INFO wcs_hmi.td.manager: TD review 24: target=TGT-001 source=GEN1 pan=-12.92 tilt=0.05 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:07:06,585 INFO wcs_hmi.ui: CMD PAN ui_deg=41.49 drive_deg=41.49
+2026-12-16 15:07:06,585 INFO wcs_hmi.ui: CMD TILT ui_deg=9.23 drive_deg=9.23
+2026-12-16 15:07:06,607 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +41.49 deg (v=6 a=8 d=8) TILT +9.23 deg (v=5 a=6 d=6)
+2026-12-16 15:07:06,610 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:07:36,629 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:07:36,632 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:07:36,745 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:07:36,746 INFO wcs_hmi.td.manager: TD review 25: target=TGT-001 source=GEN1 pan=11.75 tilt=42.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:07:40,278 INFO wcs_hmi.ui: CMD PAN ui_deg=3.90 drive_deg=3.90
+2026-12-16 15:07:40,278 INFO wcs_hmi.ui: CMD TILT ui_deg=35.67 drive_deg=35.67
+2026-12-16 15:07:40,288 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +3.90 deg (v=6 a=8 d=8) TILT +35.67 deg (v=5 a=6 d=6)
+2026-12-16 15:07:40,289 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:08:10,306 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:08:10,308 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:08:10,414 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: TILT +66.71 outside [0, 50]
+2026-12-16 15:08:10,414 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target
+2026-12-16 15:08:12,483 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:08:12,484 INFO wcs_hmi.td.manager: TD review 26: target=TGT-001 source=GEN1 pan=48.57 tilt=11.69 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:08:19,216 INFO wcs_hmi.ui: CMD PAN ui_deg=16.86 drive_deg=16.86
+2026-12-16 15:08:19,217 INFO wcs_hmi.ui: CMD TILT ui_deg=5.39 drive_deg=5.39
+2026-12-16 15:08:19,229 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +16.86 deg (v=6 a=8 d=8) TILT +5.39 deg (v=5 a=6 d=6)
+2026-12-16 15:08:19,230 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:08:49,278 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:08:49,279 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:08:49,395 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: TILT +61.40 outside [0, 50] (+1 similar suppressed)
+2026-12-16 15:08:49,395 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target (+1 similar suppressed)
+2026-12-16 15:08:51,824 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:08:51,824 INFO wcs_hmi.td.manager: TD review 27: target=TGT-001 source=GEN1 pan=49.99 tilt=7.28 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:08:53,453 INFO wcs_hmi.ui: CMD PAN ui_deg=6.56 drive_deg=6.56
+2026-12-16 15:08:53,454 INFO wcs_hmi.ui: CMD TILT ui_deg=16.67 drive_deg=16.67
+2026-12-16 15:08:53,468 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +6.56 deg (v=6 a=8 d=8) TILT +16.67 deg (v=5 a=6 d=6)
+2026-12-16 15:08:53,469 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:09:23,511 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:09:23,511 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:09:23,618 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:09:23,618 INFO wcs_hmi.td.manager: TD review 28: target=TGT-001 source=GEN1 pan=54.58 tilt=17.49 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:09:45,489 INFO wcs_hmi.ui: CMD PAN ui_deg=-48.45 drive_deg=-48.45
+2026-12-16 15:09:45,490 INFO wcs_hmi.ui: CMD TILT ui_deg=9.61 drive_deg=9.61
+2026-12-16 15:09:45,505 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -48.45 deg (v=6 a=8 d=8) TILT +9.61 deg (v=5 a=6 d=6)
+2026-12-16 15:09:45,506 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:10:15,512 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:10:15,513 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:10:15,626 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:10:15,626 INFO wcs_hmi.td.manager: TD review 29: target=TGT-001 source=GEN1 pan=-65.68 tilt=9.13 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:10:18,162 INFO wcs_hmi.ui: CMD PAN ui_deg=75.74 drive_deg=75.74
+2026-12-16 15:10:18,164 INFO wcs_hmi.ui: CMD TILT ui_deg=22.65 drive_deg=22.65
+2026-12-16 15:10:18,216 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +75.74 deg (v=6 a=8 d=8) TILT +22.65 deg (v=5 a=6 d=6)
+2026-12-16 15:10:18,221 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:10:48,272 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:10:48,273 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:10:48,390 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: PAN -109.72 outside [-90, 90] (+2 similar suppressed)
+2026-12-16 15:10:48,390 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target (+2 similar suppressed)
+2026-12-16 15:10:49,742 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:10:49,743 INFO wcs_hmi.td.manager: TD review 30: target=TGT-001 source=GEN1 pan=84.60 tilt=34.52 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:10:51,181 INFO wcs_hmi.ui: CMD PAN ui_deg=-26.68 drive_deg=-26.68
+2026-12-16 15:10:51,181 INFO wcs_hmi.ui: CMD TILT ui_deg=38.22 drive_deg=38.22
+2026-12-16 15:10:51,201 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -26.68 deg (v=6 a=8 d=8) TILT +38.22 deg (v=5 a=6 d=6)
+2026-12-16 15:10:51,202 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:11:18,933 INFO wcs_hmi.ui: CMD TILT ui_deg=0.00 drive_deg=0.00
+2026-12-16 15:11:21,253 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:11:21,254 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:11:21,354 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:11:21,354 INFO wcs_hmi.td.manager: TD review 31: target=TGT-001 source=GEN1 pan=-28.73 tilt=31.20 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:11:36,049 INFO wcs_hmi.ui: CMD PAN ui_deg=26.46 drive_deg=26.46
+2026-12-16 15:11:36,049 INFO wcs_hmi.ui: CMD TILT ui_deg=8.42 drive_deg=8.42
+2026-12-16 15:11:36,092 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +26.46 deg (v=6 a=8 d=8) TILT +8.42 deg (v=5 a=6 d=6)
+2026-12-16 15:11:36,104 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:12:06,161 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:12:06,164 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:12:06,326 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:12:06,326 INFO wcs_hmi.td.manager: TD review 32: target=TGT-001 source=GEN1 pan=81.16 tilt=9.41 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:12:09,382 INFO wcs_hmi.ui: CMD PAN ui_deg=-18.31 drive_deg=-18.31
+2026-12-16 15:12:09,383 INFO wcs_hmi.ui: CMD TILT ui_deg=45.19 drive_deg=45.19
+2026-12-16 15:12:09,422 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -18.31 deg (v=6 a=8 d=8) TILT +45.19 deg (v=5 a=6 d=6)
+2026-12-16 15:12:09,425 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:12:39,473 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:12:39,474 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:12:39,608 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: TILT +67.69 outside [0, 50] (+1 similar suppressed)
+2026-12-16 15:12:39,609 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target (+1 similar suppressed)
+2026-12-16 15:12:40,787 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:12:40,793 INFO wcs_hmi.td.manager: TD review 33: target=TGT-001 source=GEN1 pan=31.40 tilt=29.67 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:14:23,224 INFO wcs_hmi.ui: CMD PAN ui_deg=-7.86 drive_deg=-7.86
+2026-12-16 15:14:23,226 INFO wcs_hmi.ui: CMD TILT ui_deg=6.99 drive_deg=6.99
+2026-12-16 15:14:23,277 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -7.86 deg (v=6 a=8 d=8) TILT +6.99 deg (v=5 a=6 d=6)
+2026-12-16 15:14:23,279 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:14:53,301 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:14:53,302 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:14:53,423 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:14:53,424 INFO wcs_hmi.td.manager: TD review 34: target=TGT-001 source=GEN1 pan=5.08 tilt=49.04 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:15:20,586 INFO wcs_hmi.ui: CMD PAN ui_deg=47.50 drive_deg=47.50
+2026-12-16 15:15:20,588 INFO wcs_hmi.ui: CMD TILT ui_deg=7.98 drive_deg=7.98
+2026-12-16 15:15:20,638 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +47.50 deg (v=6 a=8 d=8) TILT +7.98 deg (v=5 a=6 d=6)
+2026-12-16 15:15:20,641 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:15:50,677 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:15:50,678 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:15:50,802 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: TILT +60.25 outside [0, 50]
+2026-12-16 15:15:50,803 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target
+2026-12-16 15:15:52,458 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:15:52,459 INFO wcs_hmi.td.manager: TD review 35: target=TGT-001 source=GEN1 pan=29.17 tilt=14.06 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:15:53,890 INFO wcs_hmi.ui: CMD PAN ui_deg=27.32 drive_deg=27.32
+2026-12-16 15:15:53,892 INFO wcs_hmi.ui: CMD TILT ui_deg=20.34 drive_deg=20.34
+2026-12-16 15:15:53,942 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +27.32 deg (v=6 a=8 d=8) TILT +20.34 deg (v=5 a=6 d=6)
+2026-12-16 15:15:53,944 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:16:24,001 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:16:24,002 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:16:24,102 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:16:24,104 INFO wcs_hmi.td.manager: TD review 36: target=TGT-001 source=GEN1 pan=45.02 tilt=45.33 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:16:38,726 INFO wcs_hmi.ui: CMD PAN ui_deg=-2.08 drive_deg=-2.08
+2026-12-16 15:16:38,726 INFO wcs_hmi.ui: CMD TILT ui_deg=40.09 drive_deg=40.09
+2026-12-16 15:16:38,772 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -2.08 deg (v=6 a=8 d=8) TILT +40.09 deg (v=5 a=6 d=6)
+2026-12-16 15:16:38,774 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:17:08,806 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:17:08,807 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:17:08,940 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: TILT +65.78 outside [0, 50] (+1 similar suppressed)
+2026-12-16 15:17:08,941 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target (+1 similar suppressed)
+2026-12-16 15:17:09,049 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:17:09,050 INFO wcs_hmi.td.manager: TD review 37: target=TGT-001 source=GEN1 pan=54.32 tilt=10.76 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:17:33,221 INFO wcs_hmi.ui: CMD PAN ui_deg=-82.89 drive_deg=-82.89
+2026-12-16 15:17:33,221 INFO wcs_hmi.ui: CMD TILT ui_deg=0.35 drive_deg=0.35
+2026-12-16 15:17:33,277 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -82.89 deg (v=6 a=8 d=8) TILT +0.35 deg (v=5 a=6 d=6)
+2026-12-16 15:17:33,280 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:18:03,309 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:18:03,310 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:18:03,443 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:18:03,444 INFO wcs_hmi.td.manager: TD review 38: target=TGT-001 source=GEN1 pan=8.50 tilt=18.43 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:18:05,133 INFO wcs_hmi.ui: CMD PAN ui_deg=84.99 drive_deg=84.99
+2026-12-16 15:18:05,134 INFO wcs_hmi.ui: CMD TILT ui_deg=5.35 drive_deg=5.35
+2026-12-16 15:18:05,168 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +84.99 deg (v=6 a=8 d=8) TILT +5.35 deg (v=5 a=6 d=6)
+2026-12-16 15:18:05,169 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:18:35,218 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:18:35,218 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:18:35,339 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: TILT +58.48 outside [0, 50]
+2026-12-16 15:18:35,340 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target
+2026-12-16 15:18:35,761 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:18:35,761 INFO wcs_hmi.td.manager: TD review 39: target=TGT-001 source=GEN1 pan=3.67 tilt=26.34 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:18:37,564 INFO wcs_hmi.ui: CMD PAN ui_deg=89.59 drive_deg=89.59
+2026-12-16 15:18:37,564 INFO wcs_hmi.ui: CMD TILT ui_deg=36.15 drive_deg=36.15
+2026-12-16 15:18:37,602 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +89.59 deg (v=6 a=8 d=8) TILT +36.15 deg (v=5 a=6 d=6)
+2026-12-16 15:18:37,604 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:19:07,743 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:19:07,744 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:19:08,122 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:19:08,123 INFO wcs_hmi.td.manager: TD review 40: target=TGT-001 source=GEN1 pan=79.11 tilt=35.31 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:19:11,533 INFO wcs_hmi.ui: CMD PAN ui_deg=25.24 drive_deg=25.24
+2026-12-16 15:19:11,533 INFO wcs_hmi.ui: CMD TILT ui_deg=2.73 drive_deg=2.73
+2026-12-16 15:19:11,556 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +25.24 deg (v=6 a=8 d=8) TILT +2.73 deg (v=5 a=6 d=6)
+2026-12-16 15:19:11,556 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:19:41,835 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 15:19:41,836 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 15:19:42,010 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: TILT +52.35 outside [0, 50]
+2026-12-16 15:19:42,012 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target
+2026-12-16 15:19:42,792 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:19:42,795 INFO wcs_hmi.td.manager: TD review 41: target=TGT-001 source=GEN1 pan=-11.75 tilt=48.95 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:19:45,487 INFO wcs_hmi.ui: CMD PAN ui_deg=11.13 drive_deg=11.13
+2026-12-16 15:19:45,488 INFO wcs_hmi.ui: CMD TILT ui_deg=48.79 drive_deg=48.79
+2026-12-16 15:19:45,499 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +11.13 deg (v=6 a=8 d=8) TILT +48.79 deg (v=5 a=6 d=6)
+2026-12-16 15:19:45,499 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 15:20:13,723 INFO wcs_hmi.td.manager: TD session 3: TD OFF (panel button 82)
+2026-12-16 15:20:13,724 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> DISABLED
+2026-12-16 15:20:13,725 INFO wcs_hmi.td.manager: TD OFF (panel button 82); mode=CENTRALISED
+2026-12-16 15:21:10,778 INFO wcs_hmi.ui: CMD TILT ui_deg=0.00 drive_deg=0.00
+2026-12-16 15:21:29,181 INFO wcs_hmi.ui: CMD PAN ui_deg=0.00 drive_deg=0.00
+2026-12-16 15:36:28,171 INFO wcs_hmi.td.manager: TD session 4: TD ON (panel button 82)
+2026-12-16 15:36:28,172 INFO wcs_hmi.td.manager: TD state DISABLED -> MONITORING
+2026-12-16 15:36:28,172 INFO wcs_hmi.td.manager: TD ON (panel button 82); mode=CENTRALISED
+2026-12-16 15:36:28,337 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: PAN -96.96 outside [-90, 90]
+2026-12-16 15:36:28,339 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target
+2026-12-16 15:36:29,023 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:36:29,023 INFO wcs_hmi.td.manager: TD review 42: target=TGT-001 source=GEN1 pan=-54.34 tilt=4.64 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:44:24,272 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 15:44:24,272 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 15:44:24,272 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 15:44:30,089 INFO wcs_hmi.td.manager: TD target TGT-001 not presentable: out of drive limits: TILT +66.08 outside [0, 50]
+2026-12-16 15:44:30,089 INFO wcs_hmi.td.manager: TD no candidate presented: no usable target
+2026-12-16 15:44:32,184 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 15:44:32,185 INFO wcs_hmi.td.manager: TD review 43: target=TGT-001 source=GEN1 pan=22.35 tilt=28.60 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 15:44:36,862 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 15:44:36,862 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 15:44:36,863 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 15:44:40,543 INFO wcs_hmi.td.manager: TD session 5: TD OFF (panel button 82)
+2026-12-16 15:44:40,545 INFO wcs_hmi.td.manager: TD state MONITORING -> DISABLED
+2026-12-16 15:44:40,545 INFO wcs_hmi.td.manager: TD OFF (panel button 82); mode=CENTRALISED
+2026-12-16 17:30:03,640 INFO wcs_hmi.td.manager: TD session 6: TD ON (panel button 82)
+2026-12-16 17:30:03,642 INFO wcs_hmi.td.manager: TD state DISABLED -> MONITORING
+2026-12-16 17:30:03,643 INFO wcs_hmi.td.manager: TD ON (panel button 82); mode=CENTRALISED
+2026-12-16 17:30:12,826 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:30:12,827 INFO wcs_hmi.td.manager: TD review 44: target=TGT-001 source=GEN1 pan=90.00 tilt=35.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:30:14,956 INFO wcs_hmi.ui: CMD PAN ui_deg=90.00 drive_deg=90.00
+2026-12-16 17:30:14,956 INFO wcs_hmi.ui: CMD TILT ui_deg=35.00 drive_deg=35.00
+2026-12-16 17:30:14,958 WARNING wcs_hmi.transport: Command TX failed: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-12-16 17:30:14,970 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +90.00 deg (v=6 a=8 d=8) TILT +35.00 deg (v=5 a=6 d=6)
+2026-12-16 17:30:14,971 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 17:30:44,973 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 17:30:44,975 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 17:30:45,140 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:30:45,141 INFO wcs_hmi.td.manager: TD review 45: target=TGT-001 source=GEN1 pan=-90.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:30:46,950 INFO wcs_hmi.ui: CMD PAN ui_deg=-90.00 drive_deg=-90.00
+2026-12-16 17:30:46,950 INFO wcs_hmi.ui: CMD TILT ui_deg=0.00 drive_deg=0.00
+2026-12-16 17:30:46,962 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -90.00 deg (v=6 a=8 d=8) TILT +0.00 deg (v=5 a=6 d=6)
+2026-12-16 17:30:46,966 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 17:31:16,846 INFO wcs_hmi.td.manager: TD drive arrived at target TGT-001
+2026-12-16 17:31:16,846 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 17:31:16,947 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:31:16,948 INFO wcs_hmi.td.manager: TD review 46: target=TGT-001 source=GEN1 pan=-90.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:31:26,882 INFO wcs_hmi.ui: CMD PAN ui_deg=-90.00 drive_deg=-90.00
+2026-12-16 17:31:26,882 INFO wcs_hmi.ui: CMD TILT ui_deg=0.00 drive_deg=0.00
+2026-12-16 17:31:26,895 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN -90.00 deg (v=6 a=8 d=8) TILT +0.00 deg (v=5 a=6 d=6)
+2026-12-16 17:31:26,895 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 17:31:26,935 INFO wcs_hmi.td.manager: TD drive arrived at target TGT-001
+2026-12-16 17:31:26,944 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 17:31:31,953 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:31:31,953 INFO wcs_hmi.td.manager: TD review 47: target=TGT-001 source=GEN1 pan=-90.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:31:34,167 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 17:31:34,167 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 17:31:34,167 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 17:31:40,188 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:31:40,188 INFO wcs_hmi.td.manager: TD review 48: target=TGT-001 source=GEN1 pan=-90.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:31:45,142 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 17:31:45,143 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 17:31:45,144 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 17:31:51,035 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:31:51,035 INFO wcs_hmi.td.manager: TD review 49: target=TGT-001 source=GEN1 pan=45.00 tilt=15.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:31:52,710 INFO wcs_hmi.ui: CMD PAN ui_deg=45.00 drive_deg=45.00
+2026-12-16 17:31:52,711 INFO wcs_hmi.ui: CMD TILT ui_deg=15.00 drive_deg=15.00
+2026-12-16 17:31:52,720 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +45.00 deg (v=6 a=8 d=8) TILT +15.00 deg (v=5 a=6 d=6)
+2026-12-16 17:31:52,721 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 17:32:22,748 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 17:32:22,748 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 17:32:22,852 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:32:22,853 INFO wcs_hmi.td.manager: TD review 50: target=TGT-001 source=GEN1 pan=45.00 tilt=15.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:32:43,453 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 17:32:43,453 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 17:32:43,453 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 17:32:49,530 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:32:49,531 INFO wcs_hmi.td.manager: TD review 51: target=TGT-001 source=GEN1 pan=45.00 tilt=15.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:32:51,501 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 17:32:51,501 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 17:32:51,502 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 17:32:56,667 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:32:56,668 INFO wcs_hmi.td.manager: TD review 52: target=TGT-001 source=GEN1 pan=0.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:33:00,138 INFO wcs_hmi.ui: CMD PAN ui_deg=0.00 drive_deg=0.00
+2026-12-16 17:33:00,139 INFO wcs_hmi.ui: CMD TILT ui_deg=0.00 drive_deg=0.00
+2026-12-16 17:33:00,150 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +0.00 deg (v=6 a=8 d=8) TILT +0.00 deg (v=5 a=6 d=6)
+2026-12-16 17:33:00,151 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 17:33:30,154 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 17:33:30,155 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 17:33:30,266 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:33:30,267 INFO wcs_hmi.td.manager: TD review 53: target=TGT-001 source=GEN1 pan=0.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:33:40,530 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 17:33:40,530 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 17:33:40,531 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 17:33:45,883 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:33:45,883 INFO wcs_hmi.td.manager: TD review 54: target=TGT-001 source=GEN1 pan=0.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:33:47,968 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 17:33:47,969 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 17:33:47,969 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 17:33:53,971 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:33:53,972 INFO wcs_hmi.td.manager: TD review 55: target=TGT-001 source=GEN1 pan=0.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:33:56,032 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 17:33:56,033 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 17:33:56,033 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 17:34:02,030 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:34:02,030 INFO wcs_hmi.td.manager: TD review 56: target=TGT-001 source=GEN1 pan=0.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:34:06,557 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 17:34:06,557 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 17:34:06,558 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 17:34:12,096 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:34:12,096 INFO wcs_hmi.td.manager: TD review 57: target=TGT-001 source=GEN1 pan=0.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:34:13,770 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 17:34:13,770 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 17:34:13,771 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 17:34:19,220 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:34:19,220 INFO wcs_hmi.td.manager: TD review 58: target=TGT-001 source=GEN1 pan=0.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:34:22,112 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 17:34:22,117 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 17:34:22,121 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 17:34:27,026 INFO wcs_hmi.td.manager: TD session 7: TD OFF (panel button 82)
+2026-12-16 17:34:27,027 INFO wcs_hmi.td.manager: TD state MONITORING -> DISABLED
+2026-12-16 17:34:27,027 INFO wcs_hmi.td.manager: TD OFF (panel button 82); mode=CENTRALISED
+2026-12-16 17:35:00,965 INFO wcs_hmi.td.manager: TD session 8: TD ON (panel button 82)
+2026-12-16 17:35:00,966 INFO wcs_hmi.td.manager: TD state DISABLED -> MONITORING
+2026-12-16 17:35:00,966 INFO wcs_hmi.td.manager: TD ON (panel button 82); mode=CENTRALISED
+2026-12-16 17:35:01,113 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:35:01,113 INFO wcs_hmi.td.manager: TD review 59: target=TGT-001 source=GEN1 pan=45.00 tilt=15.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:35:04,996 INFO wcs_hmi.ui: CMD PAN ui_deg=45.00 drive_deg=45.00
+2026-12-16 17:35:04,997 INFO wcs_hmi.ui: CMD TILT ui_deg=15.00 drive_deg=15.00
+2026-12-16 17:35:05,008 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +45.00 deg (v=6 a=8 d=8) TILT +15.00 deg (v=5 a=6 d=6)
+2026-12-16 17:35:05,008 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 17:35:35,027 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 17:35:35,027 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 17:35:35,153 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:35:35,154 INFO wcs_hmi.td.manager: TD review 60: target=TGT-001 source=GEN1 pan=0.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:35:37,054 INFO wcs_hmi.ui: CMD PAN ui_deg=0.00 drive_deg=0.00
+2026-12-16 17:35:37,055 INFO wcs_hmi.ui: CMD TILT ui_deg=0.00 drive_deg=0.00
+2026-12-16 17:35:37,065 INFO wcs_hmi.td.manager: TD ACCEPT: slewing target=TGT-001 PAN +0.00 deg (v=6 a=8 d=8) TILT +0.00 deg (v=5 a=6 d=6)
+2026-12-16 17:35:37,066 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> ACCEPTED_MOVING
+2026-12-16 17:36:07,085 WARNING wcs_hmi.td.manager: TD move timeout for target TGT-001; monitoring resumed
+2026-12-16 17:36:07,085 INFO wcs_hmi.td.manager: TD state ACCEPTED_MOVING -> MONITORING
+2026-12-16 17:36:07,218 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:36:07,219 INFO wcs_hmi.td.manager: TD review 61: target=TGT-001 source=GEN1 pan=0.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:36:13,282 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 17:36:13,282 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 17:36:13,282 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 17:36:18,382 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:36:18,383 INFO wcs_hmi.td.manager: TD review 62: target=TGT-001 source=GEN1 pan=0.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:36:20,956 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 17:36:20,956 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 17:36:20,956 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 17:36:26,433 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:36:26,434 INFO wcs_hmi.td.manager: TD review 63: target=TGT-001 source=GEN1 pan=0.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:38:39,384 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 17:38:39,384 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 17:38:39,385 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 17:38:44,556 INFO wcs_hmi.td.manager: TD state MONITORING -> REVIEW_PENDING
+2026-12-16 17:38:44,557 INFO wcs_hmi.td.manager: TD review 64: target=TGT-001 source=GEN1 pan=0.00 tilt=0.00 distance=1000.000 (3D slant distance from mount (m))
+2026-12-16 17:38:46,046 INFO wcs_hmi.td.manager: TD state REVIEW_PENDING -> REJECTED
+2026-12-16 17:38:46,046 INFO wcs_hmi.td.manager: TD target TGT-001 rejected by operator
+2026-12-16 17:38:46,047 INFO wcs_hmi.td.manager: TD state REJECTED -> MONITORING
+2026-12-16 17:38:48,247 INFO wcs_hmi.td.manager: TD session 9: TD OFF (panel button 82)
+2026-12-16 17:38:48,248 INFO wcs_hmi.td.manager: TD state MONITORING -> DISABLED
+2026-12-16 17:38:48,249 INFO wcs_hmi.td.manager: TD OFF (panel button 82); mode=CENTRALISED
+2026-12-16 17:48:13,726 INFO wcs_hmi.td.manager: TD module stopped

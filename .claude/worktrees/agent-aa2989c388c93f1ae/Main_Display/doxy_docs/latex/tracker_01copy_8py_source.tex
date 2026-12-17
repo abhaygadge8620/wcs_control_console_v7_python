@@ -1,0 +1,262 @@
+\doxysection{tracker copy.\+py}
+\hypertarget{tracker_01copy_8py_source}{}\label{tracker_01copy_8py_source}\index{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/tracker copy.py@{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/tracker copy.py}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00001}00001\ \textcolor{keyword}{import}\ cv2}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00002}00002\ \textcolor{keyword}{import}\ numpy\ \textcolor{keyword}{as}\ np}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00003}00003\ \textcolor{keyword}{import}\ time}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00007}\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker}{00007}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker}{BallTracker}}:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00008}00008\ \ \ \ \ \textcolor{keyword}{def\ }\_\_init\_\_(self,\ servo\_controller,\ camera\_index=0):}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00009}00009\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}\ =\ servo\_controller}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00010}00010\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_afdd7b4059e3c51e99930ec73a0edc682}{cap}}\ =\ cv2.VideoCapture(camera\_index)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00011}00011\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a1113d506549b531062f8c31b97f967d6}{tracking\_enabled}}\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00013}00013\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_adbd42909552ae687c5e3e9060c21a3a4}{prev\_cx}}\ =\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00014}00014\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a7112791e23bfd982d19279387c4f1052}{prev\_cy}}\ =\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00015}00015\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aa2abe474c69a4b3d1629ba2d9a3a3b9e}{velocity\_x}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00016}00016\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a1b26b69813b38d18af00a9b2adae2590}{velocity\_y}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00018}00018\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Gains}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00019}00019\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aac07e36cacf2da7df94a50f22686623c}{MIN\_GAIN}}\ =\ 0.0008}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00020}00020\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aadc877ab3efb5cef37a3d9856125aa3d}{MAX\_GAIN}}\ =\ 0.01}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00021}00021\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aed61f092d64d3a9cf6c2e5e4dea54fcb}{GAIN\_SCALE}}\ =\ 0.0001}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00022}00022\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a23be471133d177395fc6505479192106}{gain}}\ =\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aac07e36cacf2da7df94a50f22686623c}{MIN\_GAIN}}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00024}00024\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ camera\ params}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00025}00025\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a561c6d6c5ad46d88eec0e8a76b9fe609}{frame\_width}}\ =\ 1920}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00026}00026\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ac65dacaa39022825a9e2c439462a7772}{frame\_height}}\ =\ 1080}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00027}00027\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a47e3f6d3c8a36279c5c6186613cc3b85}{FOV\_H}}\ =\ 83.4\ \ \textcolor{comment}{\#\ degrees}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00028}00028\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a5bce5708a48e241523541fe946c1b716}{FOV\_V}}\ =\ 53.1\ \ \textcolor{comment}{\#\ degrees}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00030}00030\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a43bb7492528f775034f7d15fbe309d77}{PIXEL\_TO\_ANGLE\_SCALE}}\ =\ 0.85\ \ \textcolor{comment}{\#\ adjust\ experimentally}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00031}00031\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a5859a11955b98caa40dfc4ff9531d883}{DEG\_PER\_PIXEL\_X}}\ =\ (self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a47e3f6d3c8a36279c5c6186613cc3b85}{FOV\_H}}\ /\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a561c6d6c5ad46d88eec0e8a76b9fe609}{frame\_width}})\ *\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a43bb7492528f775034f7d15fbe309d77}{PIXEL\_TO\_ANGLE\_SCALE}}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00032}00032\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a3083a87514ee5fee8a88e4091b9e98a0}{DEG\_PER\_PIXEL\_Y}}\ =\ (self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a5bce5708a48e241523541fe946c1b716}{FOV\_V}}\ /\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ac65dacaa39022825a9e2c439462a7772}{frame\_height}})\ *\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a43bb7492528f775034f7d15fbe309d77}{PIXEL\_TO\_ANGLE\_SCALE}}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00036}00036\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Deadzone\ and\ thresholds}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00037}00037\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a50edb88c13e77b3d32a497c08401c940}{DEADZONE}}\ =\ 1}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00038}00038\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aa445abbcb2f951b2f78f50395215d57b}{DIST\_THRESHOLD}}\ =\ 2}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00040}00040\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a62142dfad8f3ad0910d523776dc4c6fa}{ANGLE\_TOLERANCE}}\ =\ 360/4096\ \ \textcolor{comment}{\#\ least\ count\ of\ servo\ encoder}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00042}00042\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a6538fa52e60fc32abb0569279fac28ef}{error\_history}}\ =\ []}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00043}00043\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ab0eb8e467079d678b275ba276d9a27b2}{MAX\_HISTORY}}\ =\ 50\ \ \textcolor{comment}{\#\ Adjust\ for\ smoother\ average}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00045}00045\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a84ecb23a6de0be4393511696c27f00fc}{recentered}}\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00048}00048\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_af02ee175362600881f0eb2bffa15ed6e}{lost\_frames}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00050}00050\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Current\ angles}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00051}00051\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aba443937de88b6184b5c87477ad0a7f1}{pan\_angle}}\ =\ (self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.MAX\_ANGLE\_PAN\ +\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.MIN\_ANGLE\_PAN)\ /\ 2}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00052}00052\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aa45c5eb40f304d86d125b316be3af838}{tilt\_angle}}\ =\ (self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.MAX\_ANGLE\_TILT\ +\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.MIN\_ANGLE\_TILT)\ /\ 2}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00054}00054\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Color\ range\ for\ green}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00055}00055\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aa21459d4bd7caf996934a3b17004ab94}{lower\_green}}\ =\ np.array([40,\ 70,\ 70])}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00056}00056\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a17a917f27c6b2902e150e6946b8f113d}{upper\_green}}\ =\ np.array([80,\ 255,\ 255])}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00058}00058\ \ \ \ \ \textcolor{keyword}{def\ }save\_screenshot(self):}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00059}00059\ \ \ \ \ \ \ \ \ ret,\ frame\ =\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_afdd7b4059e3c51e99930ec73a0edc682}{cap}}.read()}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00060}00060\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ ret:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00061}00061\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[ERROR]\ Could\ not\ read\ frame\ for\ screenshot."{}})}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00062}00062\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00063}00063\ \ \ \ \ \ \ \ \ timestamp\ =\ time.strftime(\textcolor{stringliteral}{"{}\%Y\%m\%d\_\%H\%M\%S"{}})}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00064}00064\ \ \ \ \ \ \ \ \ filename\ =\ f\textcolor{stringliteral}{"{}\{timestamp\}.png"{}}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00065}00065\ \ \ \ \ \ \ \ \ frame\ =\ cv2.resize(frame,\ (self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a561c6d6c5ad46d88eec0e8a76b9fe609}{frame\_width}},\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ac65dacaa39022825a9e2c439462a7772}{frame\_height}}))}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00066}00066\ \ \ \ \ \ \ \ \ cv2.imwrite(filename,\ frame)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00067}00067\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[INFO]\ Screenshot\ saved\ as\ \{filename\}"{}})}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00069}\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_afff31f10f72316b55ff5c7e67fed9f00}{00069}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_afff31f10f72316b55ff5c7e67fed9f00}{save\_display\_frame}}(self,\ frame):}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00070}00070\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}Save\ the\ last\ fully\ processed\ display\ frame\ with\ overlays."{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00071}00071\ \ \ \ \ \ \ \ \ timestamp\ =\ time.strftime(\textcolor{stringliteral}{"{}\%Y\%m\%d\_\%H\%M\%S"{}})}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00072}00072\ \ \ \ \ \ \ \ \ filename\ =\ f\textcolor{stringliteral}{"{}\{timestamp\}.png"{}}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00073}00073\ \ \ \ \ \ \ \ \ cv2.imwrite(filename,\ frame)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00074}00074\ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[INFO]\ Screenshot\ saved\ as\ \{filename\}"{}})}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00076}00076\ \ \ \ \ \textcolor{keyword}{def\ }process\_frame(self):}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00077}00077\ \ \ \ \ \ \ \ \ ret,\ frame\ =\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_afdd7b4059e3c51e99930ec73a0edc682}{cap}}.read()}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00078}00078\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ ret:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00079}00079\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00081}00081\ \ \ \ \ \ \ \ \ height,\ width\ =\ frame.shape[:2]}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00082}00082\ \ \ \ \ \ \ \ \ center\_x,\ center\_y\ =\ width\ //\ 2,\ height\ //\ 2}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00084}00084\ \ \ \ \ \ \ \ \ blurred\ =\ cv2.GaussianBlur(frame,\ (11,\ 11),\ 0)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00085}00085\ \ \ \ \ \ \ \ \ hsv\ =\ cv2.cvtColor(blurred,\ cv2.COLOR\_BGR2HSV)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00086}00086\ \ \ \ \ \ \ \ \ mask\ =\ cv2.inRange(hsv,\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aa21459d4bd7caf996934a3b17004ab94}{lower\_green}},\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a17a917f27c6b2902e150e6946b8f113d}{upper\_green}})}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00087}00087\ \ \ \ \ \ \ \ \ mask\ =\ cv2.erode(mask,\ \textcolor{keywordtype}{None},\ iterations=2)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00088}00088\ \ \ \ \ \ \ \ \ mask\ =\ cv2.dilate(mask,\ \textcolor{keywordtype}{None},\ iterations=2)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00090}00090\ \ \ \ \ \ \ \ \ contours,\ \_\ =\ cv2.findContours(mask.copy(),\ cv2.RETR\_EXTERNAL,\ cv2.CHAIN\_APPROX\_SIMPLE)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00091}00091\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00092}00092\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ contours\ \textcolor{keywordflow}{and}\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a1113d506549b531062f8c31b97f967d6}{tracking\_enabled}}:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00093}00093\ \ \ \ \ \ \ \ \ \ \ \ \ c\ =\ max(contours,\ key=cv2.contourArea)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00094}00094\ \ \ \ \ \ \ \ \ \ \ \ \ M\ =\ cv2.moments(c)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00095}00095\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00096}00096\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ M[\textcolor{stringliteral}{"{}m00"{}}]\ >\ 0:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00097}00097\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a84ecb23a6de0be4393511696c27f00fc}{recentered}}\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00098}00098\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cx\ =\ int(M[\textcolor{stringliteral}{"{}m10"{}}]\ /\ M[\textcolor{stringliteral}{"{}m00"{}}])}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00099}00099\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cy\ =\ int(M[\textcolor{stringliteral}{"{}m01"{}}]\ /\ M[\textcolor{stringliteral}{"{}m00"{}}])}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00100}00100\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00101}00101\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ offset\_x\ =\ cx\ -\/\ center\_x}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00102}00102\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ offset\_y\ =\ center\_y\ -\/\ cy\ \ \#\ Inverted\ y}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00103}00103\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00104}00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Estimate\ velocity\ (Δ\ position\ per\ frame)}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00105}00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_adbd42909552ae687c5e3e9060c21a3a4}{prev\_cx}}\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a7112791e23bfd982d19279387c4f1052}{prev\_cy}}\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00106}00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aa2abe474c69a4b3d1629ba2d9a3a3b9e}{velocity\_x}}\ =\ cx\ -\/\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_adbd42909552ae687c5e3e9060c21a3a4}{prev\_cx}}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00107}00107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a1b26b69813b38d18af00a9b2adae2590}{velocity\_y}}\ =\ cy\ -\/\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a7112791e23bfd982d19279387c4f1052}{prev\_cy}}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00108}00108\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00109}00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Predict\ next\ position\ (simple\ linear\ extrapolation)}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00110}00110\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ predicted\_cx\ =\ int(cx\ +\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aa2abe474c69a4b3d1629ba2d9a3a3b9e}{velocity\_x}})}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00111}00111\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ predicted\_cy\ =\ int(cy\ +\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a1b26b69813b38d18af00a9b2adae2590}{velocity\_y}})}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00112}00112\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00113}00113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Clamp\ within\ frame\ size}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00114}00114\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ predicted\_cx\ =\ max(0,\ min(predicted\_cx,\ frame.shape[1]\ -\/\ 1))}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00115}00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ predicted\_cy\ =\ max(0,\ min(predicted\_cy,\ frame.shape[0]\ -\/\ 1))}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00116}00116\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00117}00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Calculate\ offset\ from\ center\ using\ predicted\ position}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00118}00118\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ offset\_x\ =\ predicted\_cx\ -\/\ center\_x}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00119}00119\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ offset\_y\ =\ center\_y\ -\/\ predicted\_cy\ \ \textcolor{comment}{\#\ Inverted\ Y-\/axis}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00120}00120\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00121}00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Update\ last\ position}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00122}00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_adbd42909552ae687c5e3e9060c21a3a4}{prev\_cx}}\ =\ cx}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00123}00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a7112791e23bfd982d19279387c4f1052}{prev\_cy}}\ =\ cy}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00124}00124\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00125}00125\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ draw\ predtion}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00126}00126\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.circle(frame,\ (predicted\_cx,\ predicted\_cy),\ 5,\ (0,\ 0,\ 255),\ -\/1)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00127}00127\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00128}00128\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Deadzone}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00129}00129\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ if\ abs(offset\_x)\ <\ self.DEADZONE:}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00130}00130\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ \ \ \ \ offset\_x\ =\ 0}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00131}00131\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ if\ abs(offset\_y)\ <\ self.DEADZONE:}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00132}00132\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ \ \ \ \ offset\_y\ =\ 0}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00133}00133\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00134}00134\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Ratiometric\ gain}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00135}00135\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ error\_mag\ =\ np.hypot(offset\_x,\ offset\_y)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00136}00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a23be471133d177395fc6505479192106}{gain}}\ =\ min(self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aadc877ab3efb5cef37a3d9856125aa3d}{MAX\_GAIN}},\ max(self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aac07e36cacf2da7df94a50f22686623c}{MIN\_GAIN}},\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aac07e36cacf2da7df94a50f22686623c}{MIN\_GAIN}}\ +\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aed61f092d64d3a9cf6c2e5e4dea54fcb}{GAIN\_SCALE}}\ *\ error\_mag))}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00137}00137\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00138}00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ process\ error\_mag\ for\ debug}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00139}00139\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a6538fa52e60fc32abb0569279fac28ef}{error\_history}}.append(error\_mag)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00140}00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ len(self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a6538fa52e60fc32abb0569279fac28ef}{error\_history}})\ >\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ab0eb8e467079d678b275ba276d9a27b2}{MAX\_HISTORY}}:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00141}00141\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a6538fa52e60fc32abb0569279fac28ef}{error\_history}}.pop(0)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00142}00142\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00143}00143\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ avg\_error\ =\ sum(self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a6538fa52e60fc32abb0569279fac28ef}{error\_history}})\ /\ len(self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a6538fa52e60fc32abb0569279fac28ef}{error\_history}})}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00144}00144\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ max\_error\ =\ max(self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a6538fa52e60fc32abb0569279fac28ef}{error\_history}})}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00145}00145\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ min\_error\ =\ min(self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a6538fa52e60fc32abb0569279fac28ef}{error\_history}})}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00146}00146\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00147}00147\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Speed\ and\ accel\ scaling}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00148}00148\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.speed\ =\ int(min(self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.BASE\_SPEED\ +\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.SPEED\_SCALE\ *\ error\_mag,\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.MAX\_SPEED))}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00149}00149\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.accel\ =\ int(min(self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.BASE\_ACCEL\ +\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.ACCEL\_SCALE\ *\ error\_mag,\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.MAX\_ACCEL))}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00150}00150\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00151}00151\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Apply\ proportional\ control}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00152}00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aba443937de88b6184b5c87477ad0a7f1}{pan\_angle}}\ +=\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a23be471133d177395fc6505479192106}{gain}}\ *\ offset\_x}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00153}00153\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aa45c5eb40f304d86d125b316be3af838}{tilt\_angle}}\ -\/=\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a23be471133d177395fc6505479192106}{gain}}\ *\ offset\_y}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00154}00154\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00155}00155\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aba443937de88b6184b5c87477ad0a7f1}{pan\_angle}}\ =\ max(self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.MIN\_ANGLE\_PAN,\ min(self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.MAX\_ANGLE\_PAN,\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aba443937de88b6184b5c87477ad0a7f1}{pan\_angle}}))}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00156}00156\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aa45c5eb40f304d86d125b316be3af838}{tilt\_angle}}\ =\ max(self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.MIN\_ANGLE\_TILT,\ min(self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.MAX\_ANGLE\_TILT,\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_aa45c5eb40f304d86d125b316be3af838}{tilt\_angle}}))}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00157}00157\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00158}00158\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pan\_correction\ =\ offset\_x\ *\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a5859a11955b98caa40dfc4ff9531d883}{DEG\_PER\_PIXEL\_X}}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00159}00159\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tilt\_correction\ =\ offset\_y\ *\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a3083a87514ee5fee8a88e4091b9e98a0}{DEG\_PER\_PIXEL\_Y}}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00160}00160\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00161}00161\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Gett\ current\ angles\ from\ servo\ feedback}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00162}00162\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ current\_pan\ =\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.pan\_angle\_deg}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00163}00163\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ current\_tilt\ =\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.tilt\_angle\_deg}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00164}00164\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00165}00165\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ if\ current\_pan\ is\ not\ None\ and\ current\_tilt\ is\ not\ None:}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00166}00166\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ \ \ \ \ pan\_error\_deg\ =\ abs(self.pan\_angle\ -\/\ current\_pan)}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00167}00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ \ \ \ \ tilt\_error\_deg\ =\ abs(self.tilt\_angle\ -\/\ current\_tilt)}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00168}00168\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00169}00169\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ \ \ \ \ if\ pan\_error\_deg\ >\ self.ANGLE\_TOLERANCE:}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00170}00170\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ \ \ \ \ \ \ \ \ self.servo.send\_command(self.pan\_angle,\ self.servo.PAN\_ID)}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00171}00171\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00172}00172\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ \ \ \ \ if\ tilt\_error\_deg\ >\ self.ANGLE\_TOLERANCE:}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00173}00173\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ \ \ \ \ \ \ \ \ self.servo.send\_command(self.tilt\_angle,\ self.servo.TILT\_ID)}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00174}00174\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00175}00175\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00176}00176\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00177}00177\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ current\_pan\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ current\_tilt\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00178}00178\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ target\_pan\ =\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.pan\_angle\_deg\ +\ pan\_correction}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00179}00179\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ target\_tilt\ =\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.tilt\_angle\_deg\ -\/\ tilt\_correction}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00180}00180\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00181}00181\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ target\_pan\ =\ np.clip(target\_pan,\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.MIN\_ANGLE\_PAN,\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.MAX\_ANGLE\_PAN)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00182}00182\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ target\_tilt\ =\ np.clip(target\_tilt,\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.MIN\_ANGLE\_TILT,\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.MAX\_ANGLE\_TILT)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00183}00183\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00184}00184\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ abs(target\_pan\ -\/\ current\_pan)\ >\ 1.0\ \textcolor{keywordflow}{or}\ abs(target\_tilt\ -\/\ current\_tilt)\ >\ 1.0:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00185}00185\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[DEBUG]\ Mismatch:\ Pan\ Δ=\{target\_pan\ -\/\ current\_pan:.2f\},\ Tilt\ Δ=\{target\_tilt\ -\/\ current\_tilt:.2f\}"{}})}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00186}00186\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00187}00187\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00188}00188\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ abs(target\_pan\ -\/\ current\_pan)\ >\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a62142dfad8f3ad0910d523776dc4c6fa}{ANGLE\_TOLERANCE}}:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00189}00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.send\_command(target\_pan,\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.PAN\_ID)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00190}00190\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00191}00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ abs(target\_tilt\ -\/\ current\_tilt)\ >\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a62142dfad8f3ad0910d523776dc4c6fa}{ANGLE\_TOLERANCE}}:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00192}00192\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.send\_command(target\_tilt,\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.TILT\_ID)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00193}00193\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00194}00194\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00195}00195\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00196}00196\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00197}00197\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00198}00198\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ self.servo.send\_command(self.pan\_angle,\ self.servo.PAN\_ID)}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00199}00199\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ self.servo.send\_command(self.tilt\_angle,\ self.servo.TILT\_ID)}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00200}00200\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00201}00201\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Draw\ visuals}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00202}00202\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.circle(frame,\ (cx,\ cy),\ 5,\ (255,\ 0,\ 0),\ -\/1)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00203}00203\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ x,\ y,\ w,\ h\ =\ cv2.boundingRect(c)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00204}00204\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.rectangle(frame,\ (x,\ y),\ (x\ +\ w,\ y\ +\ h),\ (0,\ 255,\ 255),\ 2)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00205}00205\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00206}00206\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Display\ current\ gain\ in\ top-\/right\ corner}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00207}00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ gain\_text\ =\ f\textcolor{stringliteral}{"{}Gain:\ \{self.gain:.5f\}"{}}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00208}00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.putText(frame,\ gain\_text,\ (frame.shape[1]\ -\/\ 160,\ 30),}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00209}00209\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.FONT\_HERSHEY\_SIMPLEX,\ 0.6,\ (0,\ 255,\ 255),\ 2)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00210}00210\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00211}00211\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.putText(frame,\ f\textcolor{stringliteral}{"{}ErrorMag:\ \{error\_mag:.1f\}"{}},\ (frame.shape[1]\ -\/\ 160,\ 60),}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00212}00212\ \ \ \ \ \ \ \ \ \ \ \ \ cv2.FONT\_HERSHEY\_SIMPLEX,\ 0.6,\ (255,\ 255,\ 255),\ 2)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00213}00213\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00214}00214\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.putText(frame,\ f\textcolor{stringliteral}{"{}AvgErr:\ \{avg\_error:.1f\}"{}},\ (frame.shape[1]\ -\/\ 160,\ 90),}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00215}00215\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.FONT\_HERSHEY\_SIMPLEX,\ 0.6,\ (100,\ 255,\ 255),\ 2)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00216}00216\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.putText(frame,\ f\textcolor{stringliteral}{"{}MaxErr:\ \{max\_error:.1f\}"{}},\ (frame.shape[1]\ -\/\ 160,\ 120),}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00217}00217\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.FONT\_HERSHEY\_SIMPLEX,\ 0.6,\ (0,\ 180,\ 255),\ 2)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00218}00218\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.putText(frame,\ f\textcolor{stringliteral}{"{}MinErr:\ \{min\_error:.1f\}"{}},\ (frame.shape[1]\ -\/\ 160,\ 150),}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00219}00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.FONT\_HERSHEY\_SIMPLEX,\ 0.6,\ (0,\ 100,\ 255),\ 2)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00220}00220\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00221}00221\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00222}00222\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Display\ Commanded\ vs\ Actual\ Angles}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00223}00223\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ current\_pan\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}\ \textcolor{keywordflow}{and}\ current\_tilt\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00224}00224\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.putText(frame,\ f\textcolor{stringliteral}{"{}Pan\ Cmd:\ \{self.pan\_angle:.1f\}"{}},\ (frame.shape[1]\ -\/\ 160,\ 180),}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00225}00225\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.FONT\_HERSHEY\_SIMPLEX,\ 0.6,\ (255,\ 200,\ 100),\ 2)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00226}00226\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.putText(frame,\ f\textcolor{stringliteral}{"{}Pan\ Act:\ \{current\_pan:.1f\}"{}},\ (frame.shape[1]\ -\/\ 160,\ 210),}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00227}00227\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.FONT\_HERSHEY\_SIMPLEX,\ 0.6,\ (255,\ 150,\ 80),\ 2)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00228}00228\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00229}00229\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.putText(frame,\ f\textcolor{stringliteral}{"{}Tilt\ Cmd:\ \{self.tilt\_angle:.1f\}"{}},\ (frame.shape[1]\ -\/\ 160,\ 240),}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00230}00230\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.FONT\_HERSHEY\_SIMPLEX,\ 0.6,\ (180,\ 255,\ 180),\ 2)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00231}00231\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.putText(frame,\ f\textcolor{stringliteral}{"{}Tilt\ Act:\ \{current\_tilt:.1f\}"{}},\ (frame.shape[1]\ -\/\ 160,\ 270),}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00232}00232\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.FONT\_HERSHEY\_SIMPLEX,\ 0.6,\ (130,\ 255,\ 130),\ 2)}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00233}00233\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00234}00234\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00235}00235\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00236}00236\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a1113d506549b531062f8c31b97f967d6}{tracking\_enabled}}:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00237}00237\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_af02ee175362600881f0eb2bffa15ed6e}{lost\_frames}}\ +=\ 1}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00238}00238\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_af02ee175362600881f0eb2bffa15ed6e}{lost\_frames}}\ >=\ 50\ \textcolor{keywordflow}{and}\ \textcolor{keywordflow}{not}\ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a84ecb23a6de0be4393511696c27f00fc}{recentered}}:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00239}00239\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[INFO]\ Target\ lost.\ Re-\/centering\ mount."{}})}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00240}00240\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_ad99c823d174160969c9841fecd4e63e9}{servo}}.center\_mount()}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00241}00241\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a84ecb23a6de0be4393511696c27f00fc}{recentered}}\ =\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00242}00242\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00243}00243\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_af02ee175362600881f0eb2bffa15ed6e}{lost\_frames}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00244}00244\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a84ecb23a6de0be4393511696c27f00fc}{recentered}}\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00245}00245\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00246}00246\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00247}00247\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ frame}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00248}00248\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00249}00249\ \ \ \ \ \textcolor{keyword}{def\ }start\_tracking(self):}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00250}00250\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a1113d506549b531062f8c31b97f967d6}{tracking\_enabled}}\ =\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00251}00251\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00252}00252\ \ \ \ \ \textcolor{keyword}{def\ }stop\_tracking(self):}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00253}00253\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_a1113d506549b531062f8c31b97f967d6}{tracking\_enabled}}\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00254}00254\ }
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00255}00255\ \ \ \ \ \textcolor{keyword}{def\ }release(self):}
+\DoxyCodeLine{\Hypertarget{tracker_01copy_8py_source_l00256}00256\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classtracker_01copy_1_1_ball_tracker_afdd7b4059e3c51e99930ec73a0edc682}{cap}}.release()}
+
+\end{DoxyCode}

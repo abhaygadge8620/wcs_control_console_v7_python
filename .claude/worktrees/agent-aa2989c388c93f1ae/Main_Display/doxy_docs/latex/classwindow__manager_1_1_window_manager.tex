@@ -1,0 +1,401 @@
+\doxysection{window\+\_\+manager.\+Window\+Manager Class Reference}
+\hypertarget{classwindow__manager_1_1_window_manager}{}\label{classwindow__manager_1_1_window_manager}\index{window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_ab5ba6ad3ee24d882e3fe5fb2ef342279}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, servo\+\_\+controller, window\+\_\+name=\"{}Webcam Viewer\"{})
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_ac3c44c9020fac0c7942268f915cee2ec}{create\+\_\+window}} (self)
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_ad23e649627d51a277978e49b440c1aa5}{mouse\+\_\+event\+\_\+handler}} (self, event, x, y, flags, param)
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a125f76bd368bbdadb6096c9259164ef3}{get\+\_\+active\+\_\+monitor\+\_\+geometry}} (self, window\+\_\+title=\"{}Webcam OSD App\"{})
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a560349dac30278d6702d9c478ef19a54}{toggle\+\_\+fullscreen}} (self)
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a46e158c653ce970fea48e83aa21d15b3}{toggle\+\_\+graticule\+\_\+mode}} (self)
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a38ad9700c75a409f143e92191cb09ca5}{show\+\_\+fps}} (self, frame, fps)
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a27d9c8f4df2823bc11d2d6075e302f14}{draw\+\_\+heading\+\_\+graticule}} (self, frame, heading\+\_\+angle)
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a03f99d66bfc2cb73718aec33aa5e079d}{draw\+\_\+pan\+\_\+graticule}} (self, frame, angle)
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a537b011377a3275623128f676f433cec}{draw\+\_\+tilt\+\_\+graticule}} (self, frame, angle)
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a6cb06b87d1e166bb840a2be0917ee305}{draw\+\_\+graticule}} (self, frame)
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a6a6ef7a8a80695cec648eea23fe783c7}{draw\+\_\+navigation\+\_\+block}} (self, frame, lat, lon, cog, sog, alt, accuracy, utc\+\_\+datetime, satellites\+\_\+used)
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_af5517ab403e9644f4ae9cade53b7e6f4}{format\+\_\+dms\+\_\+simple}} (self, decimal\+\_\+deg, is\+\_\+lat=True)
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a530db320eb93d100d1b53702b4077e52}{draw\+\_\+satellite\+\_\+icon}} (self, frame, x, y, color=(0, 255, 0))
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_ae89f3533f1ac265b6a3401985f839fd5}{show\+\_\+frame}} (self, frame)
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_aa625f5c4ae4260fc96319e8df7f544b0}{destroy\+\_\+window}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_afe0359965ce70dcb8d9a1bfc32f55c48}{window\+\_\+name}}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_af1e3f38183b3adcd49a35339fe5a50ad}{fullscreen}}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_af0dc9011a8aafda1f69915c6c716ec3b}{graticule\+\_\+modes}}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_ad2932c6795ab58257ba3a0c5f7b0253a}{current\+\_\+mode\+\_\+index}}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a65837d6ec11d9f3c32ece73d8f576537}{last\+\_\+time}}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a36ee560d20d5b7fc13bef727758a1510}{servo\+\_\+controller}}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a687179215857f7097b6fe0499a7344a2}{hfov\+\_\+deg}}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a2d4314ee0335af0be453c7024f8b7903}{vfov\+\_\+deg}}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a200682fbf0f52e88f2c38399f7229d3d}{frame\+\_\+width}}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_ae3a5b03f63ecb5017b730f41b16783ef}{frame\+\_\+height}}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a6248e617e85e0c18c999f18a668b5831}{FOV\+\_\+\+DIAGONAL}}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a95882b5597582c019467cfabcb91adf2}{FOV\+\_\+H}}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a7a402222446dedca7f568b8f1faee6bc}{FOV\+\_\+V}}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_a485e2df013821883b96b9fbc65b2f91f}{mouse\+\_\+event\+\_\+handler}}
+\item 
+\mbox{\hyperlink{classwindow__manager_1_1_window_manager_aade4382cb0067640b09df02cb5f57384}{current\+\_\+frame\+\_\+size}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00024}{24}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classwindow__manager_1_1_window_manager_ab5ba6ad3ee24d882e3fe5fb2ef342279}\label{classwindow__manager_1_1_window_manager_ab5ba6ad3ee24d882e3fe5fb2ef342279} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{servo\+\_\+controller,  }\item[{}]{window\+\_\+name = {\ttfamily \"{}Webcam~Viewer\"{}} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00025}{25}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classwindow__manager_1_1_window_manager_ac3c44c9020fac0c7942268f915cee2ec}\label{classwindow__manager_1_1_window_manager_ac3c44c9020fac0c7942268f915cee2ec} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!create\_window@{create\_window}}
+\index{create\_window@{create\_window}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{create\_window()}{create\_window()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+create\+\_\+window (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00051}{51}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_aa625f5c4ae4260fc96319e8df7f544b0}\label{classwindow__manager_1_1_window_manager_aa625f5c4ae4260fc96319e8df7f544b0} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!destroy\_window@{destroy\_window}}
+\index{destroy\_window@{destroy\_window}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{destroy\_window()}{destroy\_window()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+destroy\+\_\+window (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00697}{697}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a6cb06b87d1e166bb840a2be0917ee305}\label{classwindow__manager_1_1_window_manager_a6cb06b87d1e166bb840a2be0917ee305} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!draw\_graticule@{draw\_graticule}}
+\index{draw\_graticule@{draw\_graticule}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{draw\_graticule()}{draw\_graticule()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+draw\+\_\+graticule (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{frame }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00468}{468}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a27d9c8f4df2823bc11d2d6075e302f14}\label{classwindow__manager_1_1_window_manager_a27d9c8f4df2823bc11d2d6075e302f14} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!draw\_heading\_graticule@{draw\_heading\_graticule}}
+\index{draw\_heading\_graticule@{draw\_heading\_graticule}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{draw\_heading\_graticule()}{draw\_heading\_graticule()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+draw\+\_\+heading\+\_\+graticule (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{frame,  }\item[{}]{heading\+\_\+angle }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00185}{185}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a6a6ef7a8a80695cec648eea23fe783c7}\label{classwindow__manager_1_1_window_manager_a6a6ef7a8a80695cec648eea23fe783c7} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!draw\_navigation\_block@{draw\_navigation\_block}}
+\index{draw\_navigation\_block@{draw\_navigation\_block}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{draw\_navigation\_block()}{draw\_navigation\_block()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+draw\+\_\+navigation\+\_\+block (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{frame,  }\item[{}]{lat,  }\item[{}]{lon,  }\item[{}]{cog,  }\item[{}]{sog,  }\item[{}]{alt,  }\item[{}]{accuracy,  }\item[{}]{utc\+\_\+datetime,  }\item[{}]{satellites\+\_\+used }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00594}{594}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a03f99d66bfc2cb73718aec33aa5e079d}\label{classwindow__manager_1_1_window_manager_a03f99d66bfc2cb73718aec33aa5e079d} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!draw\_pan\_graticule@{draw\_pan\_graticule}}
+\index{draw\_pan\_graticule@{draw\_pan\_graticule}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{draw\_pan\_graticule()}{draw\_pan\_graticule()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+draw\+\_\+pan\+\_\+graticule (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{frame,  }\item[{}]{angle }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00284}{284}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a530db320eb93d100d1b53702b4077e52}\label{classwindow__manager_1_1_window_manager_a530db320eb93d100d1b53702b4077e52} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!draw\_satellite\_icon@{draw\_satellite\_icon}}
+\index{draw\_satellite\_icon@{draw\_satellite\_icon}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{draw\_satellite\_icon()}{draw\_satellite\_icon()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+draw\+\_\+satellite\+\_\+icon (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{frame,  }\item[{}]{x,  }\item[{}]{y,  }\item[{}]{color = {\ttfamily (0,~255,~0)} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00684}{684}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a537b011377a3275623128f676f433cec}\label{classwindow__manager_1_1_window_manager_a537b011377a3275623128f676f433cec} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!draw\_tilt\_graticule@{draw\_tilt\_graticule}}
+\index{draw\_tilt\_graticule@{draw\_tilt\_graticule}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{draw\_tilt\_graticule()}{draw\_tilt\_graticule()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+draw\+\_\+tilt\+\_\+graticule (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{frame,  }\item[{}]{angle }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00378}{378}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_af5517ab403e9644f4ae9cade53b7e6f4}\label{classwindow__manager_1_1_window_manager_af5517ab403e9644f4ae9cade53b7e6f4} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!format\_dms\_simple@{format\_dms\_simple}}
+\index{format\_dms\_simple@{format\_dms\_simple}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{format\_dms\_simple()}{format\_dms\_simple()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+format\+\_\+dms\+\_\+simple (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{decimal\+\_\+deg,  }\item[{}]{is\+\_\+lat = {\ttfamily True} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00673}{673}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a125f76bd368bbdadb6096c9259164ef3}\label{classwindow__manager_1_1_window_manager_a125f76bd368bbdadb6096c9259164ef3} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!get\_active\_monitor\_geometry@{get\_active\_monitor\_geometry}}
+\index{get\_active\_monitor\_geometry@{get\_active\_monitor\_geometry}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{get\_active\_monitor\_geometry()}{get\_active\_monitor\_geometry()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+get\+\_\+active\+\_\+monitor\+\_\+geometry (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{window\+\_\+title = {\ttfamily \"{}Webcam~OSD~App\"{}} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00104}{104}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_ad23e649627d51a277978e49b440c1aa5}\label{classwindow__manager_1_1_window_manager_ad23e649627d51a277978e49b440c1aa5} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!mouse\_event\_handler@{mouse\_event\_handler}}
+\index{mouse\_event\_handler@{mouse\_event\_handler}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{mouse\_event\_handler()}{mouse\_event\_handler()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+mouse\+\_\+event\+\_\+handler (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{event,  }\item[{}]{x,  }\item[{}]{y,  }\item[{}]{flags,  }\item[{}]{param }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00068}{68}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a38ad9700c75a409f143e92191cb09ca5}\label{classwindow__manager_1_1_window_manager_a38ad9700c75a409f143e92191cb09ca5} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!show\_fps@{show\_fps}}
+\index{show\_fps@{show\_fps}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{show\_fps()}{show\_fps()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+show\+\_\+fps (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{frame,  }\item[{}]{fps }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00135}{135}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_ae89f3533f1ac265b6a3401985f839fd5}\label{classwindow__manager_1_1_window_manager_ae89f3533f1ac265b6a3401985f839fd5} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!show\_frame@{show\_frame}}
+\index{show\_frame@{show\_frame}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{show\_frame()}{show\_frame()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+show\+\_\+frame (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{frame }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00691}{691}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a560349dac30278d6702d9c478ef19a54}\label{classwindow__manager_1_1_window_manager_a560349dac30278d6702d9c478ef19a54} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!toggle\_fullscreen@{toggle\_fullscreen}}
+\index{toggle\_fullscreen@{toggle\_fullscreen}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{toggle\_fullscreen()}{toggle\_fullscreen()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+toggle\+\_\+fullscreen (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00124}{124}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a46e158c653ce970fea48e83aa21d15b3}\label{classwindow__manager_1_1_window_manager_a46e158c653ce970fea48e83aa21d15b3} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!toggle\_graticule\_mode@{toggle\_graticule\_mode}}
+\index{toggle\_graticule\_mode@{toggle\_graticule\_mode}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{toggle\_graticule\_mode()}{toggle\_graticule\_mode()}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+toggle\+\_\+graticule\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00131}{131}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classwindow__manager_1_1_window_manager_aade4382cb0067640b09df02cb5f57384}\label{classwindow__manager_1_1_window_manager_aade4382cb0067640b09df02cb5f57384} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!current\_frame\_size@{current\_frame\_size}}
+\index{current\_frame\_size@{current\_frame\_size}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{current\_frame\_size}{current\_frame\_size}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+current\+\_\+frame\+\_\+size}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00692}{692}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_ad2932c6795ab58257ba3a0c5f7b0253a}\label{classwindow__manager_1_1_window_manager_ad2932c6795ab58257ba3a0c5f7b0253a} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!current\_mode\_index@{current\_mode\_index}}
+\index{current\_mode\_index@{current\_mode\_index}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{current\_mode\_index}{current\_mode\_index}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+current\+\_\+mode\+\_\+index}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00036}{36}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a6248e617e85e0c18c999f18a668b5831}\label{classwindow__manager_1_1_window_manager_a6248e617e85e0c18c999f18a668b5831} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!FOV\_DIAGONAL@{FOV\_DIAGONAL}}
+\index{FOV\_DIAGONAL@{FOV\_DIAGONAL}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{FOV\_DIAGONAL}{FOV\_DIAGONAL}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+FOV\+\_\+\+DIAGONAL}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00045}{45}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a95882b5597582c019467cfabcb91adf2}\label{classwindow__manager_1_1_window_manager_a95882b5597582c019467cfabcb91adf2} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!FOV\_H@{FOV\_H}}
+\index{FOV\_H@{FOV\_H}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{FOV\_H}{FOV\_H}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+FOV\+\_\+H}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00046}{46}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a7a402222446dedca7f568b8f1faee6bc}\label{classwindow__manager_1_1_window_manager_a7a402222446dedca7f568b8f1faee6bc} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!FOV\_V@{FOV\_V}}
+\index{FOV\_V@{FOV\_V}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{FOV\_V}{FOV\_V}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+FOV\+\_\+V}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00047}{47}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_ae3a5b03f63ecb5017b730f41b16783ef}\label{classwindow__manager_1_1_window_manager_ae3a5b03f63ecb5017b730f41b16783ef} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!frame\_height@{frame\_height}}
+\index{frame\_height@{frame\_height}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{frame\_height}{frame\_height}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+frame\+\_\+height}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00044}{44}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a200682fbf0f52e88f2c38399f7229d3d}\label{classwindow__manager_1_1_window_manager_a200682fbf0f52e88f2c38399f7229d3d} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!frame\_width@{frame\_width}}
+\index{frame\_width@{frame\_width}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{frame\_width}{frame\_width}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+frame\+\_\+width}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00043}{43}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_af1e3f38183b3adcd49a35339fe5a50ad}\label{classwindow__manager_1_1_window_manager_af1e3f38183b3adcd49a35339fe5a50ad} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!fullscreen@{fullscreen}}
+\index{fullscreen@{fullscreen}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{fullscreen}{fullscreen}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+fullscreen}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00027}{27}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_af0dc9011a8aafda1f69915c6c716ec3b}\label{classwindow__manager_1_1_window_manager_af0dc9011a8aafda1f69915c6c716ec3b} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!graticule\_modes@{graticule\_modes}}
+\index{graticule\_modes@{graticule\_modes}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{graticule\_modes}{graticule\_modes}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+graticule\+\_\+modes}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00028}{28}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a687179215857f7097b6fe0499a7344a2}\label{classwindow__manager_1_1_window_manager_a687179215857f7097b6fe0499a7344a2} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!hfov\_deg@{hfov\_deg}}
+\index{hfov\_deg@{hfov\_deg}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{hfov\_deg}{hfov\_deg}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+hfov\+\_\+deg}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00039}{39}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a65837d6ec11d9f3c32ece73d8f576537}\label{classwindow__manager_1_1_window_manager_a65837d6ec11d9f3c32ece73d8f576537} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!last\_time@{last\_time}}
+\index{last\_time@{last\_time}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{last\_time}{last\_time}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+last\+\_\+time}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00037}{37}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a485e2df013821883b96b9fbc65b2f91f}\label{classwindow__manager_1_1_window_manager_a485e2df013821883b96b9fbc65b2f91f} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!mouse\_event\_handler@{mouse\_event\_handler}}
+\index{mouse\_event\_handler@{mouse\_event\_handler}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{mouse\_event\_handler}{mouse\_event\_handler}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+mouse\+\_\+event\+\_\+handler}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00064}{64}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a36ee560d20d5b7fc13bef727758a1510}\label{classwindow__manager_1_1_window_manager_a36ee560d20d5b7fc13bef727758a1510} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!servo\_controller@{servo\_controller}}
+\index{servo\_controller@{servo\_controller}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{servo\_controller}{servo\_controller}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+servo\+\_\+controller}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00038}{38}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_a2d4314ee0335af0be453c7024f8b7903}\label{classwindow__manager_1_1_window_manager_a2d4314ee0335af0be453c7024f8b7903} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!vfov\_deg@{vfov\_deg}}
+\index{vfov\_deg@{vfov\_deg}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{vfov\_deg}{vfov\_deg}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+vfov\+\_\+deg}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00040}{40}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+\Hypertarget{classwindow__manager_1_1_window_manager_afe0359965ce70dcb8d9a1bfc32f55c48}\label{classwindow__manager_1_1_window_manager_afe0359965ce70dcb8d9a1bfc32f55c48} 
+\index{window\_manager.WindowManager@{window\_manager.WindowManager}!window\_name@{window\_name}}
+\index{window\_name@{window\_name}!window\_manager.WindowManager@{window\_manager.WindowManager}}
+\doxysubsubsection{\texorpdfstring{window\_name}{window\_name}}
+{\footnotesize\ttfamily window\+\_\+manager.\+Window\+Manager.\+window\+\_\+name}
+
+
+
+Definition at line \mbox{\hyperlink{window__manager_8py_source_l00026}{26}} of file \mbox{\hyperlink{window__manager_8py_source}{window\+\_\+manager.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+D\+:/\+Organised/\+Development/\+Python/\+Bouncing\+Ball\+Generator/\+UI Project/modules/window\+\_\+manager.\+py\end{DoxyCompactItemize}

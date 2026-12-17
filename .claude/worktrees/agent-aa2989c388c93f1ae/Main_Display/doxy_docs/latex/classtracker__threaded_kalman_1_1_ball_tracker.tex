@@ -1,0 +1,378 @@
+\doxysection{tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker Class Reference}
+\hypertarget{classtracker__threaded_kalman_1_1_ball_tracker}{}\label{classtracker__threaded_kalman_1_1_ball_tracker}\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a294a542e35e9f19b95df0dc646cc8097}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, servo\+\_\+controller, camera\+\_\+index=0)
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_abc36a02e80760dc60057378e69cb83d1}{save\+\_\+display\+\_\+frame}} (self, frame)
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a5fcf95018e9b9fab282d235f9936d58c}{process\+\_\+frame}} (self)
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a5be99ad73c1dd64b1a9d6aca7f888fed}{start\+\_\+tracking}} (self)
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_ae0ac6960220a09418a68ec6fa9eab368}{stop\+\_\+tracking}} (self)
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_ad7c193c894ccb09bf31c831b61085aee}{release}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_ad7243b051d6c8b78e339968ab46fe872}{servo}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_aaeee0b01a22e88fdfe512e707f857819}{cap}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a49041ea1557075d615a83723de7f0cfc}{tracking\+\_\+enabled}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a43d3dc4bf806183ef745f56825d6a133}{frame\+\_\+width}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_ae3be3e1a9f99e464718b9dabb0529986}{frame\+\_\+height}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a7d313d75abfb6bb9105cd9fa4c24d35a}{FOV\+\_\+\+DIAGONAL}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a8a3b34f9db9a5e893a5497d3d1494777}{FOV\+\_\+H}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_aad28602b7d9c23163c66f56b609d0ca4}{FOV\+\_\+V}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a81b805c34c2a3c8fa8edab9270d19105}{lost\+\_\+frames}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a15bec5eb29ff5ca27cd67cc4fca1265c}{lower\+\_\+green}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_aa54cb12ae73ce43c69dff2362eab1065}{upper\+\_\+green}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_ae54d10953f28b546358c78e06115da4b}{smoothed\+\_\+offset\+\_\+x}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a4c068e6bff44c1207e45ada9a647c503}{smoothed\+\_\+offset\+\_\+y}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_afe65d5ac12456352eebb481e00a8e1de}{alpha}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_ab2c27284fe1ba56ade24e0c9fe50abf4}{controller}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_aa8c5ac733bc94a066cefcee8a2902423}{last\+\_\+time}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a856bf9eb3833045c0c1c2e15b3897e41}{recentered}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a7bd7d7a898dc363978848586f2637050}{error\+\_\+mag}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a440a3b4bf3fc653f8c8337fa61309668}{pan\+\_\+act}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a5dc42e147eed93190fdb371e14447c24}{tilt\+\_\+act}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a00facf2a4381d9f07ceca3ef13f58921}{pan\+\_\+cmd}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a97cbdd2dc0ea52b7b49927f64b7d60ff}{tilt\+\_\+cmd}}
+\item 
+\mbox{\hyperlink{classtracker__threaded_kalman_1_1_ball_tracker_a910d12f4ddfcc84e2c677c790a54bd2b}{debug}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00009}{9}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a294a542e35e9f19b95df0dc646cc8097}\label{classtracker__threaded_kalman_1_1_ball_tracker_a294a542e35e9f19b95df0dc646cc8097} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{servo\+\_\+controller,  }\item[{}]{camera\+\_\+index = {\ttfamily 0} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00010}{10}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a5fcf95018e9b9fab282d235f9936d58c}\label{classtracker__threaded_kalman_1_1_ball_tracker_a5fcf95018e9b9fab282d235f9936d58c} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!process\_frame@{process\_frame}}
+\index{process\_frame@{process\_frame}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{process\_frame()}{process\_frame()}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+process\+\_\+frame (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00040}{40}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_ad7c193c894ccb09bf31c831b61085aee}\label{classtracker__threaded_kalman_1_1_ball_tracker_ad7c193c894ccb09bf31c831b61085aee} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!release@{release}}
+\index{release@{release}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{release()}{release()}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+release (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00187}{187}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_abc36a02e80760dc60057378e69cb83d1}\label{classtracker__threaded_kalman_1_1_ball_tracker_abc36a02e80760dc60057378e69cb83d1} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!save\_display\_frame@{save\_display\_frame}}
+\index{save\_display\_frame@{save\_display\_frame}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{save\_display\_frame()}{save\_display\_frame()}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+save\+\_\+display\+\_\+frame (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{frame }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Save the last fully processed display frame with overlays.\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00033}{33}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a5be99ad73c1dd64b1a9d6aca7f888fed}\label{classtracker__threaded_kalman_1_1_ball_tracker_a5be99ad73c1dd64b1a9d6aca7f888fed} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!start\_tracking@{start\_tracking}}
+\index{start\_tracking@{start\_tracking}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{start\_tracking()}{start\_tracking()}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+start\+\_\+tracking (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00177}{177}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_ae0ac6960220a09418a68ec6fa9eab368}\label{classtracker__threaded_kalman_1_1_ball_tracker_ae0ac6960220a09418a68ec6fa9eab368} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!stop\_tracking@{stop\_tracking}}
+\index{stop\_tracking@{stop\_tracking}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{stop\_tracking()}{stop\_tracking()}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+stop\+\_\+tracking (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00181}{181}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_afe65d5ac12456352eebb481e00a8e1de}\label{classtracker__threaded_kalman_1_1_ball_tracker_afe65d5ac12456352eebb481e00a8e1de} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!alpha@{alpha}}
+\index{alpha@{alpha}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{alpha}{alpha}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+alpha}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00028}{28}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_aaeee0b01a22e88fdfe512e707f857819}\label{classtracker__threaded_kalman_1_1_ball_tracker_aaeee0b01a22e88fdfe512e707f857819} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!cap@{cap}}
+\index{cap@{cap}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{cap}{cap}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+cap}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00012}{12}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_ab2c27284fe1ba56ade24e0c9fe50abf4}\label{classtracker__threaded_kalman_1_1_ball_tracker_ab2c27284fe1ba56ade24e0c9fe50abf4} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!controller@{controller}}
+\index{controller@{controller}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{controller}{controller}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+controller}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00030}{30}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a910d12f4ddfcc84e2c677c790a54bd2b}\label{classtracker__threaded_kalman_1_1_ball_tracker_a910d12f4ddfcc84e2c677c790a54bd2b} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!debug@{debug}}
+\index{debug@{debug}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{debug}{debug}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+debug}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00110}{110}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a7bd7d7a898dc363978848586f2637050}\label{classtracker__threaded_kalman_1_1_ball_tracker_a7bd7d7a898dc363978848586f2637050} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!error\_mag@{error\_mag}}
+\index{error\_mag@{error\_mag}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{error\_mag}{error\_mag}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+error\+\_\+mag}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00084}{84}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a7d313d75abfb6bb9105cd9fa4c24d35a}\label{classtracker__threaded_kalman_1_1_ball_tracker_a7d313d75abfb6bb9105cd9fa4c24d35a} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!FOV\_DIAGONAL@{FOV\_DIAGONAL}}
+\index{FOV\_DIAGONAL@{FOV\_DIAGONAL}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{FOV\_DIAGONAL}{FOV\_DIAGONAL}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+FOV\+\_\+\+DIAGONAL}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00017}{17}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a8a3b34f9db9a5e893a5497d3d1494777}\label{classtracker__threaded_kalman_1_1_ball_tracker_a8a3b34f9db9a5e893a5497d3d1494777} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!FOV\_H@{FOV\_H}}
+\index{FOV\_H@{FOV\_H}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{FOV\_H}{FOV\_H}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+FOV\+\_\+H}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00018}{18}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_aad28602b7d9c23163c66f56b609d0ca4}\label{classtracker__threaded_kalman_1_1_ball_tracker_aad28602b7d9c23163c66f56b609d0ca4} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!FOV\_V@{FOV\_V}}
+\index{FOV\_V@{FOV\_V}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{FOV\_V}{FOV\_V}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+FOV\+\_\+V}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00019}{19}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_ae3be3e1a9f99e464718b9dabb0529986}\label{classtracker__threaded_kalman_1_1_ball_tracker_ae3be3e1a9f99e464718b9dabb0529986} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!frame\_height@{frame\_height}}
+\index{frame\_height@{frame\_height}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{frame\_height}{frame\_height}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+frame\+\_\+height}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00016}{16}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a43d3dc4bf806183ef745f56825d6a133}\label{classtracker__threaded_kalman_1_1_ball_tracker_a43d3dc4bf806183ef745f56825d6a133} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!frame\_width@{frame\_width}}
+\index{frame\_width@{frame\_width}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{frame\_width}{frame\_width}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+frame\+\_\+width}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00015}{15}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_aa8c5ac733bc94a066cefcee8a2902423}\label{classtracker__threaded_kalman_1_1_ball_tracker_aa8c5ac733bc94a066cefcee8a2902423} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!last\_time@{last\_time}}
+\index{last\_time@{last\_time}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{last\_time}{last\_time}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+last\+\_\+time}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00046}{46}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a81b805c34c2a3c8fa8edab9270d19105}\label{classtracker__threaded_kalman_1_1_ball_tracker_a81b805c34c2a3c8fa8edab9270d19105} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!lost\_frames@{lost\_frames}}
+\index{lost\_frames@{lost\_frames}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{lost\_frames}{lost\_frames}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+lost\+\_\+frames}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00020}{20}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a15bec5eb29ff5ca27cd67cc4fca1265c}\label{classtracker__threaded_kalman_1_1_ball_tracker_a15bec5eb29ff5ca27cd67cc4fca1265c} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!lower\_green@{lower\_green}}
+\index{lower\_green@{lower\_green}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{lower\_green}{lower\_green}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+lower\+\_\+green}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00022}{22}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a440a3b4bf3fc653f8c8337fa61309668}\label{classtracker__threaded_kalman_1_1_ball_tracker_a440a3b4bf3fc653f8c8337fa61309668} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!pan\_act@{pan\_act}}
+\index{pan\_act@{pan\_act}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{pan\_act}{pan\_act}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+pan\+\_\+act}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00093}{93}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a00facf2a4381d9f07ceca3ef13f58921}\label{classtracker__threaded_kalman_1_1_ball_tracker_a00facf2a4381d9f07ceca3ef13f58921} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!pan\_cmd@{pan\_cmd}}
+\index{pan\_cmd@{pan\_cmd}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{pan\_cmd}{pan\_cmd}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+pan\+\_\+cmd}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00108}{108}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a856bf9eb3833045c0c1c2e15b3897e41}\label{classtracker__threaded_kalman_1_1_ball_tracker_a856bf9eb3833045c0c1c2e15b3897e41} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!recentered@{recentered}}
+\index{recentered@{recentered}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{recentered}{recentered}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+recentered}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00075}{75}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_ad7243b051d6c8b78e339968ab46fe872}\label{classtracker__threaded_kalman_1_1_ball_tracker_ad7243b051d6c8b78e339968ab46fe872} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!servo@{servo}}
+\index{servo@{servo}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{servo}{servo}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+servo}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00011}{11}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_ae54d10953f28b546358c78e06115da4b}\label{classtracker__threaded_kalman_1_1_ball_tracker_ae54d10953f28b546358c78e06115da4b} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!smoothed\_offset\_x@{smoothed\_offset\_x}}
+\index{smoothed\_offset\_x@{smoothed\_offset\_x}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{smoothed\_offset\_x}{smoothed\_offset\_x}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+smoothed\+\_\+offset\+\_\+x}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00026}{26}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a4c068e6bff44c1207e45ada9a647c503}\label{classtracker__threaded_kalman_1_1_ball_tracker_a4c068e6bff44c1207e45ada9a647c503} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!smoothed\_offset\_y@{smoothed\_offset\_y}}
+\index{smoothed\_offset\_y@{smoothed\_offset\_y}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{smoothed\_offset\_y}{smoothed\_offset\_y}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+smoothed\+\_\+offset\+\_\+y}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00027}{27}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a5dc42e147eed93190fdb371e14447c24}\label{classtracker__threaded_kalman_1_1_ball_tracker_a5dc42e147eed93190fdb371e14447c24} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!tilt\_act@{tilt\_act}}
+\index{tilt\_act@{tilt\_act}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{tilt\_act}{tilt\_act}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+tilt\+\_\+act}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00094}{94}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a97cbdd2dc0ea52b7b49927f64b7d60ff}\label{classtracker__threaded_kalman_1_1_ball_tracker_a97cbdd2dc0ea52b7b49927f64b7d60ff} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!tilt\_cmd@{tilt\_cmd}}
+\index{tilt\_cmd@{tilt\_cmd}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{tilt\_cmd}{tilt\_cmd}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+tilt\+\_\+cmd}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00109}{109}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_a49041ea1557075d615a83723de7f0cfc}\label{classtracker__threaded_kalman_1_1_ball_tracker_a49041ea1557075d615a83723de7f0cfc} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!tracking\_enabled@{tracking\_enabled}}
+\index{tracking\_enabled@{tracking\_enabled}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{tracking\_enabled}{tracking\_enabled}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+tracking\+\_\+enabled}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00013}{13}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+\Hypertarget{classtracker__threaded_kalman_1_1_ball_tracker_aa54cb12ae73ce43c69dff2362eab1065}\label{classtracker__threaded_kalman_1_1_ball_tracker_aa54cb12ae73ce43c69dff2362eab1065} 
+\index{tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}!upper\_green@{upper\_green}}
+\index{upper\_green@{upper\_green}!tracker\_threadedKalman.BallTracker@{tracker\_threadedKalman.BallTracker}}
+\doxysubsubsection{\texorpdfstring{upper\_green}{upper\_green}}
+{\footnotesize\ttfamily tracker\+\_\+threaded\+Kalman.\+Ball\+Tracker.\+upper\+\_\+green}
+
+
+
+Definition at line \mbox{\hyperlink{tracker__threaded_kalman_8py_source_l00023}{23}} of file \mbox{\hyperlink{tracker__threaded_kalman_8py_source}{tracker\+\_\+threaded\+Kalman.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+D\+:/\+Organised/\+Development/\+Python/\+Bouncing\+Ball\+Generator/\+UI Project/modules/tracker\+\_\+threaded\+Kalman.\+py\end{DoxyCompactItemize}

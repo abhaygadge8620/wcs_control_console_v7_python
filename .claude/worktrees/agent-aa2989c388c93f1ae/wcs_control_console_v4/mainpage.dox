@@ -1,0 +1,111 @@
+/**
+ * @mainpage WCS Control Console V4
+ *
+ * @section overview Project Overview
+ *
+ * WCS Control Console V4 is a PyQt6-based human-machine interface for a two-axis
+ * pan/tilt system. It receives telemetry from the drive layer, tracker, IMU,
+ * joystick multicast feed, and panel I/O, then presents that information to the
+ * operator while enforcing software-side safety constraints on motion commands.
+ *
+ * End-to-end, the system performs the following flow:
+ * - load configuration and telemetry structure metadata
+ * - receive and decode live or simulated telemetry
+ * - maintain a shared runtime state model
+ * - present operator-friendly status, control, and diagnostics pages
+ * - shape outgoing commands through safety and motion-limit checks
+ * - optionally use tracker telemetry to slew the mount toward the tracked target
+ *
+ * @section architecture High-Level Architecture
+ *
+ * The codebase is organized into these major areas:
+ *
+ * - `main.py`
+ *   Process entry point. Creates the Qt application and calls the bootstrap layer.
+ *
+ * - `wcs_hmi/app.py`
+ *   Composition root. Builds configuration, logging, transports, controllers, model,
+ *   and the main window, then starts the Qt event loop.
+ *
+ * - `wcs_hmi/config.py`
+ *   Central configuration model and INI serialization/deserialization.
+ *
+ * - `wcs_hmi/model`
+ *   Runtime data model for drive telemetry, tracker telemetry, IMU telemetry, and
+ *   communications freshness.
+ *
+ * - `wcs_hmi/transport`
+ *   Network transport adapters for multicast telemetry and command transports.
+ *
+ * - `wcs_hmi/controller`
+ *   Behavioral logic including joystick mapping, command generation, safety gating,
+ *   tracker-based slew control, and future stabilization.
+ *
+ * - `wcs_hmi/ui`
+ *   PyQt6 windows, dialogs, widgets, and operational panels.
+ *
+ * - `wcs_hmi/sim`
+ *   Simulated telemetry source for offline testing.
+ *
+ * - `tests`
+ *   Automated test coverage for selected UI guards, joystick behavior, calibration,
+ *   panel I/O, and command transport behavior.
+ *
+ * @section setup Setup And Run
+ *
+ * Recommended setup:
+ *
+ * @code{.bash}
+ * python -m venv .venv
+ * .venv\Scripts\activate
+ * pip install -r requirements.txt
+ * python main.py
+ * @endcode
+ *
+ * By default the repository may run in simulated telemetry mode depending on the
+ * value of `simulated_telemetry` in `config.ini`. To use real telemetry, disable
+ * simulation and set the multicast sections to the correct network addresses.
+ *
+ * @section docs Running Doxygen
+ *
+ * Generate documentation from the project root:
+ *
+ * @code{.bash}
+ * doxygen Doxyfile
+ * @endcode
+ *
+ * HTML output is generated under `docs/html`. If Graphviz is installed, call graphs
+ * and related dependency diagrams are generated as part of the HTML output.
+ *
+ * @section glossary Glossary
+ *
+ * - `CTL`
+ *   Control page containing the existing pan/tilt drive control panels.
+ *
+ * - `DRV`
+ *   Drive status page showing drive state and BITE/fault information.
+ *
+ * - `BITE`
+ *   Built-In Test Equipment or fault/status indicators reported by the hardware.
+ *
+ * - `IMM`
+ *   Interacting Multiple Model estimator used by the tracker module to smooth noisy
+ *   tracker measurements across stationary, velocity, and acceleration motion models.
+ *
+ * - `Track Loss`
+ *   Condition where tracker telemetry no longer indicates a valid target. In the
+ *   current design the mount holds the last known position instead of searching.
+ *
+ * - `Staleness`
+ *   Age-based validity rule used to decide whether telemetry is fresh enough to trust.
+ *
+ * - `LCS`
+ *   Lower-level control system or middleware interfacing with the drive hardware.
+ *
+ * - `ESI`
+ *   Reserved page slot in the UI. It currently exists as a placeholder page.
+ *
+ * - `IMU`
+ *   Inertial Measurement Unit telemetry source used today for monitoring and reserved
+ *   for future stabilization logic.
+ */

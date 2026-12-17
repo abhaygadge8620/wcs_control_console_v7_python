@@ -1,0 +1,13 @@
+metric,value
+scenario_name,static_target
+sample_count,200
+active_output_mode,raw
+jitter_mode,none
+publish_period_ms,50
+pixel_deadband_px,4.0
+pixel_hold_band_px,8.0
+angular_deadband_deg,0.03
+mean_pan_delta_deg,0.0
+mean_tilt_delta_deg,0.0
+max_abs_pan_delta_deg,0.0
+max_abs_tilt_delta_deg,0.0

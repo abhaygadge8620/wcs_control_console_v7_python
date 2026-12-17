@@ -1,0 +1,51 @@
+\doxysection{ipc\+\_\+channels.\+py}
+\hypertarget{ipc__channels_8py_source}{}\label{ipc__channels_8py_source}\index{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/ipc\_channels.py@{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/ipc\_channels.py}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00001}00001\ \textcolor{keyword}{import}\ zmq}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00002}00002\ \textcolor{keyword}{import}\ json}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00003}00003\ \textcolor{keyword}{import}\ threading}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00005}\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel}{00005}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel}{IPCChannel}}:}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00006}00006\ \ \ \ \ \textcolor{keyword}{def\ }\_\_init\_\_(self,\ context=None):}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00007}00007\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel_a3c660defdc26987886199390cd5f5c6e}{context}}\ =\ context\ \textcolor{keywordflow}{or}\ zmq.Context()}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00009}00009\ \ \ \ \ \textcolor{keyword}{def\ }create\_publisher(self,\ port=5555):}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00010}00010\ \ \ \ \ \ \ \ \ socket\ =\ self.\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel_a3c660defdc26987886199390cd5f5c6e}{context}}.socket(zmq.PUB)}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00011}00011\ \ \ \ \ \ \ \ \ socket.bind(f\textcolor{stringliteral}{"{}tcp://*:\{port\}"{}})}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00012}00012\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ socket}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00014}00014\ \ \ \ \ \textcolor{keyword}{def\ }create\_subscriber(self,\ port=5555,\ topic\_filter="{}"{}):}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00015}00015\ \ \ \ \ \ \ \ \ socket\ =\ self.\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel_a3c660defdc26987886199390cd5f5c6e}{context}}.socket(zmq.SUB)}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00016}00016\ \ \ \ \ \ \ \ \ socket.connect(f\textcolor{stringliteral}{"{}tcp://localhost:\{port\}"{}})}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00017}00017\ \ \ \ \ \ \ \ \ socket.setsockopt\_string(zmq.SUBSCRIBE,\ topic\_filter)}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00018}00018\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ socket}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00020}00020\ \ \ \ \ \textcolor{keyword}{def\ }create\_push(self,\ port=5560):}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00021}00021\ \ \ \ \ \ \ \ \ socket\ =\ self.\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel_a3c660defdc26987886199390cd5f5c6e}{context}}.socket(zmq.PUSH)}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00022}00022\ \ \ \ \ \ \ \ \ socket.bind(f\textcolor{stringliteral}{"{}tcp://*:\{port\}"{}})}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00023}00023\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ socket}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00025}00025\ \ \ \ \ \textcolor{keyword}{def\ }create\_pull(self,\ port=5560):}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00026}00026\ \ \ \ \ \ \ \ \ socket\ =\ self.\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel_a3c660defdc26987886199390cd5f5c6e}{context}}.socket(zmq.PULL)}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00027}00027\ \ \ \ \ \ \ \ \ socket.connect(f\textcolor{stringliteral}{"{}tcp://localhost:\{port\}"{}})}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00028}00028\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ socket}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00030}00030\ \ \ \ \ \textcolor{preprocessor}{@staticmethod}}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00031}00031\ \ \ \ \ \textcolor{keyword}{def\ }send\_json(socket,\ topic,\ data):}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00032}00032\ \ \ \ \ \ \ \ \ message\ =\ f\textcolor{stringliteral}{"{}\{topic\}\ \{json.dumps(data)\}"{}}}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00033}00033\ \ \ \ \ \ \ \ \ socket.send\_string(message)}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00035}00035\ \ \ \ \ \textcolor{preprocessor}{@staticmethod}}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00036}00036\ \ \ \ \ \textcolor{keyword}{def\ }receive\_json(socket,\ flags=0):}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00037}00037\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}:}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00038}00038\ \ \ \ \ \ \ \ \ \ \ \ \ message\ =\ socket.recv\_string(flags)}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00039}00039\ \ \ \ \ \ \ \ \ \ \ \ \ topic,\ json\_data\ =\ message.split(\textcolor{stringliteral}{"{}\ "{}},\ 1)}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00040}00040\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ topic,\ json.loads(json\_data)}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00041}00041\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ zmq.Again:}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00042}00042\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{raise}}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00043}00043\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{except}\ Exception\ \textcolor{keyword}{as}\ e:}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00044}00044\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[IPC\ ERROR]\ \{e\}"{}})}
+\DoxyCodeLine{\Hypertarget{ipc__channels_8py_source_l00045}00045\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keywordtype}{None},\ \textcolor{keywordtype}{None}}
+
+\end{DoxyCode}

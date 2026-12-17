@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.bak
+*.tmp
+config.ini.save*
+config.ini.live_autotune.backup
+logs/
+*.log
+*.csv.generated
+*.sqlite
+*.db

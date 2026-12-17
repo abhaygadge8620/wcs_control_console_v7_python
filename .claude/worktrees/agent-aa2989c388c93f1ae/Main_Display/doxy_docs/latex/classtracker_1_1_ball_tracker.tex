@@ -1,0 +1,402 @@
+\doxysection{tracker.\+Ball\+Tracker Class Reference}
+\hypertarget{classtracker_1_1_ball_tracker}{}\label{classtracker_1_1_ball_tracker}\index{tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a8f53b836a6223d13c86134f8b0cc6e6f}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, servo\+\_\+controller, camera\+\_\+index=0)
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a140c6ac9c0f9dd18e7c38ef3e0a576f1}{save\+\_\+display\+\_\+frame}} (self, frame)
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a123ad97010c95da1e3884261578fc313}{process\+\_\+frame}} (self)
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_abb36ed6f63750b7ebd39e145fa0a8706}{start\+\_\+tracking}} (self)
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a2dc300486d79d4d093ae66dffcc6c8ac}{stop\+\_\+tracking}} (self)
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_abf3f3b498b25035a654cd7d2602aa100}{release}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a12df605cae91920d5011368361598f82}{servo}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a8331766f0e20eed9430db9d614b6b70f}{cap}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a46f3ac58a1c37ca2344860a296597b44}{tracking\+\_\+enabled}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a8f4a0a21e6e948a2ea0c4e1ce5e61247}{frame\+\_\+width}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_ad248a5c26ee07aaad4e688ac02c9305c}{frame\+\_\+height}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a90f73c0b0fd9ba0754da7368c4c1cc88}{FOV\+\_\+\+DIAGONAL}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a010348f7d9215f3194a724e1159d0d91}{FOV\+\_\+H}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a997665cfe796f42dee4878d3ce6a180f}{FOV\+\_\+V}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_adfcb867840545f62b678d545528d714a}{lost\+\_\+frames}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a55c6e4b19c3bd16d9f659996de7e001c}{lower\+\_\+green}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a243d720e1cfbfebf23a327f47aba8d33}{upper\+\_\+green}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a73ee969071291b00c65fb91ad5d38e51}{smoothed\+\_\+offset\+\_\+x}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a4ef6f868e80ae7b5f4d28f5a3403f989}{smoothed\+\_\+offset\+\_\+y}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a7ecd720f6dc6bb52a48680e24dd08c4a}{alpha}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_aa703e9a87943e5ee59f9e80978d8943c}{controller}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a7a264cd1645c7262e2cf62815c20c008}{last\+\_\+time}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_ad3d595df86af9c9cc334a6509b26e26f}{recentered}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_aff475ed6443cdaad435695e8c4f6ca38}{error\+\_\+mag}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_ac6310bdb3b022a7644de400e63616811}{error\+\_\+mag\+\_\+x}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a36578469d577782e81a47a5ffad2529c}{error\+\_\+mag\+\_\+y}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a9e223a283cde1a357d85ac232767d602}{pan\+\_\+act}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a0df3b81cbeedbf2d864924cf51c7aef5}{tilt\+\_\+act}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a9e8ab280a03f2455bcf7e4a919896065}{pan\+\_\+cmd}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_a88a0b78c88731594108deaa49e45a339}{tilt\+\_\+cmd}}
+\item 
+\mbox{\hyperlink{classtracker_1_1_ball_tracker_ac9c5d6603227095464116e90e638043d}{debug}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00009}{9}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classtracker_1_1_ball_tracker_a8f53b836a6223d13c86134f8b0cc6e6f}\label{classtracker_1_1_ball_tracker_a8f53b836a6223d13c86134f8b0cc6e6f} 
+\index{tracker.BallTracker@{tracker.BallTracker}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{servo\+\_\+controller,  }\item[{}]{camera\+\_\+index = {\ttfamily 0} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00010}{10}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classtracker_1_1_ball_tracker_a123ad97010c95da1e3884261578fc313}\label{classtracker_1_1_ball_tracker_a123ad97010c95da1e3884261578fc313} 
+\index{tracker.BallTracker@{tracker.BallTracker}!process\_frame@{process\_frame}}
+\index{process\_frame@{process\_frame}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{process\_frame()}{process\_frame()}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+process\+\_\+frame (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00040}{40}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_abf3f3b498b25035a654cd7d2602aa100}\label{classtracker_1_1_ball_tracker_abf3f3b498b25035a654cd7d2602aa100} 
+\index{tracker.BallTracker@{tracker.BallTracker}!release@{release}}
+\index{release@{release}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{release()}{release()}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+release (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00204}{204}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a140c6ac9c0f9dd18e7c38ef3e0a576f1}\label{classtracker_1_1_ball_tracker_a140c6ac9c0f9dd18e7c38ef3e0a576f1} 
+\index{tracker.BallTracker@{tracker.BallTracker}!save\_display\_frame@{save\_display\_frame}}
+\index{save\_display\_frame@{save\_display\_frame}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{save\_display\_frame()}{save\_display\_frame()}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+save\+\_\+display\+\_\+frame (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{frame }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Save the last fully processed display frame with overlays.\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00033}{33}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_abb36ed6f63750b7ebd39e145fa0a8706}\label{classtracker_1_1_ball_tracker_abb36ed6f63750b7ebd39e145fa0a8706} 
+\index{tracker.BallTracker@{tracker.BallTracker}!start\_tracking@{start\_tracking}}
+\index{start\_tracking@{start\_tracking}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{start\_tracking()}{start\_tracking()}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+start\+\_\+tracking (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00194}{194}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a2dc300486d79d4d093ae66dffcc6c8ac}\label{classtracker_1_1_ball_tracker_a2dc300486d79d4d093ae66dffcc6c8ac} 
+\index{tracker.BallTracker@{tracker.BallTracker}!stop\_tracking@{stop\_tracking}}
+\index{stop\_tracking@{stop\_tracking}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{stop\_tracking()}{stop\_tracking()}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+stop\+\_\+tracking (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00199}{199}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classtracker_1_1_ball_tracker_a7ecd720f6dc6bb52a48680e24dd08c4a}\label{classtracker_1_1_ball_tracker_a7ecd720f6dc6bb52a48680e24dd08c4a} 
+\index{tracker.BallTracker@{tracker.BallTracker}!alpha@{alpha}}
+\index{alpha@{alpha}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{alpha}{alpha}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+alpha}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00028}{28}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a8331766f0e20eed9430db9d614b6b70f}\label{classtracker_1_1_ball_tracker_a8331766f0e20eed9430db9d614b6b70f} 
+\index{tracker.BallTracker@{tracker.BallTracker}!cap@{cap}}
+\index{cap@{cap}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{cap}{cap}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+cap}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00012}{12}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_aa703e9a87943e5ee59f9e80978d8943c}\label{classtracker_1_1_ball_tracker_aa703e9a87943e5ee59f9e80978d8943c} 
+\index{tracker.BallTracker@{tracker.BallTracker}!controller@{controller}}
+\index{controller@{controller}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{controller}{controller}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+controller}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00030}{30}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_ac9c5d6603227095464116e90e638043d}\label{classtracker_1_1_ball_tracker_ac9c5d6603227095464116e90e638043d} 
+\index{tracker.BallTracker@{tracker.BallTracker}!debug@{debug}}
+\index{debug@{debug}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{debug}{debug}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+debug}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00112}{112}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_aff475ed6443cdaad435695e8c4f6ca38}\label{classtracker_1_1_ball_tracker_aff475ed6443cdaad435695e8c4f6ca38} 
+\index{tracker.BallTracker@{tracker.BallTracker}!error\_mag@{error\_mag}}
+\index{error\_mag@{error\_mag}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{error\_mag}{error\_mag}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+error\+\_\+mag}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00084}{84}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_ac6310bdb3b022a7644de400e63616811}\label{classtracker_1_1_ball_tracker_ac6310bdb3b022a7644de400e63616811} 
+\index{tracker.BallTracker@{tracker.BallTracker}!error\_mag\_x@{error\_mag\_x}}
+\index{error\_mag\_x@{error\_mag\_x}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{error\_mag\_x}{error\_mag\_x}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+error\+\_\+mag\+\_\+x}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00085}{85}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a36578469d577782e81a47a5ffad2529c}\label{classtracker_1_1_ball_tracker_a36578469d577782e81a47a5ffad2529c} 
+\index{tracker.BallTracker@{tracker.BallTracker}!error\_mag\_y@{error\_mag\_y}}
+\index{error\_mag\_y@{error\_mag\_y}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{error\_mag\_y}{error\_mag\_y}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+error\+\_\+mag\+\_\+y}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00086}{86}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a90f73c0b0fd9ba0754da7368c4c1cc88}\label{classtracker_1_1_ball_tracker_a90f73c0b0fd9ba0754da7368c4c1cc88} 
+\index{tracker.BallTracker@{tracker.BallTracker}!FOV\_DIAGONAL@{FOV\_DIAGONAL}}
+\index{FOV\_DIAGONAL@{FOV\_DIAGONAL}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{FOV\_DIAGONAL}{FOV\_DIAGONAL}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+FOV\+\_\+\+DIAGONAL}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00017}{17}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a010348f7d9215f3194a724e1159d0d91}\label{classtracker_1_1_ball_tracker_a010348f7d9215f3194a724e1159d0d91} 
+\index{tracker.BallTracker@{tracker.BallTracker}!FOV\_H@{FOV\_H}}
+\index{FOV\_H@{FOV\_H}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{FOV\_H}{FOV\_H}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+FOV\+\_\+H}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00018}{18}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a997665cfe796f42dee4878d3ce6a180f}\label{classtracker_1_1_ball_tracker_a997665cfe796f42dee4878d3ce6a180f} 
+\index{tracker.BallTracker@{tracker.BallTracker}!FOV\_V@{FOV\_V}}
+\index{FOV\_V@{FOV\_V}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{FOV\_V}{FOV\_V}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+FOV\+\_\+V}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00019}{19}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_ad248a5c26ee07aaad4e688ac02c9305c}\label{classtracker_1_1_ball_tracker_ad248a5c26ee07aaad4e688ac02c9305c} 
+\index{tracker.BallTracker@{tracker.BallTracker}!frame\_height@{frame\_height}}
+\index{frame\_height@{frame\_height}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{frame\_height}{frame\_height}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+frame\+\_\+height}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00016}{16}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a8f4a0a21e6e948a2ea0c4e1ce5e61247}\label{classtracker_1_1_ball_tracker_a8f4a0a21e6e948a2ea0c4e1ce5e61247} 
+\index{tracker.BallTracker@{tracker.BallTracker}!frame\_width@{frame\_width}}
+\index{frame\_width@{frame\_width}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{frame\_width}{frame\_width}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+frame\+\_\+width}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00015}{15}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a7a264cd1645c7262e2cf62815c20c008}\label{classtracker_1_1_ball_tracker_a7a264cd1645c7262e2cf62815c20c008} 
+\index{tracker.BallTracker@{tracker.BallTracker}!last\_time@{last\_time}}
+\index{last\_time@{last\_time}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{last\_time}{last\_time}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+last\+\_\+time}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00046}{46}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_adfcb867840545f62b678d545528d714a}\label{classtracker_1_1_ball_tracker_adfcb867840545f62b678d545528d714a} 
+\index{tracker.BallTracker@{tracker.BallTracker}!lost\_frames@{lost\_frames}}
+\index{lost\_frames@{lost\_frames}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{lost\_frames}{lost\_frames}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+lost\+\_\+frames}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00020}{20}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a55c6e4b19c3bd16d9f659996de7e001c}\label{classtracker_1_1_ball_tracker_a55c6e4b19c3bd16d9f659996de7e001c} 
+\index{tracker.BallTracker@{tracker.BallTracker}!lower\_green@{lower\_green}}
+\index{lower\_green@{lower\_green}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{lower\_green}{lower\_green}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+lower\+\_\+green}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00022}{22}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a9e223a283cde1a357d85ac232767d602}\label{classtracker_1_1_ball_tracker_a9e223a283cde1a357d85ac232767d602} 
+\index{tracker.BallTracker@{tracker.BallTracker}!pan\_act@{pan\_act}}
+\index{pan\_act@{pan\_act}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{pan\_act}{pan\_act}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+pan\+\_\+act}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00094}{94}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a9e8ab280a03f2455bcf7e4a919896065}\label{classtracker_1_1_ball_tracker_a9e8ab280a03f2455bcf7e4a919896065} 
+\index{tracker.BallTracker@{tracker.BallTracker}!pan\_cmd@{pan\_cmd}}
+\index{pan\_cmd@{pan\_cmd}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{pan\_cmd}{pan\_cmd}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+pan\+\_\+cmd}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00109}{109}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_ad3d595df86af9c9cc334a6509b26e26f}\label{classtracker_1_1_ball_tracker_ad3d595df86af9c9cc334a6509b26e26f} 
+\index{tracker.BallTracker@{tracker.BallTracker}!recentered@{recentered}}
+\index{recentered@{recentered}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{recentered}{recentered}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+recentered}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00075}{75}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a12df605cae91920d5011368361598f82}\label{classtracker_1_1_ball_tracker_a12df605cae91920d5011368361598f82} 
+\index{tracker.BallTracker@{tracker.BallTracker}!servo@{servo}}
+\index{servo@{servo}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{servo}{servo}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+servo}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00011}{11}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a73ee969071291b00c65fb91ad5d38e51}\label{classtracker_1_1_ball_tracker_a73ee969071291b00c65fb91ad5d38e51} 
+\index{tracker.BallTracker@{tracker.BallTracker}!smoothed\_offset\_x@{smoothed\_offset\_x}}
+\index{smoothed\_offset\_x@{smoothed\_offset\_x}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{smoothed\_offset\_x}{smoothed\_offset\_x}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+smoothed\+\_\+offset\+\_\+x}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00026}{26}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a4ef6f868e80ae7b5f4d28f5a3403f989}\label{classtracker_1_1_ball_tracker_a4ef6f868e80ae7b5f4d28f5a3403f989} 
+\index{tracker.BallTracker@{tracker.BallTracker}!smoothed\_offset\_y@{smoothed\_offset\_y}}
+\index{smoothed\_offset\_y@{smoothed\_offset\_y}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{smoothed\_offset\_y}{smoothed\_offset\_y}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+smoothed\+\_\+offset\+\_\+y}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00027}{27}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a0df3b81cbeedbf2d864924cf51c7aef5}\label{classtracker_1_1_ball_tracker_a0df3b81cbeedbf2d864924cf51c7aef5} 
+\index{tracker.BallTracker@{tracker.BallTracker}!tilt\_act@{tilt\_act}}
+\index{tilt\_act@{tilt\_act}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{tilt\_act}{tilt\_act}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+tilt\+\_\+act}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00095}{95}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a88a0b78c88731594108deaa49e45a339}\label{classtracker_1_1_ball_tracker_a88a0b78c88731594108deaa49e45a339} 
+\index{tracker.BallTracker@{tracker.BallTracker}!tilt\_cmd@{tilt\_cmd}}
+\index{tilt\_cmd@{tilt\_cmd}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{tilt\_cmd}{tilt\_cmd}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+tilt\+\_\+cmd}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00109}{109}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a46f3ac58a1c37ca2344860a296597b44}\label{classtracker_1_1_ball_tracker_a46f3ac58a1c37ca2344860a296597b44} 
+\index{tracker.BallTracker@{tracker.BallTracker}!tracking\_enabled@{tracking\_enabled}}
+\index{tracking\_enabled@{tracking\_enabled}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{tracking\_enabled}{tracking\_enabled}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+tracking\+\_\+enabled}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00013}{13}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+\Hypertarget{classtracker_1_1_ball_tracker_a243d720e1cfbfebf23a327f47aba8d33}\label{classtracker_1_1_ball_tracker_a243d720e1cfbfebf23a327f47aba8d33} 
+\index{tracker.BallTracker@{tracker.BallTracker}!upper\_green@{upper\_green}}
+\index{upper\_green@{upper\_green}!tracker.BallTracker@{tracker.BallTracker}}
+\doxysubsubsection{\texorpdfstring{upper\_green}{upper\_green}}
+{\footnotesize\ttfamily tracker.\+Ball\+Tracker.\+upper\+\_\+green}
+
+
+
+Definition at line \mbox{\hyperlink{tracker_8py_source_l00023}{23}} of file \mbox{\hyperlink{tracker_8py_source}{tracker.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+D\+:/\+Organised/\+Development/\+Python/\+Bouncing\+Ball\+Generator/\+UI Project/modules/tracker.\+py\end{DoxyCompactItemize}

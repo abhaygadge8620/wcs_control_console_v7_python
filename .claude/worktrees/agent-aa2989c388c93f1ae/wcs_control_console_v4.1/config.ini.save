@@ -1,0 +1,387 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[app]
+simulated_telemetry = false
+log_dir = logs
+
+[ui]
+
+font_point_size = 10
+theme = day
+
+[transport]
+group_addr = 239.255.0.1
+port = 50100
+iface = 169.254.214.172
+staleness_ms = 5000
+recvbuf_bytes = 262144
+drop_stale = 0
+
+drop_out_of_order = 1
+
+[command_tcp]
+enabled = true
+lcu_ip = 169.254.214.171
+
+
+
+
+
+lcu_port = 6001
+bind_ip = 169.254.214.172
+connect_timeout_ms = 1500
+reconnect_delay_ms = 500
+
+
+[topics]
+telemetry_topic_ids = 100,101
+
+[telemetry]
+pan_axis_state_path = axes.PAN.state
+pan_fault_status_path = axes.PAN.faults
+tilt_axis_state_path = axes.TILT.state
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tilt_fault_status_path = axes.TILT.faults
+pan_actual_deg_path = axes.PAN.state.target_pos
+tilt_actual_deg_path = axes.TILT.state.target_pos
+
+
+
+[dio]
+pan_limit_min_di = 3
+pan_limit_max_di = 4
+tilt_limit_min_di = 0
+
+
+
+
+
+
+
+
+
+
+tilt_limit_max_di = 1
+
+[safety]
+critical_fault_fields = short_circuit,rated_current,over_temp,over_volt,under_volt,motion_error,eeprom_error,commutation_err,lock_rotor,emergency_err,command_error
+
+[drive_pan]
+min_deg = -90.0
+max_deg = 90.0
+step_deg = 17.0
+zero_offset_deg = 0.0
+velocity_fwd = 2.0
+velocity_rev = 2.0
+accel = 2.0
+decel = 2.0
+
+[drive_tilt]
+min_deg = -90.0
+max_deg = 90.0
+step_deg = 3.0
+zero_offset_deg = 0.0
+velocity_fwd = 1.0
+velocity_rev = 1.0
+accel = 1.0
+decel = 1.0
+
+[joystick]
+enabled = true
+poll_hz = 25
+device_index = 0
+joystick_type = MULTICAST_UDP
+control_mode = RATE
+multicast_group_addr = 239.255.2.2
+multicast_port = 50100
+multicast_iface = 169.254.214.172
+multicast_staleness_ms = 1000
+
+[joystick_pan]
+axis_index = 0
+invert = false
+deadband = 0.1
+velocity_fwd = 5.0
+velocity_rev = 5.0
+scale_min_deg = -90.0
+scale_max_deg = 90.0
+
+[joystick_tilt]
+axis_index = 1
+invert = true
+deadband = 0.1
+velocity_fwd = 5.0
+velocity_rev = 5.0
+scale_min_deg = -5.0
+scale_max_deg = 50.0
+
+[joystick_rate_pan]
+deadzone_pct = 11.0
+gain_pct = 50.0
+max_speed_pct = 100.0
+ramp_rate_pct = 25.0
+max_accel_pct = 50.0
+non_linearity = 2.0
+axis_trim_pct = 0.0
+
+[joystick_rate_tilt]
+deadzone_pct = 11.0
+gain_pct = 5.0
+max_speed_pct = 100.0
+ramp_rate_pct = 1.0
+max_accel_pct = 70.0
+non_linearity = 2.0
+axis_trim_pct = 0.0
+
+[joystick_buttons]
+1 = Halt:PAN
+2 = EnableDrive:BOTH
+3 = Halt:TILT
+8 = ResetDrive:PAN
+9 = ResetDrive:TILT
+10 = Halt:PAN
+11 = Halt:TILT
+
+[panel_io]
+enabled = true
+group_addr = 239.255.2.3
+port = 50100
+iface = 
+staleness_ms = 1500

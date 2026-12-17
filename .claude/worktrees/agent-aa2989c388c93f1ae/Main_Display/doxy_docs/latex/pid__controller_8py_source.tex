@@ -1,0 +1,125 @@
+\doxysection{pid\+\_\+controller.\+py}
+\hypertarget{pid__controller_8py_source}{}\label{pid__controller_8py_source}\index{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/pid\_controller.py@{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/pid\_controller.py}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00001}00001\ \textcolor{keyword}{import}\ numpy\ \textcolor{keyword}{as}\ np}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00002}00002\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00003}\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d}{00003}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d}{KalmanFilter1D}}:}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00004}00004\ \ \ \ \ \textcolor{keyword}{def\ }\_\_init\_\_(self,\ process\_noise=1e-\/3,\ measurement\_noise=1e-\/1):}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00005}00005\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ State:\ [position,\ velocity]}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00006}00006\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec1dd3d0e0bdfced014d83c041d14f46}{x}}\ =\ np.array([[0.0],\ [0.0]])}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00008}00008\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ A,\ H\ —\ State\ and\ Observation\ Models}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00009}00009\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a0f239e68106c4cc83fa1c21d61167e0f}{A}}\ =\ np.array([[1,\ 1],}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00010}00010\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [0,\ 1]])\ \ \textcolor{comment}{\#\ State\ transition}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00011}00011\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec7f72a98aac08987f4ad6327931d098}{H}}\ =\ np.array([[1,\ 0]])\ \ \textcolor{comment}{\#\ Measurement\ function}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00013}00013\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Q\ -\/\ Process\ Noise\ Covariance.}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00014}00014\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Higher\ Q\ -\/\ faster\ response\ but\ noisier.}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00015}00015\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Lower\ Q\ -\/\ smoother\ but\ slower\ to\ adapt.}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00016}00016\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ If\ the\ filter\ lags\ behind\ the\ actual\ object:\ increase\ Q.}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00017}00017\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ If\ it\ overreacts\ to\ noise:\ decrease\ Q.}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00018}00018\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a037cd03d207207cbccc70ad01688deb8}{Q}}\ =\ np.eye(2)\ *\ process\_noise}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00020}00020\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ R\ -\/\ Measureent\ Noise\ Covariance.}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00021}00021\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Higher\ R\ -\/\ Kalman\ trusts\ prediction\ more\ than\ measurement.}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00022}00022\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Lower\ R\ -\/\ \ Kalman\ trusts\ new\ measurements\ more.}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00023}00023\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ If\ detection\ is\ jittery\ or\ unreliable:\ increase\ R.}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00024}00024\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ If\ your\ object\ detection\ is\ stable:\ decrease\ R.}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00025}00025\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a9fdc935115a992da50b37805c193d0a7}{R}}\ =\ np.eye(1)\ *\ measurement\_noise\ \ \textcolor{comment}{\#\ Measurement\ noise}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00028}00028\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ P\ -\/Estimate\ Uncertainty\ Covariance.}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00029}00029\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Your\ belief\ about\ how\ uncertain\ your\ initial\ state\ (position\ and\ velocity)\ is}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00030}00030\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Higher\ P\ -\/\ High\ Positional\ Uncertainity.}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00031}00031\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Lower\ P\ -\/\ \ Low\ Positional\ Uncertainity.}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00032}00032\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_af7f9557bc77f1977bf53668f18479163}{P}}\ =\ np.eye(2)\ *\ 500\ \ \textcolor{comment}{\#\ Initial\ uncertainty}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00034}00034\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#test\ values}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00035}00035\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a037cd03d207207cbccc70ad01688deb8}{Q}}\ =\ np.eye(2)\ *\ 0.9}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00036}00036\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a9fdc935115a992da50b37805c193d0a7}{R}}\ =\ np.eye(2)\ *\ 0.1}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00037}00037\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_af7f9557bc77f1977bf53668f18479163}{P}}\ =\ np.eye(2)\ *\ 1.5\ \ \textcolor{comment}{\#\ Initial\ uncertainty}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00039}00039\ \ \ \ \ \textcolor{keyword}{def\ }reset(self):}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00040}00040\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec1dd3d0e0bdfced014d83c041d14f46}{x}}\ =\ np.zeros((2,\ 1))}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00041}00041\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_af7f9557bc77f1977bf53668f18479163}{P}}\ =\ np.eye(2)\ *\ 2}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00043}00043\ \ \ \ \ \textcolor{keyword}{def\ }predict(self,\ dt=1.0):}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00044}00044\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a0f239e68106c4cc83fa1c21d61167e0f}{A}}\ =\ np.array([[1,\ dt],\ [0,\ 1]])}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00045}00045\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec1dd3d0e0bdfced014d83c041d14f46}{x}}\ =\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a0f239e68106c4cc83fa1c21d61167e0f}{A}}\ @\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec1dd3d0e0bdfced014d83c041d14f46}{x}}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00046}00046\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_af7f9557bc77f1977bf53668f18479163}{P}}\ =\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a0f239e68106c4cc83fa1c21d61167e0f}{A}}\ @\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_af7f9557bc77f1977bf53668f18479163}{P}}\ @\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a0f239e68106c4cc83fa1c21d61167e0f}{A}}.T\ +\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a037cd03d207207cbccc70ad01688deb8}{Q}}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00047}00047\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec1dd3d0e0bdfced014d83c041d14f46}{x}}[0,\ 0]}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00049}00049\ \ \ \ \ \textcolor{keyword}{def\ }adapt\_gain(self,\ error,\ velocity,\ base\_Q=0.02,\ base\_R=0.002):}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00050}00050\ \ \ \ \ \ \ \ \ e\_factor\ =\ min(abs(error),\ 100)\ /\ 100.0}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00051}00051\ \ \ \ \ \ \ \ \ v\_factor\ =\ min(abs(velocity),\ 50)\ /\ 50.0}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00052}00052\ \ \ \ \ \ \ \ \ factor\ =\ 0.9\ *\ e\_factor\ +\ 0.1\ *\ v\_factor}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00053}00053\ \ \ \ \ \ \ \ \ factor\ =\ min(factor,\ 1)}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00054}00054\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00056}00056\ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Reduce\ Q\ amplification}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00057}00057\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a037cd03d207207cbccc70ad01688deb8}{Q}}\ =\ np.eye(2)\ *\ (base\_Q\ +\ factor\ *\ 0.1)}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00058}00058\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00059}00059\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Don’t\ let\ R\ go\ too\ low}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00060}00060\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a9fdc935115a992da50b37805c193d0a7}{R}}\ =\ np.eye(1)\ *\ (base\_R\ +\ (1\ -\/\ factor)\ *\ 0.01)}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00067}00067\ \ \ \ \ \textcolor{keyword}{def\ }update(self,\ measurement):}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00068}00068\ \ \ \ \ \ \ \ \ z\ =\ np.array([[measurement]])}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00069}00069\ \ \ \ \ \ \ \ \ y\ =\ z\ -\/\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec7f72a98aac08987f4ad6327931d098}{H}}\ @\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec1dd3d0e0bdfced014d83c041d14f46}{x}}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00070}00070\ \ \ \ \ \ \ \ \ S\ =\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec7f72a98aac08987f4ad6327931d098}{H}}\ @\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_af7f9557bc77f1977bf53668f18479163}{P}}\ @\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec7f72a98aac08987f4ad6327931d098}{H}}.T\ +\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a9fdc935115a992da50b37805c193d0a7}{R}}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00071}00071\ \ \ \ \ \ \ \ \ K\ =\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_af7f9557bc77f1977bf53668f18479163}{P}}\ @\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec7f72a98aac08987f4ad6327931d098}{H}}.T\ @\ np.linalg.inv(S)}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00072}00072\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00073}00073\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec1dd3d0e0bdfced014d83c041d14f46}{x}}\ +=\ K\ @\ y}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00074}00074\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_af7f9557bc77f1977bf53668f18479163}{P}}\ =\ (np.eye(2)\ -\/\ K\ @\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec7f72a98aac08987f4ad6327931d098}{H}})\ @\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_af7f9557bc77f1977bf53668f18479163}{P}}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00076}00076\ \ \ \ \ \textcolor{keyword}{def\ }get\_state(self):}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00077}00077\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec1dd3d0e0bdfced014d83c041d14f46}{x}}.flatten()\ \ \textcolor{comment}{\#\ [position,\ velocity]}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00079}\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller}{00079}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller}{PIDController}}:}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00080}00080\ \ \ \ \ \textcolor{keyword}{def\ }\_\_init\_\_(self,\ kp,\ ki,\ kd,\ output\_limits=(\textcolor{keywordtype}{None},\ \textcolor{keywordtype}{None})):}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00081}00081\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_ab21330f47efc967e3f999017ddf40f23}{kp}}\ =\ kp}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00082}00082\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a32755f3597d6af5e99c858f4d9b90ae7}{ki}}\ =\ ki}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00083}00083\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a5c407ddbf2bb513a9667ca6ba0c8f0c4}{kd}}\ =\ kd}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00084}00084\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a523994b63ac414008f3f39ee78ee6c8c}{integral}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00085}00085\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a940f0033101c42288e35c8c438f05350}{prev\_error}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00086}00086\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a1f6d67ca446aba9414f26554dba71ea3}{output\_limits}}\ =\ output\_limits}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00087}00087\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00088}00088\ \ \ \ \ \textcolor{preprocessor}{@staticmethod}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00089}00089\ \ \ \ \ \textcolor{keyword}{def\ }adapt\_gain(error\_mag,\ v,\ kp\_range=(0.5,\ 4.5),\ ki\_range=(0.01,\ 0.08),\ kd\_range=(0.01,\ 0.25)):}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00090}00090\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Normalize\ input}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00091}00091\ \ \ \ \ \ \ \ \ e\ =\ min(abs(error\_mag),\ 100)\ /\ 100.0}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00092}00092\ \ \ \ \ \ \ \ \ v\ =\ min(abs(v),\ 50)\ /\ 50.0}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00093}00093\ \ \ \ \ \ \ \ \ factor\ =\ max(e,\ v)}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00095}00095\ \ \ \ \ \ \ \ \ kp\ =\ kp\_range[0]\ +\ factor\ *\ (kp\_range[1]\ -\/\ kp\_range[0])}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00096}00096\ \ \ \ \ \ \ \ \ ki\ =\ ki\_range[0]\ +\ factor\ *\ (ki\_range[1]\ -\/\ ki\_range[0])}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00097}00097\ \ \ \ \ \ \ \ \ kd\ =\ kd\_range[0]\ +\ factor\ *\ (kd\_range[1]\ -\/\ kd\_range[0])}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00098}00098\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ kp,\ ki,\ kd}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00100}00100\ \ \ \ \ \textcolor{keyword}{def\ }reset(self):}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00101}00101\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a523994b63ac414008f3f39ee78ee6c8c}{integral}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00102}00102\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a940f0033101c42288e35c8c438f05350}{prev\_error}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00103}00103\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00104}00104\ \ \ \ \ \textcolor{keyword}{def\ }compute(self,\ error,\ dt):}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00105}00105\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a523994b63ac414008f3f39ee78ee6c8c}{integral}}\ +=\ error\ *\ dt}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00106}00106\ \ \ \ \ \ \ \ \ derivative\ =\ (error\ -\/\ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a940f0033101c42288e35c8c438f05350}{prev\_error}})\ /\ dt\ \textcolor{keywordflow}{if}\ dt\ >\ 0\ \textcolor{keywordflow}{else}\ 0}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00107}00107\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00108}00108\ \ \ \ \ \ \ \ \ output\ =\ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_ab21330f47efc967e3f999017ddf40f23}{kp}}\ *\ error\ +\ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a32755f3597d6af5e99c858f4d9b90ae7}{ki}}\ *\ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a523994b63ac414008f3f39ee78ee6c8c}{integral}}\ +\ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a5c407ddbf2bb513a9667ca6ba0c8f0c4}{kd}}\ *\ derivative}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00109}00109\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ if\ abs(output)\ <\ 360/4096:}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00110}00110\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ \ \ \ \ output\ =\ 0\ \ \#\ suppress\ weak\ commands}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00111}00111\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ \ \ \ \ print(f"{}[PID]\ Correction\ \{output:.3f\}\ below\ resolution.\ Skipped."{})}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00112}00112\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a940f0033101c42288e35c8c438f05350}{prev\_error}}\ =\ error}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00113}00113\ }
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00114}00114\ \ \ \ \ \ \ \ \ min\_out,\ max\_out\ =\ self.\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a1f6d67ca446aba9414f26554dba71ea3}{output\_limits}}}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00115}00115\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ min\_out\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00116}00116\ \ \ \ \ \ \ \ \ \ \ \ \ output\ =\ max(min\_out,\ output)}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00117}00117\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ max\_out\ \textcolor{keywordflow}{is}\ \textcolor{keywordflow}{not}\ \textcolor{keywordtype}{None}:}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00118}00118\ \ \ \ \ \ \ \ \ \ \ \ \ output\ =\ min(max\_out,\ output)}
+\DoxyCodeLine{\Hypertarget{pid__controller_8py_source_l00119}00119\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ output}
+
+\end{DoxyCode}

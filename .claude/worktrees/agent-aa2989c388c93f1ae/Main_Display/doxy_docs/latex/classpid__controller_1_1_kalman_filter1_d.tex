@@ -1,0 +1,173 @@
+\doxysection{pid\+\_\+controller.\+Kalman\+Filter1D Class Reference}
+\hypertarget{classpid__controller_1_1_kalman_filter1_d}{}\label{classpid__controller_1_1_kalman_filter1_d}\index{pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a626661736372fb38dcd49f7f187bc3ac}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, process\+\_\+noise=1e-\/3, measurement\+\_\+noise=1e-\/1)
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a7b3ef1337549ef2ab3a8b0c7c6ca936e}{reset}} (self)
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a47850323a48c00f12413236fa11910e9}{predict}} (self, dt=1.\+0)
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_adf38048a1800f515f7d3fe1ebc9a8361}{adapt\+\_\+gain}} (self, error, velocity, base\+\_\+Q=0.\+02, base\+\_\+R=0.\+002)
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a944576b09886a4f6dfa90a20c9198050}{update}} (self, measurement)
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_ad49b08c6bd85d07b608f6e7cc22509c9}{get\+\_\+state}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec1dd3d0e0bdfced014d83c041d14f46}{x}}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a0f239e68106c4cc83fa1c21d61167e0f}{A}}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_aec7f72a98aac08987f4ad6327931d098}{H}}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a037cd03d207207cbccc70ad01688deb8}{Q}}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_a9fdc935115a992da50b37805c193d0a7}{R}}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_kalman_filter1_d_af7f9557bc77f1977bf53668f18479163}{P}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00003}{3}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classpid__controller_1_1_kalman_filter1_d_a626661736372fb38dcd49f7f187bc3ac}\label{classpid__controller_1_1_kalman_filter1_d_a626661736372fb38dcd49f7f187bc3ac} 
+\index{pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+Kalman\+Filter1\+D.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{process\+\_\+noise = {\ttfamily 1e-\/3},  }\item[{}]{measurement\+\_\+noise = {\ttfamily 1e-\/1} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00004}{4}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classpid__controller_1_1_kalman_filter1_d_adf38048a1800f515f7d3fe1ebc9a8361}\label{classpid__controller_1_1_kalman_filter1_d_adf38048a1800f515f7d3fe1ebc9a8361} 
+\index{pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}!adapt\_gain@{adapt\_gain}}
+\index{adapt\_gain@{adapt\_gain}!pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}}
+\doxysubsubsection{\texorpdfstring{adapt\_gain()}{adapt\_gain()}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+Kalman\+Filter1\+D.\+adapt\+\_\+gain (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{error,  }\item[{}]{velocity,  }\item[{}]{base\+\_\+Q = {\ttfamily 0.02},  }\item[{}]{base\+\_\+R = {\ttfamily 0.002} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00049}{49}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_kalman_filter1_d_ad49b08c6bd85d07b608f6e7cc22509c9}\label{classpid__controller_1_1_kalman_filter1_d_ad49b08c6bd85d07b608f6e7cc22509c9} 
+\index{pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}!get\_state@{get\_state}}
+\index{get\_state@{get\_state}!pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}}
+\doxysubsubsection{\texorpdfstring{get\_state()}{get\_state()}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+Kalman\+Filter1\+D.\+get\+\_\+state (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00076}{76}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_kalman_filter1_d_a47850323a48c00f12413236fa11910e9}\label{classpid__controller_1_1_kalman_filter1_d_a47850323a48c00f12413236fa11910e9} 
+\index{pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}!predict@{predict}}
+\index{predict@{predict}!pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}}
+\doxysubsubsection{\texorpdfstring{predict()}{predict()}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+Kalman\+Filter1\+D.\+predict (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{dt = {\ttfamily 1.0} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00043}{43}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_kalman_filter1_d_a7b3ef1337549ef2ab3a8b0c7c6ca936e}\label{classpid__controller_1_1_kalman_filter1_d_a7b3ef1337549ef2ab3a8b0c7c6ca936e} 
+\index{pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}!reset@{reset}}
+\index{reset@{reset}!pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+Kalman\+Filter1\+D.\+reset (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00039}{39}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_kalman_filter1_d_a944576b09886a4f6dfa90a20c9198050}\label{classpid__controller_1_1_kalman_filter1_d_a944576b09886a4f6dfa90a20c9198050} 
+\index{pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}!update@{update}}
+\index{update@{update}!pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+Kalman\+Filter1\+D.\+update (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{measurement }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00067}{67}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classpid__controller_1_1_kalman_filter1_d_a0f239e68106c4cc83fa1c21d61167e0f}\label{classpid__controller_1_1_kalman_filter1_d_a0f239e68106c4cc83fa1c21d61167e0f} 
+\index{pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}!A@{A}}
+\index{A@{A}!pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}}
+\doxysubsubsection{\texorpdfstring{A}{A}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+Kalman\+Filter1\+D.\+A}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00009}{9}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_kalman_filter1_d_aec7f72a98aac08987f4ad6327931d098}\label{classpid__controller_1_1_kalman_filter1_d_aec7f72a98aac08987f4ad6327931d098} 
+\index{pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}!H@{H}}
+\index{H@{H}!pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}}
+\doxysubsubsection{\texorpdfstring{H}{H}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+Kalman\+Filter1\+D.\+H}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00011}{11}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_kalman_filter1_d_af7f9557bc77f1977bf53668f18479163}\label{classpid__controller_1_1_kalman_filter1_d_af7f9557bc77f1977bf53668f18479163} 
+\index{pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}!P@{P}}
+\index{P@{P}!pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}}
+\doxysubsubsection{\texorpdfstring{P}{P}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+Kalman\+Filter1\+D.\+P}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00032}{32}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_kalman_filter1_d_a037cd03d207207cbccc70ad01688deb8}\label{classpid__controller_1_1_kalman_filter1_d_a037cd03d207207cbccc70ad01688deb8} 
+\index{pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}!Q@{Q}}
+\index{Q@{Q}!pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}}
+\doxysubsubsection{\texorpdfstring{Q}{Q}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+Kalman\+Filter1\+D.\+Q}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00018}{18}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_kalman_filter1_d_a9fdc935115a992da50b37805c193d0a7}\label{classpid__controller_1_1_kalman_filter1_d_a9fdc935115a992da50b37805c193d0a7} 
+\index{pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}!R@{R}}
+\index{R@{R}!pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}}
+\doxysubsubsection{\texorpdfstring{R}{R}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+Kalman\+Filter1\+D.\+R}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00025}{25}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_kalman_filter1_d_aec1dd3d0e0bdfced014d83c041d14f46}\label{classpid__controller_1_1_kalman_filter1_d_aec1dd3d0e0bdfced014d83c041d14f46} 
+\index{pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}!x@{x}}
+\index{x@{x}!pid\_controller.KalmanFilter1D@{pid\_controller.KalmanFilter1D}}
+\doxysubsubsection{\texorpdfstring{x}{x}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+Kalman\+Filter1\+D.\+x}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00006}{6}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+D\+:/\+Organised/\+Development/\+Python/\+Bouncing\+Ball\+Generator/\+UI Project/modules/pid\+\_\+controller.\+py\end{DoxyCompactItemize}

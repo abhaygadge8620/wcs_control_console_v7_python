@@ -1,0 +1,169 @@
+\doxysection{missile\+\_\+manager.\+py}
+\hypertarget{missile__manager_8py_source}{}\label{missile__manager_8py_source}\index{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/missile\_manager.py@{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/missile\_manager.py}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00001}00001\ \textcolor{keyword}{import}\ cv2}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00002}00002\ \textcolor{keyword}{import}\ numpy\ \textcolor{keyword}{as}\ np}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00003}00003\ \textcolor{keyword}{import}\ time}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00005}\mbox{\hyperlink{classmissile__manager_1_1_missile_manager}{00005}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classmissile__manager_1_1_missile_manager}{MissileManager}}:}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00006}00006\ \ \ \ \ \textcolor{keyword}{def\ }\_\_init\_\_(self):}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00007}00007\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ 0:\ Available,\ 1:\ Selected,\ 2:\ Activated,\ 3:\ Target\ Acquired,\ 4:\ Fired,\ 5:\ Misfire}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00008}00008\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_aba468ebdfc358baa796f57e91b47790a}{missile\_states}}\ =\ [0,\ 0,\ 0,\ 0]}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00010}00010\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Color\ Mapping\ (BGR)}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00011}00011\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a85c3625de1d2784ef71e0f10c04d7d0e}{state\_colors}}\ =\ \{}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00012}00012\ \ \ \ \ \ \ \ \ \ \ \ \ 0:\ (255,\ 255,\ 255),\ \ \textcolor{comment}{\#\ Available\ -\/\ White}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00013}00013\ \ \ \ \ \ \ \ \ \ \ \ \ 1:\ (255,\ 0,\ 0),\ \ \ \ \ \ \textcolor{comment}{\#\ Selected\ -\/\ Blue}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00014}00014\ \ \ \ \ \ \ \ \ \ \ \ \ 2:\ (0,\ 165,\ 255),\ \ \ \ \textcolor{comment}{\#\ Activated\ -\/\ Orange}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00015}00015\ \ \ \ \ \ \ \ \ \ \ \ \ 3:\ (0,\ 255,\ 0),\ \ \ \ \ \ \textcolor{comment}{\#\ Target\ Acquired\ -\/\ Green}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00016}00016\ \ \ \ \ \ \ \ \ \ \ \ \ 4:\ (0,\ 0,\ 0),\ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Fired\ -\/\ Black}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00017}00017\ \ \ \ \ \ \ \ \ \ \ \ \ 5:\ (0,\ 0,\ 255),\ \ \ \ \ \ \textcolor{comment}{\#\ Misfire\ -\/\ Red}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00018}00018\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00020}00020\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ State\ Labels}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00021}00021\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a6f9ab6e1939ecaccea69e184e2a6e172}{state\_labels}}\ =\ \{}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00022}00022\ \ \ \ \ \ \ \ \ \ \ \ \ 0:\ \textcolor{stringliteral}{"{}AVAIL"{}},}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00023}00023\ \ \ \ \ \ \ \ \ \ \ \ \ 1:\ \textcolor{stringliteral}{"{}SEL"{}},}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00024}00024\ \ \ \ \ \ \ \ \ \ \ \ \ 2:\ \textcolor{stringliteral}{"{}ACT"{}},}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00025}00025\ \ \ \ \ \ \ \ \ \ \ \ \ 3:\ \textcolor{stringliteral}{"{}LOCK"{}},}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00026}00026\ \ \ \ \ \ \ \ \ \ \ \ \ 4:\ \textcolor{stringliteral}{"{}FIRED"{}},}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00027}00027\ \ \ \ \ \ \ \ \ \ \ \ \ 5:\ \textcolor{stringliteral}{"{}MISFIRE"{}},}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00028}00028\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00030}00030\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Missile\ launch\ countdown}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00031}00031\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_aab33d2f1dd14cb1d47c4089dad006038}{led\_total}}\ =\ 30}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00032}00032\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a7663c975b800adbafbb5822a38fe4c4e}{led\_active}}\ =\ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_aab33d2f1dd14cb1d47c4089dad006038}{led\_total}}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00033}00033\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_aaee75d491450a67e8624328649e73e0b}{led\_last\_update}}\ =\ time.time()}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00034}00034\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a53f27d2c1fcae0c1701fa9b5b18dea14}{led\_running}}\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00035}00035\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a1642edbd0677f2d53acb71f7ed51888c}{led\_off}}\ =\ \textcolor{keyword}{False}\ \ \textcolor{comment}{\#\ when\ True,\ no\ LED\ is\ shown}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00037}00037\ \ \ \ \ \textcolor{keyword}{def\ }start\_led\_countdown(self):}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00038}00038\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a7663c975b800adbafbb5822a38fe4c4e}{led\_active}}\ =\ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_aab33d2f1dd14cb1d47c4089dad006038}{led\_total}}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00039}00039\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_aaee75d491450a67e8624328649e73e0b}{led\_last\_update}}\ =\ time.time()}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00040}00040\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a53f27d2c1fcae0c1701fa9b5b18dea14}{led\_running}}\ =\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00041}00041\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a1642edbd0677f2d53acb71f7ed51888c}{led\_off}}\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00043}00043\ \ \ \ \ \textcolor{keyword}{def\ }stop\_led\_countdown(self):}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00044}00044\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a53f27d2c1fcae0c1701fa9b5b18dea14}{led\_running}}\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00046}00046\ \ \ \ \ \textcolor{keyword}{def\ }hide\_led\_bar(self):}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00047}00047\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a1642edbd0677f2d53acb71f7ed51888c}{led\_off}}\ =\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00050}00050\ \ \ \ \ \textcolor{keyword}{def\ }set\_missile\_state(self,\ missile\_index,\ state\_code):}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00051}00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ 0\ <=\ missile\_index\ <\ len(self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_aba468ebdfc358baa796f57e91b47790a}{missile\_states}})\ \textcolor{keywordflow}{and}\ 0\ <=\ state\_code\ <=\ 5:}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00052}00052\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_aba468ebdfc358baa796f57e91b47790a}{missile\_states}}[missile\_index]\ =\ state\_code}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00053}00053\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00054}00054\ \ \ \ \ \ \ \ \ \ \ \ \ print(f\textcolor{stringliteral}{"{}[WARNING]\ Invalid\ missile\ index\ \{missile\_index\}\ or\ state\ code\ \{state\_code\}"{}})}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00057}00057\ \ \ \ \ \textcolor{keyword}{def\ }draw\_led\_bar(self,\ frame):}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00058}00058\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ ===\ LED\ Bargraph\ Countdown\ ===}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00059}00059\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a1642edbd0677f2d53acb71f7ed51888c}{led\_off}}:}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00060}00060\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00062}00062\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Get\ frame\ height}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00063}00063\ \ \ \ \ \ \ \ \ h\ =\ frame.shape[0]}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00065}00065\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Update\ countdown}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00066}00066\ \ \ \ \ \ \ \ \ elapsed\ =\ time.time()\ -\/\ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_aaee75d491450a67e8624328649e73e0b}{led\_last\_update}}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00067}00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a53f27d2c1fcae0c1701fa9b5b18dea14}{led\_running}}\ \textcolor{keywordflow}{and}\ elapsed\ >=\ 1.0:}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00068}00068\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a7663c975b800adbafbb5822a38fe4c4e}{led\_active}}\ =\ max(0,\ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a7663c975b800adbafbb5822a38fe4c4e}{led\_active}}\ -\/\ 1)}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_aaee75d491450a67e8624328649e73e0b}{led\_last\_update}}\ =\ time.time()}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00071}00071\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ LED\ bar\ layout}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00072}00072\ \ \ \ \ \ \ \ \ bar\_x\ =\ 22}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00073}00073\ \ \ \ \ \ \ \ \ bar\_y\ =\ h\ -\/\ 50\ \ \textcolor{comment}{\#\ 60\ px\ from\ bottom}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00074}00074\ \ \ \ \ \ \ \ \ led\_width\ =\ 7}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00075}00075\ \ \ \ \ \ \ \ \ led\_height\ =\ 20}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00076}00076\ \ \ \ \ \ \ \ \ led\_spacing\ =\ 3}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00078}00078\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ i\ \textcolor{keywordflow}{in}\ range(self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_aab33d2f1dd14cb1d47c4089dad006038}{led\_total}}):}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00079}00079\ \ \ \ \ \ \ \ \ \ \ \ \ x\ =\ bar\_x\ +\ i\ *\ (led\_width\ +\ led\_spacing)}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00080}00080\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ i\ <\ 10:}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00081}00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ color\ =\ (0,\ 0,\ 255)\ \ \ \ \ \ \ \textcolor{comment}{\#\ red}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00082}00082\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{elif}\ i\ <\ 20:}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00083}00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ color\ =\ (0,\ 165,\ 255)\ \ \ \ \ \textcolor{comment}{\#\ orange}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00084}00084\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00085}00085\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ color\ =\ (0,\ 255,\ 0)\ \ \ \ \ \ \ \textcolor{comment}{\#\ green}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00087}00087\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ i\ >=\ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a7663c975b800adbafbb5822a38fe4c4e}{led\_active}}:}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00088}00088\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ color\ =\ (40,\ 40,\ 40)\ \ \textcolor{comment}{\#\ dimmed/off}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00090}00090\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Draw\ filled\ rectangle\ and\ border}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00091}00091\ \ \ \ \ \ \ \ \ \ \ \ \ cv2.rectangle(frame,\ (x,\ bar\_y),\ (x\ +\ led\_width,\ bar\_y\ +\ led\_height),\ color,\ -\/1)}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00092}00092\ \ \ \ \ \ \ \ \ \ \ \ \ cv2.rectangle(frame,\ (x,\ bar\_y),\ (x\ +\ led\_width,\ bar\_y\ +\ led\_height),\ (50,\ 50,\ 50),\ 1)}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00093}00093\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00094}00094\ \ \ \ \ \textcolor{keyword}{def\ }draw\_missiles(self,\ frame):}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00095}00095\ \ \ \ \ \ \ \ \ h,\ w,\ \_\ =\ frame.shape}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00097}00097\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Layout}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00098}00098\ \ \ \ \ \ \ \ \ margin\_bottom\ =\ 100}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00099}00099\ \ \ \ \ \ \ \ \ center\_y\ =\ h\ -\/\ margin\_bottom}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00100}00100\ \ \ \ \ \ \ \ \ spacing\ =\ 80}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00101}00101\ \ \ \ \ \ \ \ \ start\_x\ =\ 50}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00102}00102\ \ \ \ \ \ \ \ \ radius\_outer\ =\ 20}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00103}00103\ \ \ \ \ \ \ \ \ radius\_inner\ =\ 14}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00104}00104\ \ \ \ \ \ \ \ \ fin\_size\ =\ 10}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00105}00105\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00106}00106\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Flashing\ control}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00107}00107\ \ \ \ \ \ \ \ \ blink\ =\ int(time.time()\ *\ 2)\ \%\ 2\ ==\ 0\ \ \textcolor{comment}{\#\ Blink\ at\ 2Hz}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00108}00108\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00109}00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ idx,\ state\ \textcolor{keywordflow}{in}\ enumerate(self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_aba468ebdfc358baa796f57e91b47790a}{missile\_states}}):}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00110}00110\ \ \ \ \ \ \ \ \ \ \ \ \ center\_x\ =\ start\_x\ +\ idx\ *\ spacing}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00111}00111\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00112}00112\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Outer\ circle}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00113}00113\ \ \ \ \ \ \ \ \ \ \ \ \ olive\_green\ =\ (34,\ 139,\ 34)}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00114}00114\ \ \ \ \ \ \ \ \ \ \ \ \ cv2.circle(frame,\ (center\_x,\ center\_y),\ radius\_outer,\ olive\_green,\ thickness=2)}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00115}00115\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00116}00116\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Determine\ inner\ circle\ color}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00117}00117\ \ \ \ \ \ \ \ \ \ \ \ \ color\ =\ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a85c3625de1d2784ef71e0f10c04d7d0e}{state\_colors}}[state]}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00118}00118\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00119}00119\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Flash\ if\ Activated\ (2)\ or\ Misfire\ (5)}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00120}00120\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ state\ \textcolor{keywordflow}{in}\ [2,\ 5]\ \textcolor{keywordflow}{and}\ \textcolor{keywordflow}{not}\ blink:}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00121}00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ color\ =\ (0,\ 0,\ 0)\ \ \textcolor{comment}{\#\ black\ while\ blinking\ off}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00122}00122\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00123}00123\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Inner\ circle}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00124}00124\ \ \ \ \ \ \ \ \ \ \ \ \ cv2.circle(frame,\ (center\_x,\ center\_y),\ radius\_inner,\ color,\ thickness=-\/1)}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00125}00125\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00126}00126\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Side\ fins}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00127}00127\ \ \ \ \ \ \ \ \ \ \ \ \ pts\_left\ =\ np.array([}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00128}00128\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [center\_x\ -\/\ radius\_outer,\ center\_y],}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00129}00129\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [center\_x\ -\/\ radius\_outer\ -\/\ fin\_size,\ center\_y\ -\/\ fin\_size],}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00130}00130\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [center\_x\ -\/\ radius\_outer\ -\/\ fin\_size,\ center\_y\ +\ fin\_size]}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00131}00131\ \ \ \ \ \ \ \ \ \ \ \ \ ],\ np.int32)}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00132}00132\ \ \ \ \ \ \ \ \ \ \ \ \ pts\_left\ =\ pts\_left.reshape((-\/1,\ 1,\ 2))}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00133}00133\ \ \ \ \ \ \ \ \ \ \ \ \ cv2.fillPoly(frame,\ [pts\_left],\ olive\_green)}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00134}00134\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00135}00135\ \ \ \ \ \ \ \ \ \ \ \ \ pts\_right\ =\ np.array([}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00136}00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [center\_x\ +\ radius\_outer,\ center\_y],}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00137}00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [center\_x\ +\ radius\_outer\ +\ fin\_size,\ center\_y\ -\/\ fin\_size],}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00138}00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [center\_x\ +\ radius\_outer\ +\ fin\_size,\ center\_y\ +\ fin\_size]}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00139}00139\ \ \ \ \ \ \ \ \ \ \ \ \ ],\ np.int32)}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00140}00140\ \ \ \ \ \ \ \ \ \ \ \ \ pts\_right\ =\ pts\_right.reshape((-\/1,\ 1,\ 2))}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00141}00141\ \ \ \ \ \ \ \ \ \ \ \ \ cv2.fillPoly(frame,\ [pts\_right],\ olive\_green)}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00142}00142\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00143}00143\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Status\ label\ below}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00144}00144\ \ \ \ \ \ \ \ \ \ \ \ \ label\ =\ self.\mbox{\hyperlink{classmissile__manager_1_1_missile_manager_a6f9ab6e1939ecaccea69e184e2a6e172}{state\_labels}}[state]}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00145}00145\ \ \ \ \ \ \ \ \ \ \ \ \ font\_scale\ =\ 0.5}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00146}00146\ \ \ \ \ \ \ \ \ \ \ \ \ font\_thickness\ =\ 1}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00147}00147\ \ \ \ \ \ \ \ \ \ \ \ \ text\_size,\ \_\ =\ cv2.getTextSize(label,\ cv2.FONT\_HERSHEY\_SIMPLEX,\ font\_scale,\ font\_thickness)}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00148}00148\ \ \ \ \ \ \ \ \ \ \ \ \ text\_x\ =\ center\_x\ -\/\ text\_size[0]\ //\ 2}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00149}00149\ \ \ \ \ \ \ \ \ \ \ \ \ text\_y\ =\ center\_y\ +\ radius\_outer\ +\ 20}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00150}00150\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00151}00151\ \ \ \ \ \ \ \ \ \ \ \ \ cv2.putText(frame,\ label,\ (text\_x,\ text\_y),}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00152}00152\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.FONT\_HERSHEY\_SIMPLEX,\ font\_scale,\ color,\ font\_thickness,\ cv2.LINE\_AA)}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00153}00153\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00154}00154\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Missile\ ID\ above}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00155}00155\ \ \ \ \ \ \ \ \ \ \ \ \ missile\_id\ =\ f\textcolor{stringliteral}{"{}M\{idx+1\}"{}}}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00156}00156\ \ \ \ \ \ \ \ \ \ \ \ \ id\_font\_scale\ =\ 0.5}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00157}00157\ \ \ \ \ \ \ \ \ \ \ \ \ id\_font\_thickness\ =\ 1}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00158}00158\ \ \ \ \ \ \ \ \ \ \ \ \ id\_size,\ \_\ =\ cv2.getTextSize(missile\_id,\ cv2.FONT\_HERSHEY\_SIMPLEX,\ id\_font\_scale,\ id\_font\_thickness)}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00159}00159\ \ \ \ \ \ \ \ \ \ \ \ \ id\_x\ =\ center\_x\ -\/\ id\_size[0]\ //\ 2}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00160}00160\ \ \ \ \ \ \ \ \ \ \ \ \ id\_y\ =\ center\_y\ -\/\ radius\_outer\ -\/\ 10}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00161}00161\ }
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00162}00162\ \ \ \ \ \ \ \ \ \ \ \ \ cv2.putText(frame,\ missile\_id,\ (id\_x,\ id\_y),}
+\DoxyCodeLine{\Hypertarget{missile__manager_8py_source_l00163}00163\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cv2.FONT\_HERSHEY\_SIMPLEX,\ id\_font\_scale,\ (255,\ 255,\ 255),\ id\_font\_thickness,\ cv2.LINE\_AA)}
+
+\end{DoxyCode}

@@ -1,0 +1,128 @@
+\doxysection{ipc\+\_\+channels.\+IPCChannel Class Reference}
+\hypertarget{classipc__channels_1_1_i_p_c_channel}{}\label{classipc__channels_1_1_i_p_c_channel}\index{ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel_acb731caf34df7d911f68e76eb1fe6b4d}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, context=None)
+\item 
+\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel_a26585c29fb4fa60f445020301344e3bb}{create\+\_\+publisher}} (self, port=5555)
+\item 
+\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel_ad36686514b08a2097bb3c82b316903a3}{create\+\_\+subscriber}} (self, port=5555, topic\+\_\+filter=\"{}\"{})
+\item 
+\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel_afaf108119e36c484c99292f846437114}{create\+\_\+push}} (self, port=5560)
+\item 
+\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel_a34b1839acb8e2ffcc5ac09da957368aa}{create\+\_\+pull}} (self, port=5560)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel_a940588650cf40cf71435b8098cd1d3f8}{send\+\_\+json}} (socket, topic, data)
+\item 
+\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel_a42abac6fb739cbf04a494d3839f2201b}{receive\+\_\+json}} (socket, flags=0)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classipc__channels_1_1_i_p_c_channel_a3c660defdc26987886199390cd5f5c6e}{context}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{ipc__channels_8py_source_l00005}{5}} of file \mbox{\hyperlink{ipc__channels_8py_source}{ipc\+\_\+channels.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classipc__channels_1_1_i_p_c_channel_acb731caf34df7d911f68e76eb1fe6b4d}\label{classipc__channels_1_1_i_p_c_channel_acb731caf34df7d911f68e76eb1fe6b4d} 
+\index{ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily ipc\+\_\+channels.\+IPCChannel.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{context = {\ttfamily None} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{ipc__channels_8py_source_l00006}{6}} of file \mbox{\hyperlink{ipc__channels_8py_source}{ipc\+\_\+channels.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classipc__channels_1_1_i_p_c_channel_a26585c29fb4fa60f445020301344e3bb}\label{classipc__channels_1_1_i_p_c_channel_a26585c29fb4fa60f445020301344e3bb} 
+\index{ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}!create\_publisher@{create\_publisher}}
+\index{create\_publisher@{create\_publisher}!ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}}
+\doxysubsubsection{\texorpdfstring{create\_publisher()}{create\_publisher()}}
+{\footnotesize\ttfamily ipc\+\_\+channels.\+IPCChannel.\+create\+\_\+publisher (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{port = {\ttfamily 5555} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{ipc__channels_8py_source_l00009}{9}} of file \mbox{\hyperlink{ipc__channels_8py_source}{ipc\+\_\+channels.\+py}}.
+
+\Hypertarget{classipc__channels_1_1_i_p_c_channel_a34b1839acb8e2ffcc5ac09da957368aa}\label{classipc__channels_1_1_i_p_c_channel_a34b1839acb8e2ffcc5ac09da957368aa} 
+\index{ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}!create\_pull@{create\_pull}}
+\index{create\_pull@{create\_pull}!ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}}
+\doxysubsubsection{\texorpdfstring{create\_pull()}{create\_pull()}}
+{\footnotesize\ttfamily ipc\+\_\+channels.\+IPCChannel.\+create\+\_\+pull (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{port = {\ttfamily 5560} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{ipc__channels_8py_source_l00025}{25}} of file \mbox{\hyperlink{ipc__channels_8py_source}{ipc\+\_\+channels.\+py}}.
+
+\Hypertarget{classipc__channels_1_1_i_p_c_channel_afaf108119e36c484c99292f846437114}\label{classipc__channels_1_1_i_p_c_channel_afaf108119e36c484c99292f846437114} 
+\index{ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}!create\_push@{create\_push}}
+\index{create\_push@{create\_push}!ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}}
+\doxysubsubsection{\texorpdfstring{create\_push()}{create\_push()}}
+{\footnotesize\ttfamily ipc\+\_\+channels.\+IPCChannel.\+create\+\_\+push (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{port = {\ttfamily 5560} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{ipc__channels_8py_source_l00020}{20}} of file \mbox{\hyperlink{ipc__channels_8py_source}{ipc\+\_\+channels.\+py}}.
+
+\Hypertarget{classipc__channels_1_1_i_p_c_channel_ad36686514b08a2097bb3c82b316903a3}\label{classipc__channels_1_1_i_p_c_channel_ad36686514b08a2097bb3c82b316903a3} 
+\index{ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}!create\_subscriber@{create\_subscriber}}
+\index{create\_subscriber@{create\_subscriber}!ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}}
+\doxysubsubsection{\texorpdfstring{create\_subscriber()}{create\_subscriber()}}
+{\footnotesize\ttfamily ipc\+\_\+channels.\+IPCChannel.\+create\+\_\+subscriber (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{port = {\ttfamily 5555},  }\item[{}]{topic\+\_\+filter = {\ttfamily \"{}\"{}} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{ipc__channels_8py_source_l00014}{14}} of file \mbox{\hyperlink{ipc__channels_8py_source}{ipc\+\_\+channels.\+py}}.
+
+\Hypertarget{classipc__channels_1_1_i_p_c_channel_a42abac6fb739cbf04a494d3839f2201b}\label{classipc__channels_1_1_i_p_c_channel_a42abac6fb739cbf04a494d3839f2201b} 
+\index{ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}!receive\_json@{receive\_json}}
+\index{receive\_json@{receive\_json}!ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}}
+\doxysubsubsection{\texorpdfstring{receive\_json()}{receive\_json()}}
+{\footnotesize\ttfamily ipc\+\_\+channels.\+IPCChannel.\+receive\+\_\+json (\begin{DoxyParamCaption}\item[{}]{socket,  }\item[{}]{flags = {\ttfamily 0} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definition at line \mbox{\hyperlink{ipc__channels_8py_source_l00036}{36}} of file \mbox{\hyperlink{ipc__channels_8py_source}{ipc\+\_\+channels.\+py}}.
+
+\Hypertarget{classipc__channels_1_1_i_p_c_channel_a940588650cf40cf71435b8098cd1d3f8}\label{classipc__channels_1_1_i_p_c_channel_a940588650cf40cf71435b8098cd1d3f8} 
+\index{ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}!send\_json@{send\_json}}
+\index{send\_json@{send\_json}!ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}}
+\doxysubsubsection{\texorpdfstring{send\_json()}{send\_json()}}
+{\footnotesize\ttfamily ipc\+\_\+channels.\+IPCChannel.\+send\+\_\+json (\begin{DoxyParamCaption}\item[{}]{socket,  }\item[{}]{topic,  }\item[{}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definition at line \mbox{\hyperlink{ipc__channels_8py_source_l00031}{31}} of file \mbox{\hyperlink{ipc__channels_8py_source}{ipc\+\_\+channels.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classipc__channels_1_1_i_p_c_channel_a3c660defdc26987886199390cd5f5c6e}\label{classipc__channels_1_1_i_p_c_channel_a3c660defdc26987886199390cd5f5c6e} 
+\index{ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}!context@{context}}
+\index{context@{context}!ipc\_channels.IPCChannel@{ipc\_channels.IPCChannel}}
+\doxysubsubsection{\texorpdfstring{context}{context}}
+{\footnotesize\ttfamily ipc\+\_\+channels.\+IPCChannel.\+context}
+
+
+
+Definition at line \mbox{\hyperlink{ipc__channels_8py_source_l00007}{7}} of file \mbox{\hyperlink{ipc__channels_8py_source}{ipc\+\_\+channels.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+D\+:/\+Organised/\+Development/\+Python/\+Bouncing\+Ball\+Generator/\+UI Project/modules/ipc\+\_\+channels.\+py\end{DoxyCompactItemize}

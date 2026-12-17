@@ -1,0 +1,464 @@
+\doxysection{mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller Class Reference}
+\hypertarget{classmount__controller__threaded_1_1_mount_controller}{}\label{classmount__controller__threaded_1_1_mount_controller}\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_ab5b4ea6d74a176b1fa01a7f5904348e1}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, servo, frame\+\_\+width, frame\+\_\+height, fov\+\_\+h, fov\+\_\+v)
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a2cd0883f671971204807058ea7300cf2}{set\+\_\+offsets}} (self, offset\+\_\+x, offset\+\_\+y)
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a92bd552767f98f3bcc59cc816ae996ad}{reset}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_abdfba6856e1ca93049e1375a8574c498}{servo}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_aa3f54e48ce59e55c78f243debe6a6cb0}{frame\+\_\+width}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_ac956f2c9e4b5713a9b40bc25300a169b}{frame\+\_\+height}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_aeb431d42401638ba8af2d347ebc76b7a}{fov\+\_\+h}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a695b6c5c518fab70c3da9d4c2f4bbb98}{fov\+\_\+v}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_aadd4ce0060bc23dcbe3a999afe546661}{deg\+\_\+per\+\_\+pixel\+\_\+x}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a69750aa1582bee8f08232f66b6441b50}{deg\+\_\+per\+\_\+pixel\+\_\+y}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a9c54de290e8db750a2237b203b138d96}{kf\+\_\+pan}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a10f0869fd6482897c42933573c38ae3a}{kf\+\_\+tilt}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a7a13112cbc732c1ad0f0ea9d7743d43b}{last\+\_\+time}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_af682c83edb443687d8a0a4a413c2e559}{latest\+\_\+offset\+\_\+x}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a65cbee0bcaa44411df0444a198e0a22f}{latest\+\_\+offset\+\_\+y}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_ab62e6ad2933547996f34f25be79228cc}{pan\+\_\+cmd}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_ae67d447a87ec38efb6887992846b7a4d}{tilt\+\_\+cmd}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a1d384718c03de634a7d2d6d3eb32239c}{debug}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a384e353201c0c176628e128171222d98}{pid\+\_\+pan}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a86dd481890194cd7fc574ed374aaf3bd}{pid\+\_\+tilt}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_adc59fd57df01955ed01b3f0412b40467}{pid\+\_\+pan\+\_\+minmax}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a009635d6954d5c10e7a6c726945cc6aa}{pid\+\_\+pan\+\_\+maxmax}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a30a45480d1e9567289d499e5187e6a7a}{pid\+\_\+tilt\+\_\+minmax}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_ad97a7ac2955de577785d4414f922f388}{pid\+\_\+tilt\+\_\+maxmax}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a4c88e0a324e86023624289b1ce3ba543}{pan\+\_\+speed\+\_\+min}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_ab3caa8a9da811976142ab6adcc1a2e30}{pan\+\_\+speed\+\_\+max}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_ae4f50bb759c6c99d809a0b7a6aa90a5b}{pan\+\_\+accel\+\_\+min}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_abed06a3e4a3c9ff7ae506346c1c13e14}{pan\+\_\+accel\+\_\+max}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_af8ebe9ee32bc13aa86da77f2bfcefecb}{tilt\+\_\+speed\+\_\+min}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a97f659d34d5d2a50431f387e817ceb26}{tilt\+\_\+speed\+\_\+max}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a604e0ff106fc8aee02505e9ebabce559}{tilt\+\_\+accel\+\_\+min}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a5b34882bb78c335d032eea172ebc766e}{tilt\+\_\+accel\+\_\+max}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a343fb15a57236327dea385d1b75a8531}{kalman\+\_\+running}}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a20fa934b6fe4a40d7711258aabe94964}{kalman\+\_\+thread}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_aa7fc9a33986534f89913d9126de3f8f3}{\+\_\+run\+\_\+kalman}} (self)
+\item 
+\mbox{\hyperlink{classmount__controller__threaded_1_1_mount_controller_a8282cbff4de951a7ba56050c63cbe5d0}{\+\_\+kalman\+\_\+loop}} (self)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00007}{7}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_ab5b4ea6d74a176b1fa01a7f5904348e1}\label{classmount__controller__threaded_1_1_mount_controller_ab5b4ea6d74a176b1fa01a7f5904348e1} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{servo,  }\item[{}]{frame\+\_\+width,  }\item[{}]{frame\+\_\+height,  }\item[{}]{fov\+\_\+h,  }\item[{}]{fov\+\_\+v }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00008}{8}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a8282cbff4de951a7ba56050c63cbe5d0}\label{classmount__controller__threaded_1_1_mount_controller_a8282cbff4de951a7ba56050c63cbe5d0} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!\_kalman\_loop@{\_kalman\_loop}}
+\index{\_kalman\_loop@{\_kalman\_loop}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{\_kalman\_loop()}{\_kalman\_loop()}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+\_\+kalman\+\_\+loop (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00227}{227}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_aa7fc9a33986534f89913d9126de3f8f3}\label{classmount__controller__threaded_1_1_mount_controller_aa7fc9a33986534f89913d9126de3f8f3} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!\_run\_kalman@{\_run\_kalman}}
+\index{\_run\_kalman@{\_run\_kalman}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{\_run\_kalman()}{\_run\_kalman()}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+\_\+run\+\_\+kalman (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00076}{76}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a92bd552767f98f3bcc59cc816ae996ad}\label{classmount__controller__threaded_1_1_mount_controller_a92bd552767f98f3bcc59cc816ae996ad} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!reset@{reset}}
+\index{reset@{reset}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+reset (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00236}{236}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a2cd0883f671971204807058ea7300cf2}\label{classmount__controller__threaded_1_1_mount_controller_a2cd0883f671971204807058ea7300cf2} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!set\_offsets@{set\_offsets}}
+\index{set\_offsets@{set\_offsets}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{set\_offsets()}{set\_offsets()}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+set\+\_\+offsets (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{offset\+\_\+x,  }\item[{}]{offset\+\_\+y }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00223}{223}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a1d384718c03de634a7d2d6d3eb32239c}\label{classmount__controller__threaded_1_1_mount_controller_a1d384718c03de634a7d2d6d3eb32239c} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!debug@{debug}}
+\index{debug@{debug}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{debug}{debug}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+debug}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00032}{32}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_aadd4ce0060bc23dcbe3a999afe546661}\label{classmount__controller__threaded_1_1_mount_controller_aadd4ce0060bc23dcbe3a999afe546661} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!deg\_per\_pixel\_x@{deg\_per\_pixel\_x}}
+\index{deg\_per\_pixel\_x@{deg\_per\_pixel\_x}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{deg\_per\_pixel\_x}{deg\_per\_pixel\_x}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+deg\+\_\+per\+\_\+pixel\+\_\+x}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00016}{16}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a69750aa1582bee8f08232f66b6441b50}\label{classmount__controller__threaded_1_1_mount_controller_a69750aa1582bee8f08232f66b6441b50} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!deg\_per\_pixel\_y@{deg\_per\_pixel\_y}}
+\index{deg\_per\_pixel\_y@{deg\_per\_pixel\_y}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{deg\_per\_pixel\_y}{deg\_per\_pixel\_y}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+deg\+\_\+per\+\_\+pixel\+\_\+y}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00017}{17}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_aeb431d42401638ba8af2d347ebc76b7a}\label{classmount__controller__threaded_1_1_mount_controller_aeb431d42401638ba8af2d347ebc76b7a} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!fov\_h@{fov\_h}}
+\index{fov\_h@{fov\_h}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{fov\_h}{fov\_h}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+fov\+\_\+h}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00013}{13}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a695b6c5c518fab70c3da9d4c2f4bbb98}\label{classmount__controller__threaded_1_1_mount_controller_a695b6c5c518fab70c3da9d4c2f4bbb98} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!fov\_v@{fov\_v}}
+\index{fov\_v@{fov\_v}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{fov\_v}{fov\_v}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+fov\+\_\+v}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00014}{14}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_ac956f2c9e4b5713a9b40bc25300a169b}\label{classmount__controller__threaded_1_1_mount_controller_ac956f2c9e4b5713a9b40bc25300a169b} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!frame\_height@{frame\_height}}
+\index{frame\_height@{frame\_height}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{frame\_height}{frame\_height}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+frame\+\_\+height}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00012}{12}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_aa3f54e48ce59e55c78f243debe6a6cb0}\label{classmount__controller__threaded_1_1_mount_controller_aa3f54e48ce59e55c78f243debe6a6cb0} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!frame\_width@{frame\_width}}
+\index{frame\_width@{frame\_width}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{frame\_width}{frame\_width}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+frame\+\_\+width}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00011}{11}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a343fb15a57236327dea385d1b75a8531}\label{classmount__controller__threaded_1_1_mount_controller_a343fb15a57236327dea385d1b75a8531} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!kalman\_running@{kalman\_running}}
+\index{kalman\_running@{kalman\_running}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{kalman\_running}{kalman\_running}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+kalman\+\_\+running}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00067}{67}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a20fa934b6fe4a40d7711258aabe94964}\label{classmount__controller__threaded_1_1_mount_controller_a20fa934b6fe4a40d7711258aabe94964} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!kalman\_thread@{kalman\_thread}}
+\index{kalman\_thread@{kalman\_thread}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{kalman\_thread}{kalman\_thread}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+kalman\+\_\+thread}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00068}{68}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a9c54de290e8db750a2237b203b138d96}\label{classmount__controller__threaded_1_1_mount_controller_a9c54de290e8db750a2237b203b138d96} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!kf\_pan@{kf\_pan}}
+\index{kf\_pan@{kf\_pan}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{kf\_pan}{kf\_pan}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+kf\+\_\+pan}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00020}{20}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a10f0869fd6482897c42933573c38ae3a}\label{classmount__controller__threaded_1_1_mount_controller_a10f0869fd6482897c42933573c38ae3a} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!kf\_tilt@{kf\_tilt}}
+\index{kf\_tilt@{kf\_tilt}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{kf\_tilt}{kf\_tilt}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+kf\+\_\+tilt}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00021}{21}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a7a13112cbc732c1ad0f0ea9d7743d43b}\label{classmount__controller__threaded_1_1_mount_controller_a7a13112cbc732c1ad0f0ea9d7743d43b} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!last\_time@{last\_time}}
+\index{last\_time@{last\_time}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{last\_time}{last\_time}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+last\+\_\+time}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00024}{24}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_af682c83edb443687d8a0a4a413c2e559}\label{classmount__controller__threaded_1_1_mount_controller_af682c83edb443687d8a0a4a413c2e559} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!latest\_offset\_x@{latest\_offset\_x}}
+\index{latest\_offset\_x@{latest\_offset\_x}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{latest\_offset\_x}{latest\_offset\_x}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+latest\+\_\+offset\+\_\+x}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00025}{25}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a65cbee0bcaa44411df0444a198e0a22f}\label{classmount__controller__threaded_1_1_mount_controller_a65cbee0bcaa44411df0444a198e0a22f} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!latest\_offset\_y@{latest\_offset\_y}}
+\index{latest\_offset\_y@{latest\_offset\_y}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{latest\_offset\_y}{latest\_offset\_y}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+latest\+\_\+offset\+\_\+y}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00026}{26}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_abed06a3e4a3c9ff7ae506346c1c13e14}\label{classmount__controller__threaded_1_1_mount_controller_abed06a3e4a3c9ff7ae506346c1c13e14} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!pan\_accel\_max@{pan\_accel\_max}}
+\index{pan\_accel\_max@{pan\_accel\_max}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{pan\_accel\_max}{pan\_accel\_max}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+pan\+\_\+accel\+\_\+max}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00059}{59}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_ae4f50bb759c6c99d809a0b7a6aa90a5b}\label{classmount__controller__threaded_1_1_mount_controller_ae4f50bb759c6c99d809a0b7a6aa90a5b} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!pan\_accel\_min@{pan\_accel\_min}}
+\index{pan\_accel\_min@{pan\_accel\_min}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{pan\_accel\_min}{pan\_accel\_min}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+pan\+\_\+accel\+\_\+min}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00058}{58}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_ab62e6ad2933547996f34f25be79228cc}\label{classmount__controller__threaded_1_1_mount_controller_ab62e6ad2933547996f34f25be79228cc} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!pan\_cmd@{pan\_cmd}}
+\index{pan\_cmd@{pan\_cmd}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{pan\_cmd}{pan\_cmd}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+pan\+\_\+cmd}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00030}{30}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_ab3caa8a9da811976142ab6adcc1a2e30}\label{classmount__controller__threaded_1_1_mount_controller_ab3caa8a9da811976142ab6adcc1a2e30} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!pan\_speed\_max@{pan\_speed\_max}}
+\index{pan\_speed\_max@{pan\_speed\_max}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{pan\_speed\_max}{pan\_speed\_max}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+pan\+\_\+speed\+\_\+max}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00057}{57}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a4c88e0a324e86023624289b1ce3ba543}\label{classmount__controller__threaded_1_1_mount_controller_a4c88e0a324e86023624289b1ce3ba543} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!pan\_speed\_min@{pan\_speed\_min}}
+\index{pan\_speed\_min@{pan\_speed\_min}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{pan\_speed\_min}{pan\_speed\_min}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+pan\+\_\+speed\+\_\+min}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00056}{56}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a384e353201c0c176628e128171222d98}\label{classmount__controller__threaded_1_1_mount_controller_a384e353201c0c176628e128171222d98} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!pid\_pan@{pid\_pan}}
+\index{pid\_pan@{pid\_pan}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{pid\_pan}{pid\_pan}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+pid\+\_\+pan}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00046}{46}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a009635d6954d5c10e7a6c726945cc6aa}\label{classmount__controller__threaded_1_1_mount_controller_a009635d6954d5c10e7a6c726945cc6aa} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!pid\_pan\_maxmax@{pid\_pan\_maxmax}}
+\index{pid\_pan\_maxmax@{pid\_pan\_maxmax}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{pid\_pan\_maxmax}{pid\_pan\_maxmax}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+pid\+\_\+pan\+\_\+maxmax}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00052}{52}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_adc59fd57df01955ed01b3f0412b40467}\label{classmount__controller__threaded_1_1_mount_controller_adc59fd57df01955ed01b3f0412b40467} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!pid\_pan\_minmax@{pid\_pan\_minmax}}
+\index{pid\_pan\_minmax@{pid\_pan\_minmax}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{pid\_pan\_minmax}{pid\_pan\_minmax}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+pid\+\_\+pan\+\_\+minmax}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00051}{51}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a86dd481890194cd7fc574ed374aaf3bd}\label{classmount__controller__threaded_1_1_mount_controller_a86dd481890194cd7fc574ed374aaf3bd} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!pid\_tilt@{pid\_tilt}}
+\index{pid\_tilt@{pid\_tilt}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{pid\_tilt}{pid\_tilt}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+pid\+\_\+tilt}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00047}{47}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_ad97a7ac2955de577785d4414f922f388}\label{classmount__controller__threaded_1_1_mount_controller_ad97a7ac2955de577785d4414f922f388} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!pid\_tilt\_maxmax@{pid\_tilt\_maxmax}}
+\index{pid\_tilt\_maxmax@{pid\_tilt\_maxmax}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{pid\_tilt\_maxmax}{pid\_tilt\_maxmax}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+pid\+\_\+tilt\+\_\+maxmax}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00054}{54}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a30a45480d1e9567289d499e5187e6a7a}\label{classmount__controller__threaded_1_1_mount_controller_a30a45480d1e9567289d499e5187e6a7a} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!pid\_tilt\_minmax@{pid\_tilt\_minmax}}
+\index{pid\_tilt\_minmax@{pid\_tilt\_minmax}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{pid\_tilt\_minmax}{pid\_tilt\_minmax}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+pid\+\_\+tilt\+\_\+minmax}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00053}{53}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_abdfba6856e1ca93049e1375a8574c498}\label{classmount__controller__threaded_1_1_mount_controller_abdfba6856e1ca93049e1375a8574c498} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!servo@{servo}}
+\index{servo@{servo}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{servo}{servo}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+servo}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00010}{10}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a5b34882bb78c335d032eea172ebc766e}\label{classmount__controller__threaded_1_1_mount_controller_a5b34882bb78c335d032eea172ebc766e} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!tilt\_accel\_max@{tilt\_accel\_max}}
+\index{tilt\_accel\_max@{tilt\_accel\_max}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{tilt\_accel\_max}{tilt\_accel\_max}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+tilt\+\_\+accel\+\_\+max}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00064}{64}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a604e0ff106fc8aee02505e9ebabce559}\label{classmount__controller__threaded_1_1_mount_controller_a604e0ff106fc8aee02505e9ebabce559} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!tilt\_accel\_min@{tilt\_accel\_min}}
+\index{tilt\_accel\_min@{tilt\_accel\_min}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{tilt\_accel\_min}{tilt\_accel\_min}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+tilt\+\_\+accel\+\_\+min}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00063}{63}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_ae67d447a87ec38efb6887992846b7a4d}\label{classmount__controller__threaded_1_1_mount_controller_ae67d447a87ec38efb6887992846b7a4d} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!tilt\_cmd@{tilt\_cmd}}
+\index{tilt\_cmd@{tilt\_cmd}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{tilt\_cmd}{tilt\_cmd}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+tilt\+\_\+cmd}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00031}{31}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_a97f659d34d5d2a50431f387e817ceb26}\label{classmount__controller__threaded_1_1_mount_controller_a97f659d34d5d2a50431f387e817ceb26} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!tilt\_speed\_max@{tilt\_speed\_max}}
+\index{tilt\_speed\_max@{tilt\_speed\_max}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{tilt\_speed\_max}{tilt\_speed\_max}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+tilt\+\_\+speed\+\_\+max}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00062}{62}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+\Hypertarget{classmount__controller__threaded_1_1_mount_controller_af8ebe9ee32bc13aa86da77f2bfcefecb}\label{classmount__controller__threaded_1_1_mount_controller_af8ebe9ee32bc13aa86da77f2bfcefecb} 
+\index{mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}!tilt\_speed\_min@{tilt\_speed\_min}}
+\index{tilt\_speed\_min@{tilt\_speed\_min}!mount\_controller\_threaded.MountController@{mount\_controller\_threaded.MountController}}
+\doxysubsubsection{\texorpdfstring{tilt\_speed\_min}{tilt\_speed\_min}}
+{\footnotesize\ttfamily mount\+\_\+controller\+\_\+threaded.\+Mount\+Controller.\+tilt\+\_\+speed\+\_\+min}
+
+
+
+Definition at line \mbox{\hyperlink{mount__controller__threaded_8py_source_l00061}{61}} of file \mbox{\hyperlink{mount__controller__threaded_8py_source}{mount\+\_\+controller\+\_\+threaded.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+D\+:/\+Organised/\+Development/\+Python/\+Bouncing\+Ball\+Generator/\+UI Project/modules/mount\+\_\+controller\+\_\+threaded.\+py\end{DoxyCompactItemize}

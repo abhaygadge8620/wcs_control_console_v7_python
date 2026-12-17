@@ -1,0 +1,1760 @@
+[
+  {
+    "track_id": 2,
+    "label": "car",
+    "speed_px_s": 480.23,
+    "direction_deg": 181.79,
+    "trajectory": [
+      {
+        "frame_index": 144,
+        "center_x": 941.0,
+        "center_y": 377.0,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          897,
+          352,
+          88,
+          50
+        ]
+      },
+      {
+        "frame_index": 145,
+        "center_x": 934.0,
+        "center_y": 376.0,
+        "speed_px_s": 212.13,
+        "direction_deg": 171.87,
+        "bbox": [
+          889,
+          351,
+          90,
+          50
+        ]
+      },
+      {
+        "frame_index": 146,
+        "center_x": 918.0,
+        "center_y": 376.5,
+        "speed_px_s": 480.23,
+        "direction_deg": 181.79,
+        "bbox": [
+          871,
+          347,
+          94,
+          59
+        ]
+      }
+    ]
+  },
+  {
+    "track_id": 1,
+    "label": "car",
+    "speed_px_s": 1671.0,
+    "direction_deg": 191.92,
+    "trajectory": [
+      {
+        "frame_index": 130,
+        "center_x": 835.5,
+        "center_y": 430.0,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          817,
+          418,
+          37,
+          24
+        ]
+      },
+      {
+        "frame_index": 131,
+        "center_x": 830.5,
+        "center_y": 429.5,
+        "speed_px_s": 150.75,
+        "direction_deg": 174.29,
+        "bbox": [
+          813,
+          419,
+          35,
+          21
+        ]
+      },
+      {
+        "frame_index": 132,
+        "center_x": 828.5,
+        "center_y": 430.5,
+        "speed_px_s": 67.08,
+        "direction_deg": 206.57,
+        "bbox": [
+          811,
+          419,
+          35,
+          23
+        ]
+      },
+      {
+        "frame_index": 133,
+        "center_x": 826.5,
+        "center_y": 429.5,
+        "speed_px_s": 67.08,
+        "direction_deg": 153.43,
+        "bbox": [
+          809,
+          418,
+          35,
+          23
+        ]
+      },
+      {
+        "frame_index": 134,
+        "center_x": 823.0,
+        "center_y": 429.0,
+        "speed_px_s": 106.07,
+        "direction_deg": 171.87,
+        "bbox": [
+          804,
+          417,
+          38,
+          24
+        ]
+      },
+      {
+        "frame_index": 136,
+        "center_x": 818.0,
+        "center_y": 429.5,
+        "speed_px_s": 150.75,
+        "direction_deg": 185.71,
+        "bbox": [
+          796,
+          416,
+          44,
+          27
+        ]
+      },
+      {
+        "frame_index": 137,
+        "center_x": 814.0,
+        "center_y": 431.5,
+        "speed_px_s": 134.16,
+        "direction_deg": 206.57,
+        "bbox": [
+          790,
+          415,
+          48,
+          33
+        ]
+      },
+      {
+        "frame_index": 139,
+        "center_x": 811.5,
+        "center_y": 434.0,
+        "speed_px_s": 106.07,
+        "direction_deg": 225.0,
+        "bbox": [
+          787,
+          416,
+          49,
+          36
+        ]
+      },
+      {
+        "frame_index": 140,
+        "center_x": 802.0,
+        "center_y": 392.0,
+        "speed_px_s": 1291.83,
+        "direction_deg": 102.75,
+        "bbox": [
+          775,
+          375,
+          54,
+          34
+        ]
+      },
+      {
+        "frame_index": 147,
+        "center_x": 851.0,
+        "center_y": 378.0,
+        "speed_px_s": 1528.82,
+        "direction_deg": 15.95,
+        "bbox": [
+          804,
+          349,
+          94,
+          58
+        ]
+      },
+      {
+        "frame_index": 148,
+        "center_x": 875.0,
+        "center_y": 372.0,
+        "speed_px_s": 742.16,
+        "direction_deg": 14.04,
+        "bbox": [
+          824,
+          344,
+          102,
+          56
+        ]
+      },
+      {
+        "frame_index": 149,
+        "center_x": 880.0,
+        "center_y": 369.5,
+        "speed_px_s": 167.71,
+        "direction_deg": 26.57,
+        "bbox": [
+          826,
+          341,
+          108,
+          57
+        ]
+      },
+      {
+        "frame_index": 150,
+        "center_x": 874.5,
+        "center_y": 371.0,
+        "speed_px_s": 171.03,
+        "direction_deg": 195.26,
+        "bbox": [
+          820,
+          342,
+          109,
+          58
+        ]
+      },
+      {
+        "frame_index": 151,
+        "center_x": 859.0,
+        "center_y": 373.5,
+        "speed_px_s": 471.01,
+        "direction_deg": 189.16,
+        "bbox": [
+          800,
+          342,
+          118,
+          63
+        ]
+      },
+      {
+        "frame_index": 152,
+        "center_x": 837.5,
+        "center_y": 377.0,
+        "speed_px_s": 653.49,
+        "direction_deg": 189.25,
+        "bbox": [
+          775,
+          344,
+          125,
+          66
+        ]
+      },
+      {
+        "frame_index": 153,
+        "center_x": 811.0,
+        "center_y": 381.5,
+        "speed_px_s": 806.38,
+        "direction_deg": 189.64,
+        "bbox": [
+          744,
+          346,
+          134,
+          71
+        ]
+      },
+      {
+        "frame_index": 154,
+        "center_x": 787.5,
+        "center_y": 385.5,
+        "speed_px_s": 715.14,
+        "direction_deg": 189.66,
+        "bbox": [
+          716,
+          349,
+          143,
+          73
+        ]
+      },
+      {
+        "frame_index": 155,
+        "center_x": 760.5,
+        "center_y": 389.0,
+        "speed_px_s": 816.78,
+        "direction_deg": 187.39,
+        "bbox": [
+          683,
+          351,
+          155,
+          76
+        ]
+      },
+      {
+        "frame_index": 156,
+        "center_x": 729.5,
+        "center_y": 394.0,
+        "speed_px_s": 942.02,
+        "direction_deg": 189.16,
+        "bbox": [
+          647,
+          352,
+          165,
+          84
+        ]
+      },
+      {
+        "frame_index": 157,
+        "center_x": 699.0,
+        "center_y": 399.0,
+        "speed_px_s": 927.21,
+        "direction_deg": 189.31,
+        "bbox": [
+          611,
+          354,
+          176,
+          90
+        ]
+      },
+      {
+        "frame_index": 158,
+        "center_x": 679.0,
+        "center_y": 402.5,
+        "speed_px_s": 609.12,
+        "direction_deg": 189.93,
+        "bbox": [
+          594,
+          356,
+          170,
+          93
+        ]
+      },
+      {
+        "frame_index": 159,
+        "center_x": 650.0,
+        "center_y": 406.5,
+        "speed_px_s": 878.24,
+        "direction_deg": 187.85,
+        "bbox": [
+          550,
+          357,
+          200,
+          99
+        ]
+      },
+      {
+        "frame_index": 160,
+        "center_x": 618.0,
+        "center_y": 415.5,
+        "speed_px_s": 997.25,
+        "direction_deg": 195.71,
+        "bbox": [
+          511,
+          358,
+          214,
+          115
+        ]
+      },
+      {
+        "frame_index": 161,
+        "center_x": 578.0,
+        "center_y": 424.0,
+        "speed_px_s": 1226.79,
+        "direction_deg": 192.0,
+        "bbox": [
+          463,
+          361,
+          230,
+          126
+        ]
+      },
+      {
+        "frame_index": 162,
+        "center_x": 542.5,
+        "center_y": 433.0,
+        "speed_px_s": 1098.69,
+        "direction_deg": 194.23,
+        "bbox": [
+          422,
+          364,
+          241,
+          138
+        ]
+      },
+      {
+        "frame_index": 163,
+        "center_x": 497.0,
+        "center_y": 444.5,
+        "speed_px_s": 1407.92,
+        "direction_deg": 194.18,
+        "bbox": [
+          368,
+          366,
+          258,
+          157
+        ]
+      },
+      {
+        "frame_index": 164,
+        "center_x": 447.0,
+        "center_y": 455.5,
+        "speed_px_s": 1535.87,
+        "direction_deg": 192.41,
+        "bbox": [
+          312,
+          377,
+          270,
+          157
+        ]
+      },
+      {
+        "frame_index": 165,
+        "center_x": 412.0,
+        "center_y": 466.0,
+        "speed_px_s": 1096.23,
+        "direction_deg": 196.7,
+        "bbox": [
+          296,
+          382,
+          232,
+          168
+        ]
+      },
+      {
+        "frame_index": 168,
+        "center_x": 357.5,
+        "center_y": 477.5,
+        "speed_px_s": 1671.0,
+        "direction_deg": 191.92,
+        "bbox": [
+          314,
+          391,
+          87,
+          173
+        ]
+      }
+    ]
+  },
+  {
+    "track_id": 3,
+    "label": "car",
+    "speed_px_s": 0.0,
+    "direction_deg": null,
+    "trajectory": [
+      {
+        "frame_index": 178,
+        "center_x": 751.5,
+        "center_y": 380.5,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          695,
+          358,
+          113,
+          45
+        ]
+      }
+    ]
+  },
+  {
+    "track_id": 5,
+    "label": "car",
+    "speed_px_s": 636.4,
+    "direction_deg": 8.13,
+    "trajectory": [
+      {
+        "frame_index": 184,
+        "center_x": 330.0,
+        "center_y": 454.0,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          301,
+          422,
+          58,
+          64
+        ]
+      },
+      {
+        "frame_index": 185,
+        "center_x": 346.0,
+        "center_y": 425.5,
+        "speed_px_s": 980.52,
+        "direction_deg": 60.69,
+        "bbox": [
+          295,
+          365,
+          102,
+          121
+        ]
+      },
+      {
+        "frame_index": 186,
+        "center_x": 368.0,
+        "center_y": 413.0,
+        "speed_px_s": 759.09,
+        "direction_deg": 29.6,
+        "bbox": [
+          295,
+          350,
+          146,
+          126
+        ]
+      },
+      {
+        "frame_index": 187,
+        "center_x": 393.0,
+        "center_y": 405.5,
+        "speed_px_s": 783.02,
+        "direction_deg": 16.7,
+        "bbox": [
+          295,
+          339,
+          196,
+          133
+        ]
+      },
+      {
+        "frame_index": 188,
+        "center_x": 414.0,
+        "center_y": 402.5,
+        "speed_px_s": 636.4,
+        "direction_deg": 8.13,
+        "bbox": [
+          300,
+          333,
+          228,
+          139
+        ]
+      }
+    ]
+  },
+  {
+    "track_id": 4,
+    "label": "bus",
+    "speed_px_s": 1939.24,
+    "direction_deg": 194.79,
+    "trajectory": [
+      {
+        "frame_index": 181,
+        "center_x": 905.0,
+        "center_y": 362.0,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          820,
+          317,
+          170,
+          90
+        ]
+      },
+      {
+        "frame_index": 182,
+        "center_x": 891.5,
+        "center_y": 362.0,
+        "speed_px_s": 405.0,
+        "direction_deg": 180.0,
+        "bbox": [
+          803,
+          314,
+          177,
+          96
+        ]
+      },
+      {
+        "frame_index": 183,
+        "center_x": 870.5,
+        "center_y": 363.0,
+        "speed_px_s": 630.71,
+        "direction_deg": 182.73,
+        "bbox": [
+          785,
+          313,
+          171,
+          100
+        ]
+      },
+      {
+        "frame_index": 184,
+        "center_x": 855.0,
+        "center_y": 362.5,
+        "speed_px_s": 465.24,
+        "direction_deg": 178.15,
+        "bbox": [
+          762,
+          309,
+          186,
+          107
+        ]
+      },
+      {
+        "frame_index": 187,
+        "center_x": 825.5,
+        "center_y": 363.0,
+        "speed_px_s": 885.13,
+        "direction_deg": 180.97,
+        "bbox": [
+          719,
+          303,
+          213,
+          120
+        ]
+      },
+      {
+        "frame_index": 191,
+        "center_x": 774.5,
+        "center_y": 364.5,
+        "speed_px_s": 1530.66,
+        "direction_deg": 181.68,
+        "bbox": [
+          641,
+          287,
+          267,
+          155
+        ]
+      },
+      {
+        "frame_index": 192,
+        "center_x": 742.0,
+        "center_y": 366.5,
+        "speed_px_s": 976.84,
+        "direction_deg": 183.52,
+        "bbox": [
+          603,
+          288,
+          278,
+          157
+        ]
+      },
+      {
+        "frame_index": 195,
+        "center_x": 679.5,
+        "center_y": 383.0,
+        "speed_px_s": 1939.24,
+        "direction_deg": 194.79,
+        "bbox": [
+          504,
+          302,
+          351,
+          162
+        ]
+      }
+    ]
+  },
+  {
+    "track_id": 7,
+    "label": "truck",
+    "speed_px_s": 0.0,
+    "direction_deg": null,
+    "trajectory": [
+      {
+        "frame_index": 196,
+        "center_x": 626.5,
+        "center_y": 407.0,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          439,
+          315,
+          375,
+          184
+        ]
+      }
+    ]
+  },
+  {
+    "track_id": 6,
+    "label": "truck",
+    "speed_px_s": 1095.92,
+    "direction_deg": 2.35,
+    "trajectory": [
+      {
+        "frame_index": 188,
+        "center_x": 806.0,
+        "center_y": 358.5,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          694,
+          288,
+          224,
+          141
+        ]
+      },
+      {
+        "frame_index": 199,
+        "center_x": 810.0,
+        "center_y": 355.5,
+        "speed_px_s": 150.0,
+        "direction_deg": 36.87,
+        "bbox": [
+          756,
+          324,
+          108,
+          63
+        ]
+      },
+      {
+        "frame_index": 202,
+        "center_x": 846.5,
+        "center_y": 354.0,
+        "speed_px_s": 1095.92,
+        "direction_deg": 2.35,
+        "bbox": [
+          799,
+          325,
+          95,
+          58
+        ]
+      }
+    ]
+  },
+  {
+    "track_id": 10,
+    "label": "car",
+    "speed_px_s": 0.0,
+    "direction_deg": null,
+    "trajectory": [
+      {
+        "frame_index": 223,
+        "center_x": 813.0,
+        "center_y": 392.0,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          751,
+          354,
+          124,
+          76
+        ]
+      }
+    ]
+  },
+  {
+    "track_id": 8,
+    "label": "car",
+    "speed_px_s": 713.09,
+    "direction_deg": 194.62,
+    "trajectory": [
+      {
+        "frame_index": 217,
+        "center_x": 928.0,
+        "center_y": 380.5,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          876,
+          350,
+          104,
+          61
+        ]
+      },
+      {
+        "frame_index": 218,
+        "center_x": 913.5,
+        "center_y": 380.0,
+        "speed_px_s": 435.26,
+        "direction_deg": 178.03,
+        "bbox": [
+          869,
+          350,
+          89,
+          60
+        ]
+      },
+      {
+        "frame_index": 219,
+        "center_x": 901.0,
+        "center_y": 381.0,
+        "speed_px_s": 376.2,
+        "direction_deg": 184.57,
+        "bbox": [
+          854,
+          349,
+          94,
+          64
+        ]
+      },
+      {
+        "frame_index": 221,
+        "center_x": 868.5,
+        "center_y": 384.5,
+        "speed_px_s": 980.64,
+        "direction_deg": 186.15,
+        "bbox": [
+          814,
+          349,
+          109,
+          71
+        ]
+      },
+      {
+        "frame_index": 222,
+        "center_x": 840.0,
+        "center_y": 386.5,
+        "speed_px_s": 857.1,
+        "direction_deg": 184.01,
+        "bbox": [
+          781,
+          352,
+          118,
+          69
+        ]
+      },
+      {
+        "frame_index": 223,
+        "center_x": 814.5,
+        "center_y": 389.0,
+        "speed_px_s": 768.67,
+        "direction_deg": 185.6,
+        "bbox": [
+          753,
+          351,
+          123,
+          76
+        ]
+      },
+      {
+        "frame_index": 225,
+        "center_x": 785.5,
+        "center_y": 393.0,
+        "speed_px_s": 878.24,
+        "direction_deg": 187.85,
+        "bbox": [
+          713,
+          353,
+          145,
+          80
+        ]
+      },
+      {
+        "frame_index": 226,
+        "center_x": 752.0,
+        "center_y": 398.0,
+        "speed_px_s": 1016.13,
+        "direction_deg": 188.49,
+        "bbox": [
+          670,
+          357,
+          164,
+          82
+        ]
+      },
+      {
+        "frame_index": 227,
+        "center_x": 720.0,
+        "center_y": 404.5,
+        "speed_px_s": 979.6,
+        "direction_deg": 191.48,
+        "bbox": [
+          630,
+          361,
+          180,
+          87
+        ]
+      },
+      {
+        "frame_index": 228,
+        "center_x": 697.0,
+        "center_y": 410.5,
+        "speed_px_s": 713.09,
+        "direction_deg": 194.62,
+        "bbox": [
+          603,
+          363,
+          188,
+          95
+        ]
+      }
+    ]
+  },
+  {
+    "track_id": 11,
+    "label": "car",
+    "speed_px_s": 0.0,
+    "direction_deg": null,
+    "trajectory": [
+      {
+        "frame_index": 232,
+        "center_x": 538.5,
+        "center_y": 444.5,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          407,
+          370,
+          263,
+          149
+        ]
+      }
+    ]
+  },
+  {
+    "track_id": 12,
+    "label": "car",
+    "speed_px_s": 0.0,
+    "direction_deg": null,
+    "trajectory": [
+      {
+        "frame_index": 237,
+        "center_x": 406.0,
+        "center_y": 452.0,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          302,
+          392,
+          208,
+          120
+        ]
+      }
+    ]
+  },
+  {
+    "track_id": 9,
+    "label": "car",
+    "speed_px_s": 543.32,
+    "direction_deg": 186.34,
+    "trajectory": [
+      {
+        "frame_index": 220,
+        "center_x": 1039.0,
+        "center_y": 365.5,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          1007,
+          344,
+          64,
+          43
+        ]
+      },
+      {
+        "frame_index": 221,
+        "center_x": 1031.5,
+        "center_y": 365.5,
+        "speed_px_s": 225.0,
+        "direction_deg": 180.0,
+        "bbox": [
+          998,
+          343,
+          67,
+          45
+        ]
+      },
+      {
+        "frame_index": 222,
+        "center_x": 1024.0,
+        "center_y": 366.0,
+        "speed_px_s": 225.5,
+        "direction_deg": 183.81,
+        "bbox": [
+          985,
+          343,
+          78,
+          46
+        ]
+      },
+      {
+        "frame_index": 230,
+        "center_x": 956.5,
+        "center_y": 370.0,
+        "speed_px_s": 2028.55,
+        "direction_deg": 183.39,
+        "bbox": [
+          905,
+          333,
+          103,
+          74
+        ]
+      },
+      {
+        "frame_index": 231,
+        "center_x": 921.5,
+        "center_y": 372.5,
+        "speed_px_s": 1052.68,
+        "direction_deg": 184.09,
+        "bbox": [
+          867,
+          335,
+          109,
+          75
+        ]
+      },
+      {
+        "frame_index": 232,
+        "center_x": 895.0,
+        "center_y": 373.5,
+        "speed_px_s": 795.57,
+        "direction_deg": 182.16,
+        "bbox": [
+          837,
+          334,
+          116,
+          79
+        ]
+      },
+      {
+        "frame_index": 236,
+        "center_x": 852.5,
+        "center_y": 378.0,
+        "speed_px_s": 1282.13,
+        "direction_deg": 186.04,
+        "bbox": [
+          779,
+          329,
+          147,
+          98
+        ]
+      },
+      {
+        "frame_index": 237,
+        "center_x": 824.5,
+        "center_y": 380.5,
+        "speed_px_s": 843.34,
+        "direction_deg": 185.1,
+        "bbox": [
+          748,
+          331,
+          153,
+          99
+        ]
+      },
+      {
+        "frame_index": 238,
+        "center_x": 804.5,
+        "center_y": 382.5,
+        "speed_px_s": 602.99,
+        "direction_deg": 185.71,
+        "bbox": [
+          723,
+          330,
+          163,
+          105
+        ]
+      },
+      {
+        "frame_index": 239,
+        "center_x": 789.5,
+        "center_y": 384.5,
+        "speed_px_s": 453.98,
+        "direction_deg": 187.59,
+        "bbox": [
+          704,
+          332,
+          171,
+          105
+        ]
+      },
+      {
+        "frame_index": 240,
+        "center_x": 778.0,
+        "center_y": 387.5,
+        "speed_px_s": 356.55,
+        "direction_deg": 194.62,
+        "bbox": [
+          688,
+          332,
+          180,
+          111
+        ]
+      },
+      {
+        "frame_index": 241,
+        "center_x": 759.5,
+        "center_y": 390.0,
+        "speed_px_s": 560.04,
+        "direction_deg": 187.7,
+        "bbox": [
+          660,
+          332,
+          199,
+          116
+        ]
+      },
+      {
+        "frame_index": 242,
+        "center_x": 742.0,
+        "center_y": 393.0,
+        "speed_px_s": 532.66,
+        "direction_deg": 189.73,
+        "bbox": [
+          636,
+          333,
+          212,
+          120
+        ]
+      },
+      {
+        "frame_index": 243,
+        "center_x": 727.0,
+        "center_y": 395.0,
+        "speed_px_s": 453.98,
+        "direction_deg": 187.59,
+        "bbox": [
+          615,
+          333,
+          224,
+          124
+        ]
+      },
+      {
+        "frame_index": 244,
+        "center_x": 711.5,
+        "center_y": 396.0,
+        "speed_px_s": 465.97,
+        "direction_deg": 183.69,
+        "bbox": [
+          596,
+          334,
+          231,
+          124
+        ]
+      },
+      {
+        "frame_index": 245,
+        "center_x": 687.0,
+        "center_y": 400.5,
+        "speed_px_s": 747.3,
+        "direction_deg": 190.41,
+        "bbox": [
+          557,
+          333,
+          260,
+          135
+        ]
+      },
+      {
+        "frame_index": 246,
+        "center_x": 664.5,
+        "center_y": 407.5,
+        "speed_px_s": 706.91,
+        "direction_deg": 197.28,
+        "bbox": [
+          528,
+          332,
+          273,
+          151
+        ]
+      },
+      {
+        "frame_index": 247,
+        "center_x": 642.5,
+        "center_y": 414.5,
+        "speed_px_s": 692.6,
+        "direction_deg": 197.65,
+        "bbox": [
+          499,
+          334,
+          287,
+          161
+        ]
+      },
+      {
+        "frame_index": 248,
+        "center_x": 623.0,
+        "center_y": 421.0,
+        "speed_px_s": 616.64,
+        "direction_deg": 198.43,
+        "bbox": [
+          474,
+          334,
+          298,
+          174
+        ]
+      },
+      {
+        "frame_index": 249,
+        "center_x": 606.0,
+        "center_y": 425.0,
+        "speed_px_s": 523.93,
+        "direction_deg": 193.24,
+        "bbox": [
+          452,
+          337,
+          308,
+          176
+        ]
+      },
+      {
+        "frame_index": 250,
+        "center_x": 588.0,
+        "center_y": 431.0,
+        "speed_px_s": 569.21,
+        "direction_deg": 198.43,
+        "bbox": [
+          427,
+          336,
+          322,
+          190
+        ]
+      },
+      {
+        "frame_index": 251,
+        "center_x": 571.0,
+        "center_y": 436.0,
+        "speed_px_s": 531.6,
+        "direction_deg": 196.39,
+        "bbox": [
+          405,
+          339,
+          332,
+          194
+        ]
+      },
+      {
+        "frame_index": 252,
+        "center_x": 549.0,
+        "center_y": 441.5,
+        "speed_px_s": 680.31,
+        "direction_deg": 194.04,
+        "bbox": [
+          376,
+          338,
+          346,
+          207
+        ]
+      },
+      {
+        "frame_index": 253,
+        "center_x": 525.0,
+        "center_y": 444.0,
+        "speed_px_s": 723.9,
+        "direction_deg": 185.95,
+        "bbox": [
+          340,
+          342,
+          370,
+          204
+        ]
+      },
+      {
+        "frame_index": 254,
+        "center_x": 502.0,
+        "center_y": 444.5,
+        "speed_px_s": 690.16,
+        "direction_deg": 181.25,
+        "bbox": [
+          313,
+          345,
+          378,
+          199
+        ]
+      },
+      {
+        "frame_index": 255,
+        "center_x": 484.0,
+        "center_y": 446.5,
+        "speed_px_s": 543.32,
+        "direction_deg": 186.34,
+        "bbox": [
+          300,
+          342,
+          368,
+          209
+        ]
+      }
+    ]
+  },
+  {
+    "track_id": 13,
+    "label": "truck",
+    "speed_px_s": 0.0,
+    "direction_deg": null,
+    "trajectory": [
+      {
+        "frame_index": 265,
+        "center_x": 383.5,
+        "center_y": 471.5,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          302,
+          363,
+          163,
+          217
+        ]
+      }
+    ]
+  },
+  {
+    "track_id": 14,
+    "label": "car",
+    "speed_px_s": 1749.29,
+    "direction_deg": 185.91,
+    "trajectory": [
+      {
+        "frame_index": 304,
+        "center_x": 1027.0,
+        "center_y": 376.5,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          1003,
+          362,
+          48,
+          29
+        ]
+      },
+      {
+        "frame_index": 305,
+        "center_x": 1023.0,
+        "center_y": 376.5,
+        "speed_px_s": 120.0,
+        "direction_deg": 180.0,
+        "bbox": [
+          997,
+          361,
+          52,
+          31
+        ]
+      },
+      {
+        "frame_index": 306,
+        "center_x": 1020.0,
+        "center_y": 376.0,
+        "speed_px_s": 91.24,
+        "direction_deg": 170.54,
+        "bbox": [
+          995,
+          360,
+          50,
+          32
+        ]
+      },
+      {
+        "frame_index": 307,
+        "center_x": 1010.5,
+        "center_y": 375.5,
+        "speed_px_s": 285.39,
+        "direction_deg": 176.99,
+        "bbox": [
+          981,
+          360,
+          59,
+          31
+        ]
+      },
+      {
+        "frame_index": 308,
+        "center_x": 1005.5,
+        "center_y": 375.5,
+        "speed_px_s": 150.0,
+        "direction_deg": 180.0,
+        "bbox": [
+          978,
+          360,
+          55,
+          31
+        ]
+      },
+      {
+        "frame_index": 313,
+        "center_x": 982.0,
+        "center_y": 379.0,
+        "speed_px_s": 712.78,
+        "direction_deg": 188.47,
+        "bbox": [
+          951,
+          356,
+          62,
+          46
+        ]
+      },
+      {
+        "frame_index": 316,
+        "center_x": 953.5,
+        "center_y": 379.0,
+        "speed_px_s": 855.0,
+        "direction_deg": 180.0,
+        "bbox": [
+          912,
+          358,
+          83,
+          42
+        ]
+      },
+      {
+        "frame_index": 317,
+        "center_x": 934.5,
+        "center_y": 379.0,
+        "speed_px_s": 570.0,
+        "direction_deg": 180.0,
+        "bbox": [
+          893,
+          359,
+          83,
+          40
+        ]
+      },
+      {
+        "frame_index": 318,
+        "center_x": 919.5,
+        "center_y": 379.0,
+        "speed_px_s": 450.0,
+        "direction_deg": 180.0,
+        "bbox": [
+          879,
+          358,
+          81,
+          42
+        ]
+      },
+      {
+        "frame_index": 319,
+        "center_x": 907.5,
+        "center_y": 378.5,
+        "speed_px_s": 360.31,
+        "direction_deg": 177.61,
+        "bbox": [
+          865,
+          357,
+          85,
+          43
+        ]
+      },
+      {
+        "frame_index": 320,
+        "center_x": 897.5,
+        "center_y": 380.0,
+        "speed_px_s": 303.36,
+        "direction_deg": 188.53,
+        "bbox": [
+          856,
+          359,
+          83,
+          42
+        ]
+      },
+      {
+        "frame_index": 321,
+        "center_x": 888.5,
+        "center_y": 380.5,
+        "speed_px_s": 270.42,
+        "direction_deg": 183.18,
+        "bbox": [
+          845,
+          358,
+          87,
+          45
+        ]
+      },
+      {
+        "frame_index": 322,
+        "center_x": 878.5,
+        "center_y": 381.5,
+        "speed_px_s": 301.5,
+        "direction_deg": 185.71,
+        "bbox": [
+          832,
+          359,
+          93,
+          45
+        ]
+      },
+      {
+        "frame_index": 323,
+        "center_x": 869.0,
+        "center_y": 382.0,
+        "speed_px_s": 285.39,
+        "direction_deg": 183.01,
+        "bbox": [
+          822,
+          359,
+          94,
+          46
+        ]
+      },
+      {
+        "frame_index": 324,
+        "center_x": 858.5,
+        "center_y": 383.5,
+        "speed_px_s": 318.2,
+        "direction_deg": 188.13,
+        "bbox": [
+          810,
+          359,
+          97,
+          49
+        ]
+      },
+      {
+        "frame_index": 325,
+        "center_x": 847.5,
+        "center_y": 385.0,
+        "speed_px_s": 333.05,
+        "direction_deg": 187.77,
+        "bbox": [
+          796,
+          359,
+          103,
+          52
+        ]
+      },
+      {
+        "frame_index": 326,
+        "center_x": 835.0,
+        "center_y": 386.5,
+        "speed_px_s": 377.69,
+        "direction_deg": 186.84,
+        "bbox": [
+          782,
+          360,
+          106,
+          53
+        ]
+      },
+      {
+        "frame_index": 327,
+        "center_x": 823.5,
+        "center_y": 388.5,
+        "speed_px_s": 350.18,
+        "direction_deg": 189.87,
+        "bbox": [
+          769,
+          360,
+          109,
+          57
+        ]
+      },
+      {
+        "frame_index": 328,
+        "center_x": 809.5,
+        "center_y": 391.5,
+        "speed_px_s": 429.53,
+        "direction_deg": 192.09,
+        "bbox": [
+          751,
+          362,
+          117,
+          59
+        ]
+      },
+      {
+        "frame_index": 329,
+        "center_x": 796.5,
+        "center_y": 394.0,
+        "speed_px_s": 397.15,
+        "direction_deg": 190.89,
+        "bbox": [
+          736,
+          362,
+          121,
+          64
+        ]
+      },
+      {
+        "frame_index": 330,
+        "center_x": 777.0,
+        "center_y": 397.0,
+        "speed_px_s": 591.88,
+        "direction_deg": 188.75,
+        "bbox": [
+          711,
+          364,
+          132,
+          66
+        ]
+      },
+      {
+        "frame_index": 331,
+        "center_x": 762.0,
+        "center_y": 399.5,
+        "speed_px_s": 456.21,
+        "direction_deg": 189.46,
+        "bbox": [
+          694,
+          366,
+          136,
+          67
+        ]
+      },
+      {
+        "frame_index": 332,
+        "center_x": 738.0,
+        "center_y": 405.0,
+        "speed_px_s": 738.66,
+        "direction_deg": 192.91,
+        "bbox": [
+          664,
+          369,
+          148,
+          72
+        ]
+      },
+      {
+        "frame_index": 333,
+        "center_x": 718.0,
+        "center_y": 409.5,
+        "speed_px_s": 615.0,
+        "direction_deg": 192.68,
+        "bbox": [
+          642,
+          370,
+          152,
+          79
+        ]
+      },
+      {
+        "frame_index": 334,
+        "center_x": 694.5,
+        "center_y": 414.0,
+        "speed_px_s": 717.81,
+        "direction_deg": 190.84,
+        "bbox": [
+          612,
+          374,
+          165,
+          80
+        ]
+      },
+      {
+        "frame_index": 335,
+        "center_x": 669.0,
+        "center_y": 420.5,
+        "speed_px_s": 789.46,
+        "direction_deg": 194.3,
+        "bbox": [
+          580,
+          376,
+          178,
+          89
+        ]
+      },
+      {
+        "frame_index": 336,
+        "center_x": 646.0,
+        "center_y": 426.5,
+        "speed_px_s": 713.09,
+        "direction_deg": 194.62,
+        "bbox": [
+          555,
+          381,
+          182,
+          91
+        ]
+      },
+      {
+        "frame_index": 337,
+        "center_x": 619.0,
+        "center_y": 433.5,
+        "speed_px_s": 836.78,
+        "direction_deg": 194.53,
+        "bbox": [
+          518,
+          384,
+          202,
+          99
+        ]
+      },
+      {
+        "frame_index": 338,
+        "center_x": 575.5,
+        "center_y": 444.5,
+        "speed_px_s": 1346.08,
+        "direction_deg": 194.19,
+        "bbox": [
+          463,
+          385,
+          225,
+          119
+        ]
+      },
+      {
+        "frame_index": 339,
+        "center_x": 534.0,
+        "center_y": 454.0,
+        "speed_px_s": 1277.2,
+        "direction_deg": 192.89,
+        "bbox": [
+          416,
+          391,
+          236,
+          126
+        ]
+      },
+      {
+        "frame_index": 340,
+        "center_x": 489.0,
+        "center_y": 467.0,
+        "speed_px_s": 1405.2,
+        "direction_deg": 196.11,
+        "bbox": [
+          363,
+          403,
+          252,
+          128
+        ]
+      },
+      {
+        "frame_index": 341,
+        "center_x": 434.0,
+        "center_y": 478.5,
+        "speed_px_s": 1685.68,
+        "direction_deg": 191.81,
+        "bbox": [
+          317,
+          391,
+          234,
+          175
+        ]
+      },
+      {
+        "frame_index": 343,
+        "center_x": 376.0,
+        "center_y": 484.5,
+        "speed_px_s": 1749.29,
+        "direction_deg": 185.91,
+        "bbox": [
+          315,
+          395,
+          122,
+          179
+        ]
+      }
+    ]
+  },
+  {
+    "track_id": 15,
+    "label": "bus",
+    "speed_px_s": 525.86,
+    "direction_deg": 3.27,
+    "trajectory": [
+      {
+        "frame_index": 383,
+        "center_x": 378.5,
+        "center_y": 360.5,
+        "speed_px_s": 0.0,
+        "direction_deg": null,
+        "bbox": [
+          299,
+          265,
+          159,
+          191
+        ]
+      },
+      {
+        "frame_index": 384,
+        "center_x": 390.0,
+        "center_y": 360.5,
+        "speed_px_s": 345.0,
+        "direction_deg": 0.0,
+        "bbox": [
+          295,
+          265,
+          190,
+          191
+        ]
+      },
+      {
+        "frame_index": 385,
+        "center_x": 407.5,
+        "center_y": 359.5,
+        "speed_px_s": 525.86,
+        "direction_deg": 3.27,
+        "bbox": [
+          296,
+          264,
+          223,
+          191
+        ]
+      }
+    ]
+  }
+]

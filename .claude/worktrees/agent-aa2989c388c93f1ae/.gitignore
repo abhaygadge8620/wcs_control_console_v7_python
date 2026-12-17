@@ -1,0 +1,14 @@
+ffmpeg/bin/ffmpeg.exe
+ffmpeg/bin/ffplay.exe
+ffmpeg/bin/ffprobe.exe
+*.pyc
+/Main_Display/modules/__pycache__
+*.ts
+*.pyc
+*.pyc
+*.log
+wcs_control_console_v6/logs/wcs_hmi.log.1
+wcs_control_console_v6/logs/wcs_hmi.log.2
+wcs_control_console_v6/logs/wcs_hmi.log.3
+wcs_control_console_v6/logs/wcs_hmi.log.4
+wcs_control_console_v6/logs/wcs_hmi.log.5

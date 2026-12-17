@@ -1,0 +1,364 @@
+\doxysection{imu\+\_\+interface.\+IMUInterface Class Reference}
+\hypertarget{classimu__interface_1_1_i_m_u_interface}{}\label{classimu__interface_1_1_i_m_u_interface}\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_a5970f64c056ab9dab2e5c91b3dd027f0}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, mode=\textquotesingle{}serial\textquotesingle{}, port=None, baudrate=460800, udp\+\_\+port=9595)
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_af799ea51a8968744d6236a920cf5c52e}{send}} (self, data)
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_a4bfade23c962489bb623878794c4cc35}{receive}} (self, size=1024)
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_a9e092e77c16878f6e68b79232ca0f430}{set\+\_\+output\+\_\+rate}} (self, property\+\_\+id, rate\+\_\+hz)
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_adfbc19caeb01485239bb3f71d0484645}{receive\+\_\+nav\+\_\+para2}} (self)
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_a59ac056ac47e9a39c82715783a4cd606}{receive\+\_\+sens\+\_\+para}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_a74d4aa83b018969fe1a8ce16e3a2396c}{mode}}
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_a8825c5732926736fc6466520dfa88cee}{serial\+\_\+conn}}
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_ae825df621010324cab37651e1184ff81}{udp\+\_\+sock}}
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_a10059d62cec9b5e4f4ee829257c8cb2e}{udp\+\_\+addr}}
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_ad93473149624b0c6105eb0ad0c3b9ef7}{close}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_abf4cdd6ebc0e2d146798d881aeeae215}{\+\_\+init\+\_\+serial}} (self, port, baudrate)
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_ae90d8c2b3821d1da9acc960deb6d580c}{\+\_\+init\+\_\+ethernet}} (self, ip, udp\+\_\+port)
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_a79ea497c39a77c6a4a68b4ad04e72460}{\+\_\+build\+\_\+command\+\_\+frame}} (self, command\+\_\+id, payload)
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_a6276c69c577278be1469d8cbf5d3a329}{\+\_\+parse\+\_\+nav\+\_\+para2}} (self, payload)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_a07b9b150342f1d2b37c07ae98e0a8711}{\+\_\+crc16}} (data)
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_a596bac0166e69b9346f2edab251fc491}{\+\_\+parse\+\_\+status\+\_\+flags}} (flags)
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_a700128ba2b0e69639ba6d3824080dfac}{\+\_\+parse\+\_\+filter\+\_\+source}} (flag\+\_\+bits, bits)
+\item 
+\mbox{\hyperlink{classimu__interface_1_1_i_m_u_interface_aa13cd2e8e99ad792b5517853598c3559}{\+\_\+parse\+\_\+hw\+\_\+flags}} (flags)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Interface class to communicate with INS OCT3-NS7700T using RS422 or Ethernet.
+
+Refer: Table 30–32, Page 36 of the ICD for port settings and IP configuration.
+
+Args:
+    mode (str): Communication mode, either 'serial' or 'ethernet'.
+    port (str): Serial port name or IP address.
+    baudrate (int): Baudrate for serial communication. Ignored in ethernet mode.
+    udp_port (int): UDP port for Ethernet communication (default: 9595).
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00027}{27}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_a5970f64c056ab9dab2e5c91b3dd027f0}\label{classimu__interface_1_1_i_m_u_interface_a5970f64c056ab9dab2e5c91b3dd027f0} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{mode = {\ttfamily \textquotesingle{}serial\textquotesingle{}},  }\item[{}]{port = {\ttfamily None},  }\item[{}]{baudrate = {\ttfamily 460800},  }\item[{}]{udp\+\_\+port = {\ttfamily 9595} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00040}{40}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_a79ea497c39a77c6a4a68b4ad04e72460}\label{classimu__interface_1_1_i_m_u_interface_a79ea497c39a77c6a4a68b4ad04e72460} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!\_build\_command\_frame@{\_build\_command\_frame}}
+\index{\_build\_command\_frame@{\_build\_command\_frame}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{\_build\_command\_frame()}{\_build\_command\_frame()}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+\_\+build\+\_\+command\+\_\+frame (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{command\+\_\+id,  }\item[{}]{payload }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Construct command frame to send to INS.
+
+Args:
+    command_id (int): Command property ID
+    payload (bytes): Payload to embed
+
+Returns:
+    bytes: Complete frame with CRC
+
+Format: Header(2) + Cmd ID(2) + Length(2) + Payload + CRC(2)
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00113}{113}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_a07b9b150342f1d2b37c07ae98e0a8711}\label{classimu__interface_1_1_i_m_u_interface_a07b9b150342f1d2b37c07ae98e0a8711} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!\_crc16@{\_crc16}}
+\index{\_crc16@{\_crc16}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{\_crc16()}{\_crc16()}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+\_\+crc16 (\begin{DoxyParamCaption}\item[{}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [protected]}}
+
+\begin{DoxyVerb}Compute CRC-16-CCITT (0x1021) with initial value 0xFFFF.
+
+Args:
+    data (bytes): Data to calculate CRC for
+
+Returns:
+    bytes: 2-byte CRC
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00133}{133}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_ae90d8c2b3821d1da9acc960deb6d580c}\label{classimu__interface_1_1_i_m_u_interface_ae90d8c2b3821d1da9acc960deb6d580c} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!\_init\_ethernet@{\_init\_ethernet}}
+\index{\_init\_ethernet@{\_init\_ethernet}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{\_init\_ethernet()}{\_init\_ethernet()}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+\_\+init\+\_\+ethernet (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{ip,  }\item[{}]{udp\+\_\+port }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Initialize UDP socket communication.\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00070}{70}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_abf4cdd6ebc0e2d146798d881aeeae215}\label{classimu__interface_1_1_i_m_u_interface_abf4cdd6ebc0e2d146798d881aeeae215} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!\_init\_serial@{\_init\_serial}}
+\index{\_init\_serial@{\_init\_serial}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{\_init\_serial()}{\_init\_serial()}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+\_\+init\+\_\+serial (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{port,  }\item[{}]{baudrate }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Initialize RS422 serial communication.\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00056}{56}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_a700128ba2b0e69639ba6d3824080dfac}\label{classimu__interface_1_1_i_m_u_interface_a700128ba2b0e69639ba6d3824080dfac} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!\_parse\_filter\_source@{\_parse\_filter\_source}}
+\index{\_parse\_filter\_source@{\_parse\_filter\_source}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{\_parse\_filter\_source()}{\_parse\_filter\_source()}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+\_\+parse\+\_\+filter\+\_\+source (\begin{DoxyParamCaption}\item[{}]{flag\+\_\+bits,  }\item[{}]{bits }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [protected]}}
+
+\begin{DoxyVerb}Identify the active filter source for a group of bits.
+
+Args:
+    flag_bits (int): 32-bit integer
+    bits (list): Bit indices
+
+Returns:
+    str: Detected source
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00262}{262}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_aa13cd2e8e99ad792b5517853598c3559}\label{classimu__interface_1_1_i_m_u_interface_aa13cd2e8e99ad792b5517853598c3559} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!\_parse\_hw\_flags@{\_parse\_hw\_flags}}
+\index{\_parse\_hw\_flags@{\_parse\_hw\_flags}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{\_parse\_hw\_flags()}{\_parse\_hw\_flags()}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+\_\+parse\+\_\+hw\+\_\+flags (\begin{DoxyParamCaption}\item[{}]{flags }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [protected]}}
+
+\begin{DoxyVerb}Parse Hardware Health Status Flags.
+
+Args:
+    flags (int): 32-bit unsigned int
+
+Returns:
+    dict: Component-wise hardware health summary
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00287}{287}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_a6276c69c577278be1469d8cbf5d3a329}\label{classimu__interface_1_1_i_m_u_interface_a6276c69c577278be1469d8cbf5d3a329} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!\_parse\_nav\_para2@{\_parse\_nav\_para2}}
+\index{\_parse\_nav\_para2@{\_parse\_nav\_para2}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{\_parse\_nav\_para2()}{\_parse\_nav\_para2()}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+\_\+parse\+\_\+nav\+\_\+para2 (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{payload }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Internal method to decode a NAV_PARA2 message from raw payload.
+
+Args:
+    payload (bytes): 72-byte payload of NAV_PARA2 message
+
+Returns:
+    dict: Decoded parameters
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00202}{202}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_a596bac0166e69b9346f2edab251fc491}\label{classimu__interface_1_1_i_m_u_interface_a596bac0166e69b9346f2edab251fc491} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!\_parse\_status\_flags@{\_parse\_status\_flags}}
+\index{\_parse\_status\_flags@{\_parse\_status\_flags}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{\_parse\_status\_flags()}{\_parse\_status\_flags()}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+\_\+parse\+\_\+status\+\_\+flags (\begin{DoxyParamCaption}\item[{}]{flags }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [protected]}}
+
+\begin{DoxyVerb}Decode INS Status Flags.
+
+Args:
+    flags (int): 32-bit status word
+
+Returns:
+    dict: Interpreted filter sources
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00243}{243}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_a4bfade23c962489bb623878794c4cc35}\label{classimu__interface_1_1_i_m_u_interface_a4bfade23c962489bb623878794c4cc35} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!receive@{receive}}
+\index{receive@{receive}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{receive()}{receive()}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+receive (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{size = {\ttfamily 1024} }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Receive data from INS.
+
+Args:
+    size (int): Number of bytes to receive.
+Returns:
+    bytes: Received data.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00097}{97}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_adfbc19caeb01485239bb3f71d0484645}\label{classimu__interface_1_1_i_m_u_interface_adfbc19caeb01485239bb3f71d0484645} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!receive\_nav\_para2@{receive\_nav\_para2}}
+\index{receive\_nav\_para2@{receive\_nav\_para2}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{receive\_nav\_para2()}{receive\_nav\_para2()}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+receive\+\_\+nav\+\_\+para2 (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Receives and parses a NAV_PARA2 message from the INS.
+
+Returns:
+    dict: Decoded and human-readable fields from NAV_PARA2 message.
+
+Reference: Table 2, Page 12 of the ICD.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00190}{190}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_a59ac056ac47e9a39c82715783a4cd606}\label{classimu__interface_1_1_i_m_u_interface_a59ac056ac47e9a39c82715783a4cd606} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!receive\_sens\_para@{receive\_sens\_para}}
+\index{receive\_sens\_para@{receive\_sens\_para}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{receive\_sens\_para()}{receive\_sens\_para()}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+receive\+\_\+sens\+\_\+para (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Receives and decodes the SENS_PARA message from the INS.
+
+Returns:
+    dict: Decoded sensor data including gyro, accel, mag, baro, temperature, etc.
+
+Reference: Table 2, Page 13 of the ICD.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00314}{314}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_af799ea51a8968744d6236a920cf5c52e}\label{classimu__interface_1_1_i_m_u_interface_af799ea51a8968744d6236a920cf5c52e} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!send@{send}}
+\index{send@{send}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{send()}{send()}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+send (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{data }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Send data to INS.
+
+Args:
+    data (bytes): Binary packet to be sent.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00084}{84}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_a9e092e77c16878f6e68b79232ca0f430}\label{classimu__interface_1_1_i_m_u_interface_a9e092e77c16878f6e68b79232ca0f430} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!set\_output\_rate@{set\_output\_rate}}
+\index{set\_output\_rate@{set\_output\_rate}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{set\_output\_rate()}{set\_output\_rate()}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+set\+\_\+output\+\_\+rate (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{property\+\_\+id,  }\item[{}]{rate\+\_\+hz }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Send SET_OUTPUT_RATE command to configure message output frequency.
+
+Args:
+    property_id (int): The Property ID of the message (e.g., 0xA2A2 for NAV_PARA2)
+    rate_hz (int): Desired output rate in Hz (e.g., 100)
+
+Returns:
+    bool: True if ACK received, False otherwise
+
+Reference: Table 4, Page 14 of the ICD.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00154}{154}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_ad93473149624b0c6105eb0ad0c3b9ef7}\label{classimu__interface_1_1_i_m_u_interface_ad93473149624b0c6105eb0ad0c3b9ef7} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!close@{close}}
+\index{close@{close}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{close}{close}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+close}
+
+
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00054}{54}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_a74d4aa83b018969fe1a8ce16e3a2396c}\label{classimu__interface_1_1_i_m_u_interface_a74d4aa83b018969fe1a8ce16e3a2396c} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!mode@{mode}}
+\index{mode@{mode}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{mode}{mode}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+mode}
+
+
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00041}{41}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_a8825c5732926736fc6466520dfa88cee}\label{classimu__interface_1_1_i_m_u_interface_a8825c5732926736fc6466520dfa88cee} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!serial\_conn@{serial\_conn}}
+\index{serial\_conn@{serial\_conn}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{serial\_conn}{serial\_conn}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+serial\+\_\+conn}
+
+
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00042}{42}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_a10059d62cec9b5e4f4ee829257c8cb2e}\label{classimu__interface_1_1_i_m_u_interface_a10059d62cec9b5e4f4ee829257c8cb2e} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!udp\_addr@{udp\_addr}}
+\index{udp\_addr@{udp\_addr}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{udp\_addr}{udp\_addr}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+udp\+\_\+addr}
+
+
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00044}{44}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+\Hypertarget{classimu__interface_1_1_i_m_u_interface_ae825df621010324cab37651e1184ff81}\label{classimu__interface_1_1_i_m_u_interface_ae825df621010324cab37651e1184ff81} 
+\index{imu\_interface.IMUInterface@{imu\_interface.IMUInterface}!udp\_sock@{udp\_sock}}
+\index{udp\_sock@{udp\_sock}!imu\_interface.IMUInterface@{imu\_interface.IMUInterface}}
+\doxysubsubsection{\texorpdfstring{udp\_sock}{udp\_sock}}
+{\footnotesize\ttfamily imu\+\_\+interface.\+IMUInterface.\+udp\+\_\+sock}
+
+
+
+Definition at line \mbox{\hyperlink{imu__interface_8py_source_l00043}{43}} of file \mbox{\hyperlink{imu__interface_8py_source}{imu\+\_\+interface.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+D\+:/\+Organised/\+Development/\+Python/\+Bouncing\+Ball\+Generator/\+UI Project/modules/imu\+\_\+interface.\+py\end{DoxyCompactItemize}

@@ -1,0 +1,61 @@
+\doxysection{owl\+\_\+md860\+\_\+interface.\+Owl\+Protocol Class Reference}
+\hypertarget{classowl__md860__interface_1_1_owl_protocol}{}\label{classowl__md860__interface_1_1_owl_protocol}\index{owl\_md860\_interface.OwlProtocol@{owl\_md860\_interface.OwlProtocol}}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bytes \mbox{\hyperlink{classowl__md860__interface_1_1_owl_protocol_a70865bbe911242309e3748db103e7092}{build\+\_\+packet}} (str command\+\_\+type, int interface\+\_\+id, int address, bytes data=b\textquotesingle{}\textquotesingle{})
+\item 
+int \mbox{\hyperlink{classowl__md860__interface_1_1_owl_protocol_a954c9d5c66da90adce2dfa22b9145fd2}{calculate\+\_\+crc}} (bytes data)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00504}{504}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classowl__md860__interface_1_1_owl_protocol_a70865bbe911242309e3748db103e7092}\label{classowl__md860__interface_1_1_owl_protocol_a70865bbe911242309e3748db103e7092} 
+\index{owl\_md860\_interface.OwlProtocol@{owl\_md860\_interface.OwlProtocol}!build\_packet@{build\_packet}}
+\index{build\_packet@{build\_packet}!owl\_md860\_interface.OwlProtocol@{owl\_md860\_interface.OwlProtocol}}
+\doxysubsubsection{\texorpdfstring{build\_packet()}{build\_packet()}}
+{\footnotesize\ttfamily  bytes owl\+\_\+md860\+\_\+interface.\+Owl\+Protocol.\+build\+\_\+packet (\begin{DoxyParamCaption}\item[{str}]{command\+\_\+type,  }\item[{int}]{interface\+\_\+id,  }\item[{int}]{address,  }\item[{bytes }]{data = {\ttfamily b\textquotesingle{}\textquotesingle{}} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\begin{DoxyVerb}Build a complete command packet.
+
+Args:
+    command_type (str): 'R' for read or 'W' for write
+    interface_id (int): Interface category (e.g. 0x00 = control)
+    address (int): 16-bit address of the command
+    data (bytes): Optional data for write commands
+
+Returns:
+    bytes: Full command packet with CRC
+
+Refer: Packet format in Table 1, Page 5
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00506}{506}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_protocol_a954c9d5c66da90adce2dfa22b9145fd2}\label{classowl__md860__interface_1_1_owl_protocol_a954c9d5c66da90adce2dfa22b9145fd2} 
+\index{owl\_md860\_interface.OwlProtocol@{owl\_md860\_interface.OwlProtocol}!calculate\_crc@{calculate\_crc}}
+\index{calculate\_crc@{calculate\_crc}!owl\_md860\_interface.OwlProtocol@{owl\_md860\_interface.OwlProtocol}}
+\doxysubsubsection{\texorpdfstring{calculate\_crc()}{calculate\_crc()}}
+{\footnotesize\ttfamily  int owl\+\_\+md860\+\_\+interface.\+Owl\+Protocol.\+calculate\+\_\+crc (\begin{DoxyParamCaption}\item[{bytes}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\begin{DoxyVerb}Calculate X-Modem CRC as per protocol.
+
+Refer CRC details in Table 1, Page 5
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00538}{538}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+D\+:/\+Organised/\+Development/\+Python/\+Bouncing\+Ball\+Generator/\+UI Project/modules/owl\+\_\+md860\+\_\+interface.\+py\end{DoxyCompactItemize}

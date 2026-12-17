@@ -1,0 +1,467 @@
+\doxysection{servo\+\_\+controller.\+Servo\+Controller Class Reference}
+\hypertarget{classservo__controller_1_1_servo_controller}{}\label{classservo__controller_1_1_servo_controller}\index{servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a2521e02dd624080da7ef26e4b3a32d84}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, port=\"{}COM5\"{}, baudrate=115200)
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a800e39586309b7926f96d1053c8a8cbc}{snap\+\_\+angle}} (self, angle)
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_ab366d8c05704d2f8a8cea9f19599cf91}{send\+\_\+command}} (self, angle, servo\+\_\+id)
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_afeb363b642c4bd1bdd98eb7a5ea70cb7}{center\+\_\+mount}} (self)
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_aef8234f37c9bd2a904759446c291eb87}{update\+\_\+tracking}} (self, offset\+\_\+x, offset\+\_\+y, frame\+\_\+width, frame\+\_\+height)
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a42ce1c5ff4341bbf0f089a22efa54298}{get\+\_\+feedback}} (self, servo\+\_\+id)
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a2007e21ebbe0d7a583e869dbaf3b6f3e}{close}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a98db4a5b0500d3f1bc389f0db75c76e1}{ser}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_af20478d024c7489df7164a3d3962d3c4}{FOV\+\_\+H}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a1e2220a98099e4c4a9bcd0d182682ebe}{FOV\+\_\+V}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_ad1b0a03ab924ab6c990488986667ab8d}{PAN\+\_\+\+ID}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a5f025daa93d0cc3eb4a3969846dda4f7}{TILT\+\_\+\+ID}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_aefc38940113720cdc438eba9cb0f2083}{MAX\+\_\+\+ANGLE\+\_\+\+PAN}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a6266713a4ac255a1176d4976ee631a40}{MIN\+\_\+\+ANGLE\+\_\+\+PAN}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a227958824dc2d02ecd953d480ab77a1e}{MAX\+\_\+\+ANGLE\+\_\+\+TILT}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a24cd9077c53045483718be7865c98a2f}{MIN\+\_\+\+ANGLE\+\_\+\+TILT}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a164822d1e2b0ca598739829b41610911}{BASE\+\_\+\+SPEED}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a3b44b5cc3651cf825df2f393340a1972}{MAX\+\_\+\+SPEED}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_abbfeeb53f591a71d6fbd22e0e2298c99}{BASE\+\_\+\+ACCEL}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_ad042d1da2e621cb7f7bcba30a865e7c3}{MAX\+\_\+\+ACCEL}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a41c6251342ecd892ff0ce8c40194998d}{SPEED\+\_\+\+SCALE}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a1f304223b1e142e80fa5a8562b04731e}{ACCEL\+\_\+\+SCALE}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a1eb14376c3838855668b7b3effc685f2}{speed}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a72a9062e739c2415af84b056a8c7f554}{accel}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a007186b99c087a30176ad3eddc8deebc}{pan\+\_\+speed}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_ad386cfc675e4f946d59ca7fff0510fea}{pan\+\_\+accel}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_af6adae1252aad54835dd4eb0010ded49}{tilt\+\_\+speed}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a7af281cddd9c73d21da30c8e2b2547d4}{tilt\+\_\+accel}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a515c0959ea33dd40624e309ad2667446}{cam\+\_\+resolution}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_abb3bc1bb554ff42d760373eefd6ea629}{feedback\+\_\+data}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_aaeda023d55ae289c9aff47ff971d2f21}{pan\+\_\+angle\+\_\+deg}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a64b8c94ea09d5c536319466105e6f608}{tilt\+\_\+angle\+\_\+deg}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a02d6caa6fce375d76def1ec39caf4869}{running}}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a9c36ce720a85485a4a08d85a3f8b29d0}{reader\+\_\+thread}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_a068668676f6013e8b5ebbe21dc15554d}{\+\_\+read\+\_\+feedback\+\_\+loop}} (self)
+\item 
+\mbox{\hyperlink{classservo__controller_1_1_servo_controller_aafc07fc183618ede980c2db28761610c}{\+\_\+parse\+\_\+feedback\+\_\+line}} (self, line)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00006}{6}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classservo__controller_1_1_servo_controller_a2521e02dd624080da7ef26e4b3a32d84}\label{classservo__controller_1_1_servo_controller_a2521e02dd624080da7ef26e4b3a32d84} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{port = {\ttfamily \"{}COM5\"{}},  }\item[{}]{baudrate = {\ttfamily 115200} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00007}{7}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classservo__controller_1_1_servo_controller_aafc07fc183618ede980c2db28761610c}\label{classservo__controller_1_1_servo_controller_aafc07fc183618ede980c2db28761610c} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!\_parse\_feedback\_line@{\_parse\_feedback\_line}}
+\index{\_parse\_feedback\_line@{\_parse\_feedback\_line}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{\_parse\_feedback\_line()}{\_parse\_feedback\_line()}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+\_\+parse\+\_\+feedback\+\_\+line (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{line }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00147}{147}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a068668676f6013e8b5ebbe21dc15554d}\label{classservo__controller_1_1_servo_controller_a068668676f6013e8b5ebbe21dc15554d} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!\_read\_feedback\_loop@{\_read\_feedback\_loop}}
+\index{\_read\_feedback\_loop@{\_read\_feedback\_loop}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{\_read\_feedback\_loop()}{\_read\_feedback\_loop()}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+\_\+read\+\_\+feedback\+\_\+loop (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00137}{137}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_afeb363b642c4bd1bdd98eb7a5ea70cb7}\label{classservo__controller_1_1_servo_controller_afeb363b642c4bd1bdd98eb7a5ea70cb7} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!center\_mount@{center\_mount}}
+\index{center\_mount@{center\_mount}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{center\_mount()}{center\_mount()}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+center\+\_\+mount (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00091}{91}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a2007e21ebbe0d7a583e869dbaf3b6f3e}\label{classservo__controller_1_1_servo_controller_a2007e21ebbe0d7a583e869dbaf3b6f3e} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!close@{close}}
+\index{close@{close}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{close()}{close()}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+close (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00194}{194}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a42ce1c5ff4341bbf0f089a22efa54298}\label{classservo__controller_1_1_servo_controller_a42ce1c5ff4341bbf0f089a22efa54298} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!get\_feedback@{get\_feedback}}
+\index{get\_feedback@{get\_feedback}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{get\_feedback()}{get\_feedback()}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+get\+\_\+feedback (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{servo\+\_\+id }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00191}{191}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_ab366d8c05704d2f8a8cea9f19599cf91}\label{classservo__controller_1_1_servo_controller_ab366d8c05704d2f8a8cea9f19599cf91} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!send\_command@{send\_command}}
+\index{send\_command@{send\_command}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{send\_command()}{send\_command()}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+send\+\_\+command (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{angle,  }\item[{}]{servo\+\_\+id }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00066}{66}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a800e39586309b7926f96d1053c8a8cbc}\label{classservo__controller_1_1_servo_controller_a800e39586309b7926f96d1053c8a8cbc} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!snap\_angle@{snap\_angle}}
+\index{snap\_angle@{snap\_angle}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{snap\_angle()}{snap\_angle()}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+snap\+\_\+angle (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{angle }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00062}{62}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_aef8234f37c9bd2a904759446c291eb87}\label{classservo__controller_1_1_servo_controller_aef8234f37c9bd2a904759446c291eb87} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!update\_tracking@{update\_tracking}}
+\index{update\_tracking@{update\_tracking}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{update\_tracking()}{update\_tracking()}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+update\+\_\+tracking (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{offset\+\_\+x,  }\item[{}]{offset\+\_\+y,  }\item[{}]{frame\+\_\+width,  }\item[{}]{frame\+\_\+height }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Adjust servo angles based on pixel offset from center of the frame.
+Uses a simple FOV-based proportional angle correction.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00099}{99}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classservo__controller_1_1_servo_controller_a72a9062e739c2415af84b056a8c7f554}\label{classservo__controller_1_1_servo_controller_a72a9062e739c2415af84b056a8c7f554} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!accel@{accel}}
+\index{accel@{accel}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{accel}{accel}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+accel}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00042}{42}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a1f304223b1e142e80fa5a8562b04731e}\label{classservo__controller_1_1_servo_controller_a1f304223b1e142e80fa5a8562b04731e} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!ACCEL\_SCALE@{ACCEL\_SCALE}}
+\index{ACCEL\_SCALE@{ACCEL\_SCALE}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{ACCEL\_SCALE}{ACCEL\_SCALE}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+ACCEL\+\_\+\+SCALE}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00039}{39}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_abbfeeb53f591a71d6fbd22e0e2298c99}\label{classservo__controller_1_1_servo_controller_abbfeeb53f591a71d6fbd22e0e2298c99} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!BASE\_ACCEL@{BASE\_ACCEL}}
+\index{BASE\_ACCEL@{BASE\_ACCEL}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{BASE\_ACCEL}{BASE\_ACCEL}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+BASE\+\_\+\+ACCEL}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00035}{35}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a164822d1e2b0ca598739829b41610911}\label{classservo__controller_1_1_servo_controller_a164822d1e2b0ca598739829b41610911} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!BASE\_SPEED@{BASE\_SPEED}}
+\index{BASE\_SPEED@{BASE\_SPEED}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{BASE\_SPEED}{BASE\_SPEED}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+BASE\+\_\+\+SPEED}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00033}{33}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a515c0959ea33dd40624e309ad2667446}\label{classservo__controller_1_1_servo_controller_a515c0959ea33dd40624e309ad2667446} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!cam\_resolution@{cam\_resolution}}
+\index{cam\_resolution@{cam\_resolution}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{cam\_resolution}{cam\_resolution}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+cam\+\_\+resolution}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00048}{48}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_abb3bc1bb554ff42d760373eefd6ea629}\label{classservo__controller_1_1_servo_controller_abb3bc1bb554ff42d760373eefd6ea629} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!feedback\_data@{feedback\_data}}
+\index{feedback\_data@{feedback\_data}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{feedback\_data}{feedback\_data}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+feedback\+\_\+data}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00051}{51}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_af20478d024c7489df7164a3d3962d3c4}\label{classservo__controller_1_1_servo_controller_af20478d024c7489df7164a3d3962d3c4} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!FOV\_H@{FOV\_H}}
+\index{FOV\_H@{FOV\_H}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{FOV\_H}{FOV\_H}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+FOV\+\_\+H}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00019}{19}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a1e2220a98099e4c4a9bcd0d182682ebe}\label{classservo__controller_1_1_servo_controller_a1e2220a98099e4c4a9bcd0d182682ebe} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!FOV\_V@{FOV\_V}}
+\index{FOV\_V@{FOV\_V}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{FOV\_V}{FOV\_V}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+FOV\+\_\+V}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00020}{20}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_ad042d1da2e621cb7f7bcba30a865e7c3}\label{classservo__controller_1_1_servo_controller_ad042d1da2e621cb7f7bcba30a865e7c3} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!MAX\_ACCEL@{MAX\_ACCEL}}
+\index{MAX\_ACCEL@{MAX\_ACCEL}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{MAX\_ACCEL}{MAX\_ACCEL}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+MAX\+\_\+\+ACCEL}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00036}{36}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_aefc38940113720cdc438eba9cb0f2083}\label{classservo__controller_1_1_servo_controller_aefc38940113720cdc438eba9cb0f2083} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!MAX\_ANGLE\_PAN@{MAX\_ANGLE\_PAN}}
+\index{MAX\_ANGLE\_PAN@{MAX\_ANGLE\_PAN}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{MAX\_ANGLE\_PAN}{MAX\_ANGLE\_PAN}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+MAX\+\_\+\+ANGLE\+\_\+\+PAN}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00027}{27}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a227958824dc2d02ecd953d480ab77a1e}\label{classservo__controller_1_1_servo_controller_a227958824dc2d02ecd953d480ab77a1e} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!MAX\_ANGLE\_TILT@{MAX\_ANGLE\_TILT}}
+\index{MAX\_ANGLE\_TILT@{MAX\_ANGLE\_TILT}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{MAX\_ANGLE\_TILT}{MAX\_ANGLE\_TILT}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+MAX\+\_\+\+ANGLE\+\_\+\+TILT}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00029}{29}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a3b44b5cc3651cf825df2f393340a1972}\label{classservo__controller_1_1_servo_controller_a3b44b5cc3651cf825df2f393340a1972} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!MAX\_SPEED@{MAX\_SPEED}}
+\index{MAX\_SPEED@{MAX\_SPEED}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{MAX\_SPEED}{MAX\_SPEED}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+MAX\+\_\+\+SPEED}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00034}{34}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a6266713a4ac255a1176d4976ee631a40}\label{classservo__controller_1_1_servo_controller_a6266713a4ac255a1176d4976ee631a40} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!MIN\_ANGLE\_PAN@{MIN\_ANGLE\_PAN}}
+\index{MIN\_ANGLE\_PAN@{MIN\_ANGLE\_PAN}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{MIN\_ANGLE\_PAN}{MIN\_ANGLE\_PAN}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+MIN\+\_\+\+ANGLE\+\_\+\+PAN}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00028}{28}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a24cd9077c53045483718be7865c98a2f}\label{classservo__controller_1_1_servo_controller_a24cd9077c53045483718be7865c98a2f} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!MIN\_ANGLE\_TILT@{MIN\_ANGLE\_TILT}}
+\index{MIN\_ANGLE\_TILT@{MIN\_ANGLE\_TILT}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{MIN\_ANGLE\_TILT}{MIN\_ANGLE\_TILT}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+MIN\+\_\+\+ANGLE\+\_\+\+TILT}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00030}{30}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_ad386cfc675e4f946d59ca7fff0510fea}\label{classservo__controller_1_1_servo_controller_ad386cfc675e4f946d59ca7fff0510fea} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!pan\_accel@{pan\_accel}}
+\index{pan\_accel@{pan\_accel}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{pan\_accel}{pan\_accel}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+pan\+\_\+accel}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00044}{44}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_aaeda023d55ae289c9aff47ff971d2f21}\label{classservo__controller_1_1_servo_controller_aaeda023d55ae289c9aff47ff971d2f21} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!pan\_angle\_deg@{pan\_angle\_deg}}
+\index{pan\_angle\_deg@{pan\_angle\_deg}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{pan\_angle\_deg}{pan\_angle\_deg}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+pan\+\_\+angle\+\_\+deg}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00054}{54}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_ad1b0a03ab924ab6c990488986667ab8d}\label{classservo__controller_1_1_servo_controller_ad1b0a03ab924ab6c990488986667ab8d} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!PAN\_ID@{PAN\_ID}}
+\index{PAN\_ID@{PAN\_ID}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{PAN\_ID}{PAN\_ID}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+PAN\+\_\+\+ID}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00023}{23}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a007186b99c087a30176ad3eddc8deebc}\label{classservo__controller_1_1_servo_controller_a007186b99c087a30176ad3eddc8deebc} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!pan\_speed@{pan\_speed}}
+\index{pan\_speed@{pan\_speed}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{pan\_speed}{pan\_speed}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+pan\+\_\+speed}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00043}{43}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a9c36ce720a85485a4a08d85a3f8b29d0}\label{classservo__controller_1_1_servo_controller_a9c36ce720a85485a4a08d85a3f8b29d0} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!reader\_thread@{reader\_thread}}
+\index{reader\_thread@{reader\_thread}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{reader\_thread}{reader\_thread}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+reader\+\_\+thread}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00059}{59}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a02d6caa6fce375d76def1ec39caf4869}\label{classservo__controller_1_1_servo_controller_a02d6caa6fce375d76def1ec39caf4869} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!running@{running}}
+\index{running@{running}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{running}{running}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+running}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00058}{58}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a98db4a5b0500d3f1bc389f0db75c76e1}\label{classservo__controller_1_1_servo_controller_a98db4a5b0500d3f1bc389f0db75c76e1} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!ser@{ser}}
+\index{ser@{ser}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{ser}{ser}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+ser}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00009}{9}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a1eb14376c3838855668b7b3effc685f2}\label{classservo__controller_1_1_servo_controller_a1eb14376c3838855668b7b3effc685f2} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!speed@{speed}}
+\index{speed@{speed}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{speed}{speed}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+speed}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00041}{41}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a41c6251342ecd892ff0ce8c40194998d}\label{classservo__controller_1_1_servo_controller_a41c6251342ecd892ff0ce8c40194998d} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!SPEED\_SCALE@{SPEED\_SCALE}}
+\index{SPEED\_SCALE@{SPEED\_SCALE}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{SPEED\_SCALE}{SPEED\_SCALE}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+SPEED\+\_\+\+SCALE}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00038}{38}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a7af281cddd9c73d21da30c8e2b2547d4}\label{classservo__controller_1_1_servo_controller_a7af281cddd9c73d21da30c8e2b2547d4} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!tilt\_accel@{tilt\_accel}}
+\index{tilt\_accel@{tilt\_accel}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{tilt\_accel}{tilt\_accel}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+tilt\+\_\+accel}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00046}{46}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a64b8c94ea09d5c536319466105e6f608}\label{classservo__controller_1_1_servo_controller_a64b8c94ea09d5c536319466105e6f608} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!tilt\_angle\_deg@{tilt\_angle\_deg}}
+\index{tilt\_angle\_deg@{tilt\_angle\_deg}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{tilt\_angle\_deg}{tilt\_angle\_deg}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+tilt\+\_\+angle\+\_\+deg}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00055}{55}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_a5f025daa93d0cc3eb4a3969846dda4f7}\label{classservo__controller_1_1_servo_controller_a5f025daa93d0cc3eb4a3969846dda4f7} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!TILT\_ID@{TILT\_ID}}
+\index{TILT\_ID@{TILT\_ID}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{TILT\_ID}{TILT\_ID}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+TILT\+\_\+\+ID}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00024}{24}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+\Hypertarget{classservo__controller_1_1_servo_controller_af6adae1252aad54835dd4eb0010ded49}\label{classservo__controller_1_1_servo_controller_af6adae1252aad54835dd4eb0010ded49} 
+\index{servo\_controller.ServoController@{servo\_controller.ServoController}!tilt\_speed@{tilt\_speed}}
+\index{tilt\_speed@{tilt\_speed}!servo\_controller.ServoController@{servo\_controller.ServoController}}
+\doxysubsubsection{\texorpdfstring{tilt\_speed}{tilt\_speed}}
+{\footnotesize\ttfamily servo\+\_\+controller.\+Servo\+Controller.\+tilt\+\_\+speed}
+
+
+
+Definition at line \mbox{\hyperlink{servo__controller_8py_source_l00045}{45}} of file \mbox{\hyperlink{servo__controller_8py_source}{servo\+\_\+controller.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+D\+:/\+Organised/\+Development/\+Python/\+Bouncing\+Ball\+Generator/\+UI Project/modules/servo\+\_\+controller.\+py\end{DoxyCompactItemize}

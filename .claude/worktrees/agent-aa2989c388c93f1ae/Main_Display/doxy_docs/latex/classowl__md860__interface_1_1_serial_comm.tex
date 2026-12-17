@@ -1,0 +1,189 @@
+\doxysection{owl\+\_\+md860\+\_\+interface.\+Serial\+Comm Class Reference}
+\hypertarget{classowl__md860__interface_1_1_serial_comm}{}\label{classowl__md860__interface_1_1_serial_comm}\index{owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}}
+Inheritance diagram for owl\+\_\+md860\+\_\+interface.\+Serial\+Comm\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classowl__md860__interface_1_1_serial_comm}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_serial_comm_a5d7fcaff358871fbbd889976f7f0b3a9}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, str port, int baudrate=115200)
+\item 
+bool \mbox{\hyperlink{classowl__md860__interface_1_1_serial_comm_afecf3756747785205de14eb5c5a1bd1d}{is\+\_\+connected}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_serial_comm_aff45b52baf50fdd81abe2dabd5b27e75}{send\+\_\+packet}} (self, bytes packet)
+\item 
+bytes \mbox{\hyperlink{classowl__md860__interface_1_1_serial_comm_a5b6e43c4fab35019805c266fd78beda1}{receive\+\_\+packet}} (self)
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_serial_comm_ab4bf8d39fbeb872b575b77c43daaf428}{close}} (self)
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_serial_comm_a7c4c25feca0857bcf9aeb0175d13baa6}{\+\_\+\+\_\+del\+\_\+\+\_\+}} (self)
+\end{DoxyCompactItemize}
+\begin{DoxyCompactItemize}
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_camera_comm_interface_af6a542b3185b689f30d5797aa0feb1aa}{send\+\_\+packet}} (self, bytes packet)
+\item 
+bytes \mbox{\hyperlink{classowl__md860__interface_1_1_camera_comm_interface_aa7f965ce4f62d6a0a57eb318486e0fa7}{receive\+\_\+packet}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_serial_comm_a615aa9552002c98fab64d74c32599723}{ser}}
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_serial_comm_ae144bc5fdfd17dcdf300c2b116516bcf}{connected}}
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_serial_comm_a3d7931301d4c382471f1b60a61437419}{close}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00089}{89}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classowl__md860__interface_1_1_serial_comm_a5d7fcaff358871fbbd889976f7f0b3a9}\label{classowl__md860__interface_1_1_serial_comm_a5d7fcaff358871fbbd889976f7f0b3a9} 
+\index{owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+Serial\+Comm.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{str}]{port,  }\item[{int }]{baudrate = {\ttfamily 115200} }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Initialize serial communication with OWL MD-860 camera.
+
+Checks if the specified port exists before opening it.
+
+Args:
+    port (str): COM port name (e.g., 'COM3' or '/dev/ttyUSB0')
+    baudrate (int): Baud rate (default: 115200)
+
+Raises:
+    SystemExit: If port does not exist or cannot be opened.
+
+ICD Reference: UART settings – Page 4
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00090}{90}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_serial_comm_a7c4c25feca0857bcf9aeb0175d13baa6}\label{classowl__md860__interface_1_1_serial_comm_a7c4c25feca0857bcf9aeb0175d13baa6} 
+\index{owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}!\_\_del\_\_@{\_\_del\_\_}}
+\index{\_\_del\_\_@{\_\_del\_\_}!owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}}
+\doxysubsubsection{\texorpdfstring{\_\_del\_\_()}{\_\_del\_\_()}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+Serial\+Comm.\+\_\+\+\_\+del\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Destructor to ensure cleanup.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00175}{175}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classowl__md860__interface_1_1_serial_comm_ab4bf8d39fbeb872b575b77c43daaf428}\label{classowl__md860__interface_1_1_serial_comm_ab4bf8d39fbeb872b575b77c43daaf428} 
+\index{owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}!close@{close}}
+\index{close@{close}!owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}}
+\doxysubsubsection{\texorpdfstring{close()}{close()}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+Serial\+Comm.\+close (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Close the serial port safely.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00166}{166}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_serial_comm_afecf3756747785205de14eb5c5a1bd1d}\label{classowl__md860__interface_1_1_serial_comm_afecf3756747785205de14eb5c5a1bd1d} 
+\index{owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}!is\_connected@{is\_connected}}
+\index{is\_connected@{is\_connected}!owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}}
+\doxysubsubsection{\texorpdfstring{is\_connected()}{is\_connected()}}
+{\footnotesize\ttfamily  bool owl\+\_\+md860\+\_\+interface.\+Serial\+Comm.\+is\+\_\+connected (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Check if the serial port was successfully opened.
+
+Returns:
+    bool: True if connected, False otherwise
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00122}{122}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_serial_comm_a5b6e43c4fab35019805c266fd78beda1}\label{classowl__md860__interface_1_1_serial_comm_a5b6e43c4fab35019805c266fd78beda1} 
+\index{owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}!receive\_packet@{receive\_packet}}
+\index{receive\_packet@{receive\_packet}!owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}}
+\doxysubsubsection{\texorpdfstring{receive\_packet()}{receive\_packet()}}
+{\footnotesize\ttfamily  bytes owl\+\_\+md860\+\_\+interface.\+Serial\+Comm.\+receive\+\_\+packet (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Receive a packet from the camera via serial.
+
+Returns:
+    bytes: Response packet (raw)
+\end{DoxyVerb}
+ 
+
+Reimplemented from \mbox{\hyperlink{classowl__md860__interface_1_1_camera_comm_interface}{owl\+\_\+md860\+\_\+interface.\+Camera\+Comm\+Interface}}.
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00148}{148}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_serial_comm_aff45b52baf50fdd81abe2dabd5b27e75}\label{classowl__md860__interface_1_1_serial_comm_aff45b52baf50fdd81abe2dabd5b27e75} 
+\index{owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}!send\_packet@{send\_packet}}
+\index{send\_packet@{send\_packet}!owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}}
+\doxysubsubsection{\texorpdfstring{send\_packet()}{send\_packet()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Serial\+Comm.\+send\+\_\+packet (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bytes}]{packet }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Send a packet to the camera via serial.
+
+Args:
+    packet (bytes): Fully formatted command packet
+\end{DoxyVerb}
+ 
+
+Reimplemented from \mbox{\hyperlink{classowl__md860__interface_1_1_camera_comm_interface}{owl\+\_\+md860\+\_\+interface.\+Camera\+Comm\+Interface}}.
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00131}{131}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classowl__md860__interface_1_1_serial_comm_a3d7931301d4c382471f1b60a61437419}\label{classowl__md860__interface_1_1_serial_comm_a3d7931301d4c382471f1b60a61437419} 
+\index{owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}!close@{close}}
+\index{close@{close}!owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}}
+\doxysubsubsection{\texorpdfstring{close}{close}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+Serial\+Comm.\+close}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00117}{117}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_serial_comm_ae144bc5fdfd17dcdf300c2b116516bcf}\label{classowl__md860__interface_1_1_serial_comm_ae144bc5fdfd17dcdf300c2b116516bcf} 
+\index{owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}!connected@{connected}}
+\index{connected@{connected}!owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}}
+\doxysubsubsection{\texorpdfstring{connected}{connected}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+Serial\+Comm.\+connected}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00106}{106}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_serial_comm_a615aa9552002c98fab64d74c32599723}\label{classowl__md860__interface_1_1_serial_comm_a615aa9552002c98fab64d74c32599723} 
+\index{owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}!ser@{ser}}
+\index{ser@{ser}!owl\_md860\_interface.SerialComm@{owl\_md860\_interface.SerialComm}}
+\doxysubsubsection{\texorpdfstring{ser}{ser}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+Serial\+Comm.\+ser}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00105}{105}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+D\+:/\+Organised/\+Development/\+Python/\+Bouncing\+Ball\+Generator/\+UI Project/modules/owl\+\_\+md860\+\_\+interface.\+py\end{DoxyCompactItemize}

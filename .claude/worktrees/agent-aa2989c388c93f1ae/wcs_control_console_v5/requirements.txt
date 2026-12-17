@@ -1,0 +1,5 @@
+PyQt6>=6.6
+matplotlib>=3.8
+# Optional: joystick support
+pygame>=2.5
+

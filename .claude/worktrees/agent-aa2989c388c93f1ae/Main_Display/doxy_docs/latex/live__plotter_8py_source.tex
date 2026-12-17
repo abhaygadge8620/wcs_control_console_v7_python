@@ -1,0 +1,130 @@
+\doxysection{live\+\_\+plotter.\+py}
+\hypertarget{live__plotter_8py_source}{}\label{live__plotter_8py_source}\index{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/live\_plotter.py@{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/live\_plotter.py}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00001}00001\ \textcolor{keyword}{import}\ matplotlib.pyplot\ \textcolor{keyword}{as}\ plt}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00002}00002\ \textcolor{keyword}{from}\ matplotlib.animation\ \textcolor{keyword}{import}\ FuncAnimation}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00003}00003\ \textcolor{keyword}{from}\ collections\ \textcolor{keyword}{import}\ deque}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00004}00004\ \textcolor{keyword}{from}\ multiprocessing\ \textcolor{keyword}{import}\ Process,\ Queue}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00006}\mbox{\hyperlink{classlive__plotter_1_1_live_plotter}{00006}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classlive__plotter_1_1_live_plotter}{LivePlotter}}:}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00007}00007\ \ \ \ \ \textcolor{keyword}{def\ }\_\_init\_\_(self,\ buffer\_len=200):}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00008}00008\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classlive__plotter_1_1_live_plotter_a12cace387ad021f84eb6855c8222cc5b}{queue}}\ =\ Queue()}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00009}00009\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classlive__plotter_1_1_live_plotter_a762dbeb60e8622f92a14063143ed5af3}{process}}\ =\ Process(target=self.\mbox{\hyperlink{classlive__plotter_1_1_live_plotter_a33bb50bb23a68847cc3aed54f408ffa5}{\_run\_plotter}},\ args=(self.\mbox{\hyperlink{classlive__plotter_1_1_live_plotter_a12cace387ad021f84eb6855c8222cc5b}{queue}},\ buffer\_len))}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00010}00010\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classlive__plotter_1_1_live_plotter_abf2426cb54128a1fa88cb3cc3b5d1e44}{process\_started}}\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00012}00012\ \ \ \ \ \textcolor{keyword}{def\ }toggle(self):}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00013}00013\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ \textcolor{keywordflow}{not}\ self.\mbox{\hyperlink{classlive__plotter_1_1_live_plotter_abf2426cb54128a1fa88cb3cc3b5d1e44}{process\_started}}:}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00014}00014\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classlive__plotter_1_1_live_plotter_a762dbeb60e8622f92a14063143ed5af3}{process}}.start()}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00015}00015\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classlive__plotter_1_1_live_plotter_abf2426cb54128a1fa88cb3cc3b5d1e44}{process\_started}}\ =\ \textcolor{keyword}{True}}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00016}00016\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00017}00017\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classlive__plotter_1_1_live_plotter_a12cace387ad021f84eb6855c8222cc5b}{queue}}.put(\textcolor{stringliteral}{"{}STOP"{}})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00019}00019\ \ \ \ \ \textcolor{keyword}{def\ }update(self,\ pan\_cmd,\ pan\_act,\ pan\_err,\ pan\_vel,\ tilt\_cmd,\ tilt\_act,\ tilt\_err,\ tilt\_vel,\ error\_mag,\ error\_mag\_x,error\_mag\_y):}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00020}00020\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classlive__plotter_1_1_live_plotter_abf2426cb54128a1fa88cb3cc3b5d1e44}{process\_started}}:}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00021}00021\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classlive__plotter_1_1_live_plotter_a12cace387ad021f84eb6855c8222cc5b}{queue}}.put((pan\_cmd,\ pan\_act,\ pan\_err,\ pan\_vel,\ tilt\_cmd,\ tilt\_act,\ tilt\_err,\ tilt\_vel,\ error\_mag,\ error\_mag\_x,\ error\_mag\_y))}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00023}00023\ \ \ \ \ \textcolor{keyword}{def\ }\_run\_plotter(self,\ queue,\ buffer\_len):}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00024}00024\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Deques\ for\ data}}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00025}00025\ \ \ \ \ \ \ \ \ pan\_cmd\ =\ deque([0]*buffer\_len,\ maxlen=buffer\_len)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00026}00026\ \ \ \ \ \ \ \ \ pan\_act\ =\ deque([0]*buffer\_len,\ maxlen=buffer\_len)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00027}00027\ \ \ \ \ \ \ \ \ pan\_err\ =\ deque([0]*buffer\_len,\ maxlen=buffer\_len)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00028}00028\ \ \ \ \ \ \ \ \ pan\_vel\ =\ deque([0]*buffer\_len,\ maxlen=buffer\_len)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00030}00030\ \ \ \ \ \ \ \ \ tilt\_cmd\ =\ deque([0]*buffer\_len,\ maxlen=buffer\_len)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00031}00031\ \ \ \ \ \ \ \ \ tilt\_act\ =\ deque([0]*buffer\_len,\ maxlen=buffer\_len)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00032}00032\ \ \ \ \ \ \ \ \ tilt\_err\ =\ deque([0]*buffer\_len,\ maxlen=buffer\_len)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00033}00033\ \ \ \ \ \ \ \ \ tilt\_vel\ =\ deque([0]*buffer\_len,\ maxlen=buffer\_len)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00035}00035\ \ \ \ \ \ \ \ \ error\_mag\ =\ deque([0]*buffer\_len,\ maxlen=buffer\_len)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00036}00036\ \ \ \ \ \ \ \ \ error\_mag\_x\ =\ deque([0]*buffer\_len,\ maxlen=buffer\_len)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00037}00037\ \ \ \ \ \ \ \ \ error\_mag\_y\ =\ deque([0]*buffer\_len,\ maxlen=buffer\_len)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00039}00039\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Setup\ plot}}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00040}00040\ \ \ \ \ \ \ \ \ fig,\ axs\ =\ plt.subplots(5,\ 1,\ figsize=(10,\ 8),\ sharex=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00042}00042\ \ \ \ \ \ \ \ \ line\_cmd\_pan,\ =\ axs[0].plot([],\ [],\ label=\textcolor{stringliteral}{'Cmd\ Pan'},\ color=\textcolor{stringliteral}{'green'})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00043}00043\ \ \ \ \ \ \ \ \ line\_act\_pan,\ =\ axs[0].plot([],\ [],\ label=\textcolor{stringliteral}{'Act\ Pan'},\ color=\textcolor{stringliteral}{'red'})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00045}00045\ \ \ \ \ \ \ \ \ line\_cmd\_tilt,\ =\ axs[1].plot([],\ [],\ label=\textcolor{stringliteral}{'Cmd\ Tilt'},\ color=\textcolor{stringliteral}{'orange'})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00046}00046\ \ \ \ \ \ \ \ \ line\_act\_tilt,\ =\ axs[1].plot([],\ [],\ label=\textcolor{stringliteral}{'Act\ Tilt'},\ color=\textcolor{stringliteral}{'magenta'})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00049}00049\ \ \ \ \ \ \ \ \ line\_err\_pan,\ =\ axs[2].plot([],\ [],\ label=\textcolor{stringliteral}{'Err\ Pan'},\ color=\textcolor{stringliteral}{'blue'})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00050}00050\ \ \ \ \ \ \ \ \ line\_err\_tilt,\ =\ axs[2].plot([],\ [],\ label=\textcolor{stringliteral}{'Err\ Tilt'},\ color=\textcolor{stringliteral}{'cyan'})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00053}00053\ \ \ \ \ \ \ \ \ line\_vel\_pan,\ =\ axs[3].plot([],\ [],\ label=\textcolor{stringliteral}{'Vel\ Pan'},\ color=\textcolor{stringliteral}{'blue'})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00054}00054\ \ \ \ \ \ \ \ \ line\_vel\_tilt,\ =\ axs[3].plot([],\ [],\ label=\textcolor{stringliteral}{'Vel\ Tilt'},\ color=\textcolor{stringliteral}{'gray'})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00056}00056\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Error\ magnitude\ plot}}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00057}00057\ \ \ \ \ \ \ \ \ line\_error,\ =\ axs[4].plot([],\ [],\ label=\textcolor{stringliteral}{'Error\ Magnitude'},\ color=\textcolor{stringliteral}{'purple'})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00058}00058\ \ \ \ \ \ \ \ \ line\_error\_x,\ =\ axs[4].plot([],\ [],\ label=\textcolor{stringliteral}{'Error\ Magnitude\ X'},\ color=\textcolor{stringliteral}{'yellow'})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00059}00059\ \ \ \ \ \ \ \ \ line\_error\_y,\ =\ axs[4].plot([],\ [],\ label=\textcolor{stringliteral}{'Error\ Magnitude\ Y'},\ color=\textcolor{stringliteral}{'orange'})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00061}00061\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ ax\ \textcolor{keywordflow}{in}\ axs:}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00062}00062\ \ \ \ \ \ \ \ \ \ \ \ \ ax.set\_ylim(100,\ 260)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ ax.grid(\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00064}00064\ \ \ \ \ \ \ \ \ \ \ \ \ ax.legend()}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00065}00065\ \ \ \ \ \ \ \ \ axs[0].set\_ylabel(\textcolor{stringliteral}{"{}Pan"{}})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00066}00066\ \ \ \ \ \ \ \ \ axs[1].set\_ylabel(\textcolor{stringliteral}{"{}Tilt"{}})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00067}00067\ \ \ \ \ \ \ \ \ axs[2].set\_ylabel(\textcolor{stringliteral}{"{}Slip"{}})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00068}00068\ \ \ \ \ \ \ \ \ axs[3].set\_ylabel(\textcolor{stringliteral}{"{}Velocity"{}})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00069}00069\ \ \ \ \ \ \ \ \ axs[4].set\_ylabel(\textcolor{stringliteral}{"{}Error"{}})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00070}00070\ \ \ \ \ \ \ \ \ axs[4].set\_xlabel(\textcolor{stringliteral}{"{}Frame\ Count"{}})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00071}00071\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00072}00072\ \ \ \ \ \ \ \ \ \textcolor{keyword}{def\ }update\_plot(\_):}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00073}00073\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ \textcolor{keywordflow}{not}\ queue.empty():}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00074}00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ item\ =\ queue.get()}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00075}00075\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ item\ ==\ \textcolor{stringliteral}{"{}STOP"{}}:}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00076}00076\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ plt.close(fig)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00077}00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ []}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00079}00079\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pc,\ pa,\ pe,\ pv,\ tc,\ ta,\ te,\ tv,\ em,emx,emy\ =\ item}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00080}00080\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pan\_cmd.append(pc)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00081}00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pan\_act.append(pa)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00082}00082\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pan\_err.append(pe)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00083}00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ pan\_vel.append(pv)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00084}00084\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00085}00085\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tilt\_cmd.append(tc)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00086}00086\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tilt\_act.append(ta)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00087}00087\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tilt\_err.append(te)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00088}00088\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tilt\_vel.append(tv)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00090}00090\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ error\_mag.append(em)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00091}00091\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ error\_mag\_x.append(emx)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00092}00092\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ error\_mag\_y.append(emy)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00093}00093\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00094}00094\ \ \ \ \ \ \ \ \ \ \ \ \ x\ =\ list(range(len(pan\_cmd)))}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00095}00095\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00096}00096\ \ \ \ \ \ \ \ \ \ \ \ \ line\_cmd\_pan.set\_data(x,\ pan\_cmd)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00097}00097\ \ \ \ \ \ \ \ \ \ \ \ \ line\_act\_pan.set\_data(x,\ pan\_act)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00098}00098\ \ \ \ \ \ \ \ \ \ \ \ \ line\_err\_pan.set\_data(x,\ pan\_err)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00099}00099\ \ \ \ \ \ \ \ \ \ \ \ \ line\_vel\_pan.set\_data(x,\ pan\_vel)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00100}00100\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00101}00101\ \ \ \ \ \ \ \ \ \ \ \ \ line\_cmd\_tilt.set\_data(x,\ tilt\_cmd)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00102}00102\ \ \ \ \ \ \ \ \ \ \ \ \ line\_act\_tilt.set\_data(x,\ tilt\_act)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00103}00103\ \ \ \ \ \ \ \ \ \ \ \ \ line\_err\_tilt.set\_data(x,\ tilt\_err)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00104}00104\ \ \ \ \ \ \ \ \ \ \ \ \ line\_vel\_tilt.set\_data(x,\ tilt\_vel)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00105}00105\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00106}00106\ \ \ \ \ \ \ \ \ \ \ \ \ line\_error.set\_data(x,\ error\_mag)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00107}00107\ \ \ \ \ \ \ \ \ \ \ \ \ line\_error\_x.set\_data(x,\ error\_mag\_x)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00108}00108\ \ \ \ \ \ \ \ \ \ \ \ \ line\_error\_y.set\_data(x,\ error\_mag\_y)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00110}00110\ \ \ \ \ \ \ \ \ \ \ \ \ axs[0].set\_xlim(0,\ len(pan\_cmd))}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00111}00111\ \ \ \ \ \ \ \ \ \ \ \ \ axs[0].set\_ylim(0,\ 360)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00112}00112\ \ \ \ \ \ \ \ \ \ \ \ \ axs[1].set\_ylim(0,\ 360)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00113}00113\ \ \ \ \ \ \ \ \ \ \ \ \ axs[2].set\_ylim(0,\ 2)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00114}00114\ \ \ \ \ \ \ \ \ \ \ \ \ axs[3].set\_ylim(0,\ 270)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00115}00115\ \ \ \ \ \ \ \ \ \ \ \ \ axs[4].set\_ylim(0,\ max(max(error\_mag),\ 10))}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00116}00116\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00117}00117\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00118}00118\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (line\_cmd\_pan,\ line\_act\_pan,\ line\_err\_pan,\ line\_vel\_pan,}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00119}00119\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ line\_cmd\_tilt,\ line\_act\_tilt,\ line\_err\_tilt,\ line\_vel\_tilt,}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00120}00120\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ line\_error,\ line\_error\_x,\ line\_error\_y)}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00121}00121\ }
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00122}00122\ \ \ \ \ \ \ \ \ ani\ =\ FuncAnimation(fig,\ update\_plot,\ interval=100,\ blit=\textcolor{keyword}{True},\ cache\_frame\_data=\textcolor{keyword}{False})}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00123}00123\ \ \ \ \ \ \ \ \ plt.tight\_layout()}
+\DoxyCodeLine{\Hypertarget{live__plotter_8py_source_l00124}00124\ \ \ \ \ \ \ \ \ plt.show()}
+
+\end{DoxyCode}

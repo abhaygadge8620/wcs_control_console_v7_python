@@ -1,0 +1,152 @@
+\doxysection{pid\+\_\+controller.\+PIDController Class Reference}
+\hypertarget{classpid__controller_1_1_p_i_d_controller}{}\label{classpid__controller_1_1_p_i_d_controller}\index{pid\_controller.PIDController@{pid\_controller.PIDController}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_ac799911930d17e2ded7673ff3d8211ad}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, kp, ki, kd, output\+\_\+limits=(None, None))
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_ae863e208021305dbaa743ab0dd2b1e08}{reset}} (self)
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_ab0d3e95526c23d9ea35be2f2a0555c0d}{compute}} (self, error, dt)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a2a3ae9647a99ef1b11031e36d11ecb35}{adapt\+\_\+gain}} (error\+\_\+mag, v, kp\+\_\+range=(0.\+5, 4.\+5), ki\+\_\+range=(0.\+01, 0.\+08), kd\+\_\+range=(0.\+01, 0.\+25))
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_ab21330f47efc967e3f999017ddf40f23}{kp}}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a32755f3597d6af5e99c858f4d9b90ae7}{ki}}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a5c407ddbf2bb513a9667ca6ba0c8f0c4}{kd}}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a523994b63ac414008f3f39ee78ee6c8c}{integral}}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a940f0033101c42288e35c8c438f05350}{prev\+\_\+error}}
+\item 
+\mbox{\hyperlink{classpid__controller_1_1_p_i_d_controller_a1f6d67ca446aba9414f26554dba71ea3}{output\+\_\+limits}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00079}{79}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classpid__controller_1_1_p_i_d_controller_ac799911930d17e2ded7673ff3d8211ad}\label{classpid__controller_1_1_p_i_d_controller_ac799911930d17e2ded7673ff3d8211ad} 
+\index{pid\_controller.PIDController@{pid\_controller.PIDController}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!pid\_controller.PIDController@{pid\_controller.PIDController}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+PIDController.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{kp,  }\item[{}]{ki,  }\item[{}]{kd,  }\item[{}]{output\+\_\+limits = {\ttfamily (None,~None)} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00080}{80}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classpid__controller_1_1_p_i_d_controller_a2a3ae9647a99ef1b11031e36d11ecb35}\label{classpid__controller_1_1_p_i_d_controller_a2a3ae9647a99ef1b11031e36d11ecb35} 
+\index{pid\_controller.PIDController@{pid\_controller.PIDController}!adapt\_gain@{adapt\_gain}}
+\index{adapt\_gain@{adapt\_gain}!pid\_controller.PIDController@{pid\_controller.PIDController}}
+\doxysubsubsection{\texorpdfstring{adapt\_gain()}{adapt\_gain()}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+PIDController.\+adapt\+\_\+gain (\begin{DoxyParamCaption}\item[{}]{error\+\_\+mag,  }\item[{}]{v,  }\item[{}]{kp\+\_\+range = {\ttfamily (0.5,~4.5)},  }\item[{}]{ki\+\_\+range = {\ttfamily (0.01,~0.08)},  }\item[{}]{kd\+\_\+range = {\ttfamily (0.01,~0.25)} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00089}{89}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_p_i_d_controller_ab0d3e95526c23d9ea35be2f2a0555c0d}\label{classpid__controller_1_1_p_i_d_controller_ab0d3e95526c23d9ea35be2f2a0555c0d} 
+\index{pid\_controller.PIDController@{pid\_controller.PIDController}!compute@{compute}}
+\index{compute@{compute}!pid\_controller.PIDController@{pid\_controller.PIDController}}
+\doxysubsubsection{\texorpdfstring{compute()}{compute()}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+PIDController.\+compute (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{}]{error,  }\item[{}]{dt }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00104}{104}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_p_i_d_controller_ae863e208021305dbaa743ab0dd2b1e08}\label{classpid__controller_1_1_p_i_d_controller_ae863e208021305dbaa743ab0dd2b1e08} 
+\index{pid\_controller.PIDController@{pid\_controller.PIDController}!reset@{reset}}
+\index{reset@{reset}!pid\_controller.PIDController@{pid\_controller.PIDController}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+PIDController.\+reset (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00100}{100}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classpid__controller_1_1_p_i_d_controller_a523994b63ac414008f3f39ee78ee6c8c}\label{classpid__controller_1_1_p_i_d_controller_a523994b63ac414008f3f39ee78ee6c8c} 
+\index{pid\_controller.PIDController@{pid\_controller.PIDController}!integral@{integral}}
+\index{integral@{integral}!pid\_controller.PIDController@{pid\_controller.PIDController}}
+\doxysubsubsection{\texorpdfstring{integral}{integral}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+PIDController.\+integral}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00084}{84}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_p_i_d_controller_a5c407ddbf2bb513a9667ca6ba0c8f0c4}\label{classpid__controller_1_1_p_i_d_controller_a5c407ddbf2bb513a9667ca6ba0c8f0c4} 
+\index{pid\_controller.PIDController@{pid\_controller.PIDController}!kd@{kd}}
+\index{kd@{kd}!pid\_controller.PIDController@{pid\_controller.PIDController}}
+\doxysubsubsection{\texorpdfstring{kd}{kd}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+PIDController.\+kd}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00083}{83}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_p_i_d_controller_a32755f3597d6af5e99c858f4d9b90ae7}\label{classpid__controller_1_1_p_i_d_controller_a32755f3597d6af5e99c858f4d9b90ae7} 
+\index{pid\_controller.PIDController@{pid\_controller.PIDController}!ki@{ki}}
+\index{ki@{ki}!pid\_controller.PIDController@{pid\_controller.PIDController}}
+\doxysubsubsection{\texorpdfstring{ki}{ki}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+PIDController.\+ki}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00082}{82}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_p_i_d_controller_ab21330f47efc967e3f999017ddf40f23}\label{classpid__controller_1_1_p_i_d_controller_ab21330f47efc967e3f999017ddf40f23} 
+\index{pid\_controller.PIDController@{pid\_controller.PIDController}!kp@{kp}}
+\index{kp@{kp}!pid\_controller.PIDController@{pid\_controller.PIDController}}
+\doxysubsubsection{\texorpdfstring{kp}{kp}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+PIDController.\+kp}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00081}{81}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_p_i_d_controller_a1f6d67ca446aba9414f26554dba71ea3}\label{classpid__controller_1_1_p_i_d_controller_a1f6d67ca446aba9414f26554dba71ea3} 
+\index{pid\_controller.PIDController@{pid\_controller.PIDController}!output\_limits@{output\_limits}}
+\index{output\_limits@{output\_limits}!pid\_controller.PIDController@{pid\_controller.PIDController}}
+\doxysubsubsection{\texorpdfstring{output\_limits}{output\_limits}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+PIDController.\+output\+\_\+limits}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00086}{86}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+\Hypertarget{classpid__controller_1_1_p_i_d_controller_a940f0033101c42288e35c8c438f05350}\label{classpid__controller_1_1_p_i_d_controller_a940f0033101c42288e35c8c438f05350} 
+\index{pid\_controller.PIDController@{pid\_controller.PIDController}!prev\_error@{prev\_error}}
+\index{prev\_error@{prev\_error}!pid\_controller.PIDController@{pid\_controller.PIDController}}
+\doxysubsubsection{\texorpdfstring{prev\_error}{prev\_error}}
+{\footnotesize\ttfamily pid\+\_\+controller.\+PIDController.\+prev\+\_\+error}
+
+
+
+Definition at line \mbox{\hyperlink{pid__controller_8py_source_l00085}{85}} of file \mbox{\hyperlink{pid__controller_8py_source}{pid\+\_\+controller.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+D\+:/\+Organised/\+Development/\+Python/\+Bouncing\+Ball\+Generator/\+UI Project/modules/pid\+\_\+controller.\+py\end{DoxyCompactItemize}

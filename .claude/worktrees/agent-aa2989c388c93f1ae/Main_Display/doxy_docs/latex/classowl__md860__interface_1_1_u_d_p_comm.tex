@@ -1,0 +1,239 @@
+\doxysection{owl\+\_\+md860\+\_\+interface.\+UDPComm Class Reference}
+\hypertarget{classowl__md860__interface_1_1_u_d_p_comm}{}\label{classowl__md860__interface_1_1_u_d_p_comm}\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+Inheritance diagram for owl\+\_\+md860\+\_\+interface.\+UDPComm\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classowl__md860__interface_1_1_u_d_p_comm}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_u_d_p_comm_a6f0469615bfa3b2d73ddbb089763ba62}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, str ip, int port=8088, int local\+\_\+port=8088)
+\item 
+bool \mbox{\hyperlink{classowl__md860__interface_1_1_u_d_p_comm_a0fa7b133bc5810a86a46f426801e564f}{is\+\_\+connected}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_u_d_p_comm_a0140cf7399866f356248e4eb55315f66}{send\+\_\+packet}} (self, bytes packet)
+\item 
+bytes \mbox{\hyperlink{classowl__md860__interface_1_1_u_d_p_comm_a4306f4bab9c07b047874e9697c86cb5c}{receive\+\_\+packet}} (self)
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_u_d_p_comm_a83903078f2d91f6d0ea066e46258a484}{close}} (self)
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_u_d_p_comm_ad53823e059df069307da6e82f3b30246}{\+\_\+\+\_\+del\+\_\+\+\_\+}} (self)
+\end{DoxyCompactItemize}
+\begin{DoxyCompactItemize}
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_camera_comm_interface_af6a542b3185b689f30d5797aa0feb1aa}{send\+\_\+packet}} (self, bytes packet)
+\item 
+bytes \mbox{\hyperlink{classowl__md860__interface_1_1_camera_comm_interface_aa7f965ce4f62d6a0a57eb318486e0fa7}{receive\+\_\+packet}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_u_d_p_comm_a7850e341a3f86bda4b88812970474735}{socket}}
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_u_d_p_comm_ad88af02de60dd59f2b1acaf64d6a4fc7}{target}}
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_u_d_p_comm_a62f3ef5b279ee28406378440f303a9ab}{connected}}
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_u_d_p_comm_a1d86c1fdc545f7944ee1775b9f6a537d}{receive\+\_\+queue}}
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_u_d_p_comm_a90f63d3a79b480a3aa39ccfe20e77e43}{close}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_u_d_p_comm_ab3d4d5ab37b4a4c63ace00b5937e19b0}{\+\_\+background\+\_\+receive}} (self)
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_u_d_p_comm_add6cf4d5ee8747309171897e26eeefb6}{\+\_\+start\+\_\+telemetry\+\_\+listener}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_u_d_p_comm_a083e9e86bf93b882c5c52f0862b81613}{\+\_\+recv\+\_\+thread}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}UDP communication handler for OWL MD-860 camera.
+
+Automatically closes socket at exit and logs errors.
+
+Refer: UDP settings — Page 4 of ICD
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00313}{313}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classowl__md860__interface_1_1_u_d_p_comm_a6f0469615bfa3b2d73ddbb089763ba62}\label{classowl__md860__interface_1_1_u_d_p_comm_a6f0469615bfa3b2d73ddbb089763ba62} 
+\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+UDPComm.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{str}]{ip,  }\item[{int }]{port = {\ttfamily 8088},  }\item[{int }]{local\+\_\+port = {\ttfamily 8088} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00322}{322}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_u_d_p_comm_ad53823e059df069307da6e82f3b30246}\label{classowl__md860__interface_1_1_u_d_p_comm_ad53823e059df069307da6e82f3b30246} 
+\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}!\_\_del\_\_@{\_\_del\_\_}}
+\index{\_\_del\_\_@{\_\_del\_\_}!owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+\doxysubsubsection{\texorpdfstring{\_\_del\_\_()}{\_\_del\_\_()}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+UDPComm.\+\_\+\+\_\+del\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00497}{497}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classowl__md860__interface_1_1_u_d_p_comm_ab3d4d5ab37b4a4c63ace00b5937e19b0}\label{classowl__md860__interface_1_1_u_d_p_comm_ab3d4d5ab37b4a4c63ace00b5937e19b0} 
+\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}!\_background\_receive@{\_background\_receive}}
+\index{\_background\_receive@{\_background\_receive}!owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+\doxysubsubsection{\texorpdfstring{\_background\_receive()}{\_background\_receive()}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+UDPComm.\+\_\+background\+\_\+receive (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00349}{349}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_u_d_p_comm_add6cf4d5ee8747309171897e26eeefb6}\label{classowl__md860__interface_1_1_u_d_p_comm_add6cf4d5ee8747309171897e26eeefb6} 
+\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}!\_start\_telemetry\_listener@{\_start\_telemetry\_listener}}
+\index{\_start\_telemetry\_listener@{\_start\_telemetry\_listener}!owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+\doxysubsubsection{\texorpdfstring{\_start\_telemetry\_listener()}{\_start\_telemetry\_listener()}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+UDPComm.\+\_\+start\+\_\+telemetry\+\_\+listener (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyVerb}Start a background thread to receive and parse telemetry data from port 8005
+and publish it over ZeroMQ with topic 'camera_telemetry'.
+
+ICD Reference: Table 11, Page 22
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00360}{360}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_u_d_p_comm_a83903078f2d91f6d0ea066e46258a484}\label{classowl__md860__interface_1_1_u_d_p_comm_a83903078f2d91f6d0ea066e46258a484} 
+\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}!close@{close}}
+\index{close@{close}!owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+\doxysubsubsection{\texorpdfstring{close()}{close()}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+UDPComm.\+close (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00488}{488}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_u_d_p_comm_a0fa7b133bc5810a86a46f426801e564f}\label{classowl__md860__interface_1_1_u_d_p_comm_a0fa7b133bc5810a86a46f426801e564f} 
+\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}!is\_connected@{is\_connected}}
+\index{is\_connected@{is\_connected}!owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+\doxysubsubsection{\texorpdfstring{is\_connected()}{is\_connected()}}
+{\footnotesize\ttfamily  bool owl\+\_\+md860\+\_\+interface.\+UDPComm.\+is\+\_\+connected (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Check if the UDP socket is valid and connected.
+
+Returns:
+    bool: True if connection setup succeeded
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00460}{460}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_u_d_p_comm_a4306f4bab9c07b047874e9697c86cb5c}\label{classowl__md860__interface_1_1_u_d_p_comm_a4306f4bab9c07b047874e9697c86cb5c} 
+\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}!receive\_packet@{receive\_packet}}
+\index{receive\_packet@{receive\_packet}!owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+\doxysubsubsection{\texorpdfstring{receive\_packet()}{receive\_packet()}}
+{\footnotesize\ttfamily  bytes owl\+\_\+md860\+\_\+interface.\+UDPComm.\+receive\+\_\+packet (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Reimplemented from \mbox{\hyperlink{classowl__md860__interface_1_1_camera_comm_interface}{owl\+\_\+md860\+\_\+interface.\+Camera\+Comm\+Interface}}.
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00481}{481}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_u_d_p_comm_a0140cf7399866f356248e4eb55315f66}\label{classowl__md860__interface_1_1_u_d_p_comm_a0140cf7399866f356248e4eb55315f66} 
+\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}!send\_packet@{send\_packet}}
+\index{send\_packet@{send\_packet}!owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+\doxysubsubsection{\texorpdfstring{send\_packet()}{send\_packet()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+UDPComm.\+send\+\_\+packet (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bytes}]{packet }\end{DoxyParamCaption})}
+
+
+
+Reimplemented from \mbox{\hyperlink{classowl__md860__interface_1_1_camera_comm_interface}{owl\+\_\+md860\+\_\+interface.\+Camera\+Comm\+Interface}}.
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00469}{469}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classowl__md860__interface_1_1_u_d_p_comm_a083e9e86bf93b882c5c52f0862b81613}\label{classowl__md860__interface_1_1_u_d_p_comm_a083e9e86bf93b882c5c52f0862b81613} 
+\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}!\_recv\_thread@{\_recv\_thread}}
+\index{\_recv\_thread@{\_recv\_thread}!owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+\doxysubsubsection{\texorpdfstring{\_recv\_thread}{\_recv\_thread}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+UDPComm.\+\_\+recv\+\_\+thread\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00328}{328}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_u_d_p_comm_a90f63d3a79b480a3aa39ccfe20e77e43}\label{classowl__md860__interface_1_1_u_d_p_comm_a90f63d3a79b480a3aa39ccfe20e77e43} 
+\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}!close@{close}}
+\index{close@{close}!owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+\doxysubsubsection{\texorpdfstring{close}{close}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+UDPComm.\+close}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00344}{344}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_u_d_p_comm_a62f3ef5b279ee28406378440f303a9ab}\label{classowl__md860__interface_1_1_u_d_p_comm_a62f3ef5b279ee28406378440f303a9ab} 
+\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}!connected@{connected}}
+\index{connected@{connected}!owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+\doxysubsubsection{\texorpdfstring{connected}{connected}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+UDPComm.\+connected}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00325}{325}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_u_d_p_comm_a1d86c1fdc545f7944ee1775b9f6a537d}\label{classowl__md860__interface_1_1_u_d_p_comm_a1d86c1fdc545f7944ee1775b9f6a537d} 
+\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}!receive\_queue@{receive\_queue}}
+\index{receive\_queue@{receive\_queue}!owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+\doxysubsubsection{\texorpdfstring{receive\_queue}{receive\_queue}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+UDPComm.\+receive\+\_\+queue}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00327}{327}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_u_d_p_comm_a7850e341a3f86bda4b88812970474735}\label{classowl__md860__interface_1_1_u_d_p_comm_a7850e341a3f86bda4b88812970474735} 
+\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}!socket@{socket}}
+\index{socket@{socket}!owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+\doxysubsubsection{\texorpdfstring{socket}{socket}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+UDPComm.\+socket}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00323}{323}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_u_d_p_comm_ad88af02de60dd59f2b1acaf64d6a4fc7}\label{classowl__md860__interface_1_1_u_d_p_comm_ad88af02de60dd59f2b1acaf64d6a4fc7} 
+\index{owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}!target@{target}}
+\index{target@{target}!owl\_md860\_interface.UDPComm@{owl\_md860\_interface.UDPComm}}
+\doxysubsubsection{\texorpdfstring{target}{target}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+UDPComm.\+target}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00324}{324}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+D\+:/\+Organised/\+Development/\+Python/\+Bouncing\+Ball\+Generator/\+UI Project/modules/owl\+\_\+md860\+\_\+interface.\+py\end{DoxyCompactItemize}

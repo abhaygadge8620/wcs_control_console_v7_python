@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tracking Multicast Analyzer Live</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; margin: 16px; background: #f4f1ea; color: #1f2328; }
+    h1 { margin: 0 0 8px; }
+    .meta { white-space: pre-wrap; font-family: Consolas, monospace; font-size: 12px; background: #fff; padding: 12px; border: 1px solid #d0c7b8; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .card { background: #fff; border: 1px solid #d0c7b8; padding: 12px; }
+    canvas { width: 100%; height: 320px; background: #fffdf8; border: 1px solid #e3dacc; }
+    .legend span { display: inline-block; margin-right: 12px; font-size: 12px; }
+    .status { margin: 8px 0 0; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Tracking Multicast Analyzer Live</h1>
+  <div class="status" id="status">Waiting for data...</div>
+  <div class="meta" id="summary"></div>
+  <div class="grid">
+    <div class="card">
+      <h3>PAN</h3>
+      <div class="legend">
+        <span style="color:#1f77b4">Tracker Offset</span>
+        <span style="color:#d62728">WCS Commanded</span>
+        <span style="color:#2ca02c">Actual Drive</span>
+      </div>
+      <canvas id="pan_main" width="900" height="320"></canvas>
+    </div>
+    <div class="card">
+      <h3>TILT</h3>
+      <div class="legend">
+        <span style="color:#1f77b4">Tracker Offset</span>
+        <span style="color:#d62728">WCS Commanded</span>
+        <span style="color:#2ca02c">Actual Drive</span>
+      </div>
+      <canvas id="tilt_main" width="900" height="320"></canvas>
+    </div>
+    <div class="card">
+      <h3>PAN Slip</h3>
+      <div class="legend"><span style="color:#9467bd">Slip</span></div>
+      <canvas id="pan_slip" width="900" height="320"></canvas>
+    </div>
+    <div class="card">
+      <h3>TILT Slip</h3>
+      <div class="legend"><span style="color:#9467bd">Slip</span></div>
+      <canvas id="tilt_slip" width="900" height="320"></canvas>
+    </div>
+  </div>
+  <script>
+    function drawPlot(canvasId, times, seriesList) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      const pad = { left: 48, right: 16, top: 16, bottom: 28 };
+      const w = canvas.width;
+      const h = canvas.height;
+      const allYs = [];
+      for (const s of seriesList) {
+        for (const v of s.values) {
+          if (typeof v === "number" && Number.isFinite(v)) allYs.push(v);
+        }
+      }
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#fffdf8";
+      ctx.fillRect(0, 0, w, h);
+      if (!times.length || !allYs.length) {
+        ctx.fillStyle = "#666";
+        ctx.fillText("No data", 20, 20);
+        return;
+      }
+      const minX = times[0];
+      const maxX = times[times.length - 1];
+      let minY = Math.min(...allYs);
+      let maxY = Math.max(...allYs);
+      if (minY === maxY) { minY -= 1; maxY += 1; }
+      const xScale = x => pad.left + ((x - minX) / Math.max(1e-6, maxX - minX)) * (w - pad.left - pad.right);
+      const yScale = y => h - pad.bottom - ((y - minY) / Math.max(1e-6, maxY - minY)) * (h - pad.top - pad.bottom);
+
+      ctx.strokeStyle = "#ddd";
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 5; i++) {
+        const y = pad.top + (i / 4) * (h - pad.top - pad.bottom);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(w - pad.right, y);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = "#333";
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, h - pad.bottom);
+      ctx.lineTo(w - pad.right, h - pad.bottom);
+      ctx.stroke();
+
+      ctx.fillStyle = "#333";
+      ctx.font = "12px Segoe UI";
+      ctx.fillText(minY.toFixed(2), 4, h - pad.bottom);
+      ctx.fillText(maxY.toFixed(2), 4, pad.top + 10);
+      ctx.fillText(minX.toFixed(2) + "s", pad.left, h - 6);
+      ctx.fillText(maxX.toFixed(2) + "s", w - pad.right - 40, h - 6);
+
+      for (const s of seriesList) {
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i < times.length; i++) {
+          const v = s.values[i];
+          if (!(typeof v === "number" && Number.isFinite(v))) {
+            started = false;
+            continue;
+          }
+          const x = xScale(times[i]);
+          const y = yScale(v);
+          if (!started) {
+            ctx.moveTo(x, y);
+            started = true;
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+        ctx.stroke();
+      }
+    }
+
+    async function refresh() {
+      try {
+        const resp = await fetch("/latest.json?ts=" + Date.now(), { cache: "no-store" });
+        const data = await resp.json();
+        document.getElementById("summary").textContent = JSON.stringify(data.summary, null, 2);
+        document.getElementById("status").textContent =
+          "Updated " + new Date(data.generated_at_ms).toLocaleTimeString() +
+          " | window " + data.window_s + "s";
+        const times = data.times || [];
+        drawPlot("pan_main", times, [
+          { color: "#1f77b4", values: data.series.pan.tracker.values },
+          { color: "#d62728", values: data.series.pan.command.values },
+          { color: "#2ca02c", values: data.series.pan.actual.values },
+        ]);
+        drawPlot("tilt_main", times, [
+          { color: "#1f77b4", values: data.series.tilt.tracker.values },
+          { color: "#d62728", values: data.series.tilt.command.values },
+          { color: "#2ca02c", values: data.series.tilt.actual.values },
+        ]);
+        drawPlot("pan_slip", times, [{ color: "#9467bd", values: data.series.pan.slip.values }]);
+        drawPlot("tilt_slip", times, [{ color: "#9467bd", values: data.series.tilt.slip.values }]);
+      } catch (err) {
+        document.getElementById("status").textContent = "Refresh failed: " + err;
+      }
+    }
+    refresh();
+    setInterval(refresh, 500);
+  </script>
+</body>
+</html>

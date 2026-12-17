@@ -1,0 +1,980 @@
+{
+  "_metadata": {
+    "repo": "DRIVE_LCU_WCS_MQTT",
+    "scope": "C multicast (UDP) transport + telemetry-related structs used to build/consume multicast JSON payloads",
+    "multicast_transport": {
+      "config_file": "config.ini",
+      "group_addr": "239.255.0.1",
+      "port": 50100,
+      "source_files": ["transport.c", "transport.h", "ini.h"]
+    },
+    "wcs_lcu_tcp_transport": {
+      "config_file": "config.ini",
+      "server_bind": {
+        "ip": "0.0.0.0",
+        "port_config_key": "JSON_LCU_PORT",
+        "port_default": 6001,
+        "ip_config_key": "JSON_LCU_IP",
+        "ip_default": "169.254.214.171",
+        "notes": ["Current implementation binds INADDR_ANY and does not use JSON_LCU_IP."]
+      },
+      "client_connect_example": {
+        "ip_default": "127.0.0.1",
+        "port_default": 6001,
+        "source_file": "wcs_client.py"
+      },
+      "framing": "len_be_u32 + json_utf8_payload",
+      "source_files": ["lcu_comm.c", "lcu_comm.h", "ini.h", "wcs_client.py"]
+    },
+    "notes": [
+      "The multicast wire payload is JSON bytes; the only fixed binary layout on the wire is the transport header that prefixes the JSON payload.",
+      "WCS↔LCU direct TCP uses a simple length-prefixed JSON framing (4-byte big-endian length followed by UTF-8 JSON bytes).",
+      "JSON payload schemas for multicast events/telemetry are listed below (Heartbeat/AppHealth/Telemetry/etc.).",
+      "Field sizes for fixed-width integer types follow stdint.h (uint16_t=2, uint32_t=4, uint64_t=8, uint8_t=1).",
+      "Fields typed as 'int' are assumed 4 bytes (typical ILP32/LP64); verify with your target toolchain if different."
+    ]
+  },
+  "_constants": {
+    "TRANSPORT_MAGIC": {
+      "value_u32_hex": "0x4C435531",
+      "ascii": "LCU1",
+      "defined_in": "transport.c"
+    },
+    "TRANSPORT_VERSION": {
+      "value_u16": 1,
+      "defined_in": "transport.c"
+    },
+    "TRANSPORT_MAX_DATAGRAM": {
+      "value_u32": 1400,
+      "defined_in": "transport.c"
+    },
+    "TRANSPORT_HEADER_LEN_BYTES": {
+      "value_u32": 24,
+      "derived_from": "4 + 2 + 2 + 4 + 8 + 4"
+    },
+    "TelemetryMode_t": {
+      "defined_in": "telemetry.h",
+      "values": {
+        "TELEMETRY_ONCE": 0,
+        "TELEMETRY_PERIODIC": 1,
+        "TELEMETRY_CONTINUOUS": 2
+      }
+    },
+    "WcsLcuTcpFrame": {
+      "defined_in": ["lcu_comm.c", "wcs_client.py"],
+      "len_encoding": "uint32_t big-endian (network byte order)",
+      "max_rx_buffer_bytes": {
+        "macro": "LCU_RXBUF_CAP",
+        "default_value": 8192,
+        "defined_in": "lcu_comm.c"
+      }
+    },
+    "CommandType_t": {
+      "defined_in": "command_parser.h",
+      "underlying_type": "int (C enum)",
+      "values": {
+        "CMD_INVALID": 0,
+        "CMD_ENABLE": 1,
+        "CMD_DISABLE": 2,
+        "CMD_HALT": 3,
+        "CMD_RESET": 4,
+        "CMD_ESTOP": 5,
+        "CMD_SET_POS": 6,
+        "CMD_SET_ANGLE": 7,
+        "CMD_MOVE": 8,
+        "CMD_MOVE_DEG": 9,
+        "CMD_VELOCITY_FWD": 10,
+        "CMD_VELOCITY_REV": 11,
+        "CMD_SOLENOID": 12,
+        "CMD_IO_READ_DI_BIT": 13,
+        "CMD_IO_READ_DI_ALL": 14,
+        "CMD_IO_READ_DO_BIT": 15,
+        "CMD_IO_READ_DO_ALL": 16,
+        "CMD_IO_WRITE_DO_BIT": 17,
+        "CMD_IO_WRITE_DO_MASK": 18,
+        "CMD_RELAY_PAN_LOCK": 19,
+        "CMD_RELAY_PAN_UNLOCK": 20,
+        "CMD_RELAY_TILT_LOCK": 21,
+        "CMD_RELAY_TILT_UNLOCK": 22
+      }
+    },
+    "WcsAxisString": {
+      "defined_in": ["command_parser.h", "main.c", "drive_executor.c"],
+      "accepted_values": ["PAN", "TILT", "BOTH", "1", "2", "3"]
+    }
+  },
+  "ParsedCommand_t": {
+    "multicast_group": null,
+    "defined_in": "command_parser.h",
+    "description": "In-memory parse result of a WCS->LCU JSON command (received over framed TCP). This struct is not transmitted as a binary struct; it is filled from JSON fields.",
+    "fields": [
+      { "name": "v", "type": "int", "size_in_bytes": 4 },
+      { "name": "id", "type": "char[64]", "size_in_bytes": 64 },
+      { "name": "type", "type": "char[16]", "size_in_bytes": 16 },
+      { "name": "name", "type": "char[32]", "size_in_bytes": 32 },
+      { "name": "cmd", "type": "CommandType_t (enum)", "size_in_bytes": 4 },
+      { "name": "axis", "type": "char[8]", "size_in_bytes": 8 },
+      { "name": "target_deg", "type": "float", "size_in_bytes": 4 },
+      { "name": "target_pos", "type": "float", "size_in_bytes": 4 },
+      { "name": "velocity", "type": "float", "size_in_bytes": 4 },
+      { "name": "accel", "type": "float", "size_in_bytes": 4 },
+      { "name": "decel", "type": "float", "size_in_bytes": 4 },
+      { "name": "has_target_deg", "type": "int", "size_in_bytes": 4 },
+      { "name": "has_target_pos", "type": "int", "size_in_bytes": 4 },
+      { "name": "has_velocity", "type": "int", "size_in_bytes": 4 },
+      { "name": "has_accel", "type": "int", "size_in_bytes": 4 },
+      { "name": "has_decel", "type": "int", "size_in_bytes": 4 },
+      { "name": "solenoid_enable", "type": "int", "size_in_bytes": 4 },
+      { "name": "has_solenoid_enable", "type": "int", "size_in_bytes": 4 },
+      { "name": "channel", "type": "int", "size_in_bytes": 4 },
+      { "name": "has_channel", "type": "int", "size_in_bytes": 4 },
+      { "name": "mask", "type": "uint16_t", "size_in_bytes": 2 },
+      { "name": "has_mask", "type": "int", "size_in_bytes": 4 },
+      { "name": "bits", "type": "uint16_t", "size_in_bytes": 2 },
+      { "name": "has_bits", "type": "int", "size_in_bytes": 4 },
+      { "name": "value", "type": "int", "size_in_bytes": 4 },
+      { "name": "has_value", "type": "int", "size_in_bytes": 4 },
+      { "name": "t_rx_ms", "type": "uint32_t", "size_in_bytes": 4 },
+      { "name": "t_enq_ms", "type": "uint32_t", "size_in_bytes": 4 }
+    ],
+    "packed": false
+  },
+  "WcsAcceptedCommands": {
+    "transport": "WCS->LCU framed TCP (len_be_u32 + JSON)",
+    "defined_in": "command_parser.c",
+    "envelope_required": {
+      "v": "number",
+      "id": "string",
+      "type": "string",
+      "name": "string",
+      "src": "string",
+      "body": "object"
+    },
+    "body_fields_parsed": {
+      "axis": "string (PAN|TILT|BOTH|1|2|3)",
+      "target_deg": "number (float)",
+      "target_pos": "number (float)",
+      "velocity": "number (float)",
+      "accel": "number (float)",
+      "decel": "number (float)",
+      "enable": "bool|number (legacy command field; not used by WCS lock solenoid control)",
+      "channel": "number (int) 0..15 (Digital I/O)",
+      "value": "bool|number (Digital I/O single-bit)",
+      "mask": "number|string (u16) (Digital I/O masked write)",
+      "bits": "number|string (u16) (Digital I/O masked write)"
+    },
+    "commands": [
+      { "name": "EnableDrive", "maps_to": "CMD_ENABLE", "body_required": ["axis"] },
+      { "name": "DisableDrive", "maps_to": "CMD_DISABLE", "body_required": ["axis"] },
+      { "name": "ResetDrive", "maps_to": "CMD_RESET", "body_required": ["axis"] },
+      {
+        "name": "EStop",
+        "maps_to": "CMD_ESTOP",
+        "body_required": ["axis"],
+        "axis_values": {
+          "PAN": "PAN only",
+          "2": "PAN only",
+          "TILT": "TILT only",
+          "1": "TILT only",
+          "BOTH": "both axes",
+          "3": "both axes"
+        }
+      },
+      { "name": "Halt", "maps_to": "CMD_HALT", "body_required": ["axis"] },
+      { "name": "SetAngleParams", "maps_to": "CMD_SET_ANGLE", "body_required": ["axis", "velocity", "accel", "decel", "target_deg"] },
+      { "name": "SetMotionParams", "maps_to": "CMD_SET_POS", "body_required": ["axis", "velocity", "accel", "decel", "target_pos"] },
+      { "name": "Move", "maps_to": "CMD_MOVE", "body_required": ["axis"] },
+      { "name": "MovePosition", "maps_to": "CMD_MOVE", "body_required": ["axis"] },
+      { "name": "MoveToPositionDeg", "maps_to": "CMD_MOVE_DEG", "body_required": ["axis", "target_deg"], "body_optional": ["velocity", "accel", "decel"] },
+      { "name": "JogFwd", "maps_to": "CMD_VELOCITY_FWD", "body_required": ["axis", "velocity", "accel", "decel"] },
+      { "name": "JogRev", "maps_to": "CMD_VELOCITY_REV", "body_required": ["axis", "velocity", "accel", "decel"] },
+      { "name": "Jog", "maps_to": "CMD_VELOCITY_FWD", "body_required": ["axis", "velocity", "accel", "decel"], "notes": ["Current parser ignores direction/mode fields; any Jog maps to forward velocity command."] },
+      { "name": "ReadDI", "maps_to": "CMD_IO_READ_DI_BIT", "body_required": ["channel"] },
+      { "name": "ReadDIAll", "maps_to": "CMD_IO_READ_DI_ALL", "body_required": [] },
+      { "name": "ReadDO", "maps_to": "CMD_IO_READ_DO_BIT", "body_required": ["channel"] },
+      { "name": "ReadDOAll", "maps_to": "CMD_IO_READ_DO_ALL", "body_required": [] },
+      { "name": "WriteDO", "maps_to": "CMD_IO_WRITE_DO_BIT", "body_required": ["channel", "value"] },
+      { "name": "WriteDOAll", "maps_to": "CMD_IO_WRITE_DO_MASK", "body_required": ["mask", "bits"] },
+
+      { "name": "PanLock", "maps_to": "CMD_RELAY_PAN_LOCK", "body_required": [] },
+      { "name": "PanUnlock", "maps_to": "CMD_RELAY_PAN_UNLOCK", "body_required": [] },
+      { "name": "TiltLock", "maps_to": "CMD_RELAY_TILT_LOCK", "body_required": [] },
+      { "name": "TiltUnlock", "maps_to": "CMD_RELAY_TILT_UNLOCK", "body_required": [] }
+    ],
+    "dio_latching_relay_notes": {
+      "summary": [
+        "Some deployments drive PAN/TILT lock/unlock via Advantech USB-5830 DO channels wired to latching relays.",
+        "These relays require a pulse (momentary 1) on one line while the paired line is held at 0.",
+        "Prefer using dedicated commands (PanLock/PanUnlock/TiltLock/TiltUnlock) so WCS does not need to craft masks/bits or handle timing.",
+        "Legacy level writes (WriteDO / WriteDOAll) are still supported for manual control and diagnostics."
+      ],
+      "config": {
+        "do_pair_mapping": "From config.ini [IoMap]: PanSolA_DO/PanSolB_DO and TiltSolA_DO/TiltSolB_DO",
+        "pulse_width_ms": "From config.ini [dio]: solenoid_pulse_ms (LCU uses this as the pulse width for PanLock/PanUnlock/TiltLock/TiltUnlock)",
+        "inversion": "Writes/reads are logical; raw hardware lines are XOR'd by [InvertDO] Mask (and DI by [InvertDI] Mask)."
+      },
+      "examples_using_default_iomap": {
+        "PanLock_Command": {
+          "json": {
+            "v": 1,
+            "id": "PAN_LOCK_001",
+            "type": "Command",
+            "name": "PanLock",
+            "src": "wcs",
+            "body": {},
+            "meta": {}
+          },
+          "meaning": "set D0=0 and pulse D1=1 for solenoid_pulse_ms, then clear D1 back to 0"
+        },
+        "PanUnlock_Command": {
+          "json": {
+            "v": 1,
+            "id": "PAN_UNLOCK_001",
+            "type": "Command",
+            "name": "PanUnlock",
+            "src": "wcs",
+            "body": {},
+            "meta": {}
+          },
+          "meaning": "set D1=0 and pulse D0=1 for solenoid_pulse_ms, then clear D0 back to 0"
+        },
+        "TiltLock_Command": {
+          "json": {
+            "v": 1,
+            "id": "TILT_LOCK_001",
+            "type": "Command",
+            "name": "TiltLock",
+            "src": "wcs",
+            "body": {},
+            "meta": {}
+          },
+          "meaning": "set D2=0 and pulse D3=1 for solenoid_pulse_ms, then clear D3 back to 0"
+        },
+        "TiltUnlock_Command": {
+          "json": {
+            "v": 1,
+            "id": "TILT_UNLOCK_001",
+            "type": "Command",
+            "name": "TiltUnlock",
+            "src": "wcs",
+            "body": {},
+            "meta": {}
+          },
+          "meaning": "set D3=0 and pulse D2=1 for solenoid_pulse_ms, then clear D2 back to 0"
+        },
+        "PanLock": {
+          "assumes": { "PanSolA_DO": 0, "PanSolB_DO": 1 },
+          "sequence": [
+            { "name": "WriteDOAll", "body": { "mask": 3, "bits": 2 }, "meaning": "set D0=0 and D1=1 (pulse start)" },
+            { "delay_ms": "solenoid_pulse_ms" },
+            { "name": "WriteDOAll", "body": { "mask": 2, "bits": 0 }, "meaning": "set D1=0 (pulse end), leave D0=0" }
+          ]
+        },
+        "PanUnlock": {
+          "assumes": { "PanSolA_DO": 0, "PanSolB_DO": 1 },
+          "sequence": [
+            { "name": "WriteDOAll", "body": { "mask": 3, "bits": 1 }, "meaning": "set D0=1 and D1=0 (pulse start)" },
+            { "delay_ms": "solenoid_pulse_ms" },
+            { "name": "WriteDOAll", "body": { "mask": 1, "bits": 0 }, "meaning": "set D0=0 (pulse end), leave D1=0" }
+          ]
+        },
+        "TiltLock": {
+          "assumes": { "TiltSolA_DO": 2, "TiltSolB_DO": 3 },
+          "sequence": [
+            { "name": "WriteDOAll", "body": { "mask": 12, "bits": 8 }, "meaning": "set D2=0 and D3=1 (pulse start)" },
+            { "delay_ms": "solenoid_pulse_ms" },
+            { "name": "WriteDOAll", "body": { "mask": 8, "bits": 0 }, "meaning": "set D3=0 (pulse end), leave D2=0" }
+          ]
+        },
+        "TiltUnlock": {
+          "assumes": { "TiltSolA_DO": 2, "TiltSolB_DO": 3 },
+          "sequence": [
+            { "name": "WriteDOAll", "body": { "mask": 12, "bits": 4 }, "meaning": "set D2=1 and D3=0 (pulse start)" },
+            { "delay_ms": "solenoid_pulse_ms" },
+            { "name": "WriteDOAll", "body": { "mask": 4, "bits": 0 }, "meaning": "set D2=0 (pulse end), leave D3=0" }
+          ]
+        }
+      }
+    }
+  },
+  "WcsLcuTcpFrameHeader": {
+    "multicast_group": null,
+    "defined_in": "lcu_comm.c",
+    "description": "WCS-LCU TCP framing header; 4-byte big-endian length of the following JSON UTF-8 payload.",
+    "fields": [
+      { "name": "payload_len", "type": "uint32_t", "size_in_bytes": 4 }
+    ],
+    "packed": true,
+    "struct_size_bytes": 4
+  },
+  "TransportDatagramHeader": {
+    "multicast_group": "239.255.0.1:50100",
+    "defined_in": "transport.c",
+    "description": "Fixed header prepended to each UDP multicast datagram; all multi-byte fields are serialized in network byte order (big-endian). JSON payload follows immediately after this header.",
+    "fields": [
+      { "name": "magic", "type": "uint32_t", "size_in_bytes": 4 },
+      { "name": "version", "type": "uint16_t", "size_in_bytes": 2 },
+      { "name": "topic_id", "type": "uint16_t", "size_in_bytes": 2 },
+      { "name": "seq", "type": "uint32_t", "size_in_bytes": 4 },
+      { "name": "timestamp_ms", "type": "uint64_t", "size_in_bytes": 8 },
+      { "name": "payload_len", "type": "uint32_t", "size_in_bytes": 4 }
+    ],
+    "packed": true,
+    "struct_size_bytes": 24
+  },
+  "transport_rx_meta_t": {
+    "multicast_group": "239.255.0.1:50100",
+    "defined_in": "transport.h",
+    "description": "Receiver-side metadata extracted from TransportDatagramHeader and passed to callbacks (not itself transmitted as a C struct).",
+    "fields": [
+      { "name": "topic_id", "type": "uint16_t", "size_in_bytes": 2 },
+      { "name": "seq", "type": "uint32_t", "size_in_bytes": 4 },
+      { "name": "timestamp_ms", "type": "uint64_t", "size_in_bytes": 8 }
+    ],
+    "packed": false
+  },
+  "transport_config_t": {
+    "multicast_group": "239.255.0.1:50100",
+    "defined_in": "transport.h",
+    "description": "Runtime multicast transport configuration (not transmitted on the wire).",
+    "fields": [
+      { "name": "group_addr", "type": "char[64]", "size_in_bytes": 64 },
+      { "name": "port", "type": "int", "size_in_bytes": 4 },
+      { "name": "iface", "type": "char[32]", "size_in_bytes": 32 },
+      { "name": "ttl", "type": "int", "size_in_bytes": 4 },
+      { "name": "loopback", "type": "int", "size_in_bytes": 4 },
+      { "name": "staleness_ms", "type": "int", "size_in_bytes": 4 },
+      { "name": "recvbuf_bytes", "type": "int", "size_in_bytes": 4 },
+      { "name": "drop_stale", "type": "int", "size_in_bytes": 4 },
+      { "name": "drop_out_of_order", "type": "int", "size_in_bytes": 4 }
+    ],
+    "packed": false
+  },
+  "HeartbeatEvent": {
+    "multicast_group": "239.255.0.1:50100",
+    "topic_config_key": "MQTT_TOPIC_APP_HEARTBEAT",
+    "defined_in": "heartbeat.c",
+    "description": "Application heartbeat event payload (JSON over UDP multicast).",
+    "envelope": {
+      "v": "number (1)",
+      "id": "string (heartbeat)",
+      "type": "string (Event)",
+      "name": "string (Heartbeat)",
+      "src": "string (LCU)",
+      "meta": "object (empty)"
+    },
+    "body_fields": {
+      "status": "string (alive)"
+    }
+  },
+  "AppHealthEvent": {
+    "multicast_group": "239.255.0.1:50100",
+    "topic_config_key": "MQTT_TOPIC_APP_HEALTH",
+    "defined_in": "app_health.c",
+    "description": "Application health/uptime event payload.",
+    "envelope": {
+      "v": "number (1)",
+      "type": "string (Event)",
+      "name": "string (AppHealth)",
+      "src": "string (lcu)",
+      "meta": "object (empty)"
+    },
+    "body_fields": {
+      "uptime_ms": "number (ms since process start)"
+    }
+  },
+  "ConnectionLogEvent": {
+    "multicast_group": "239.255.0.1:50100",
+    "topic_config_key": "MQTT_TOPIC_APP_HEALTH",
+    "defined_in": "main.c",
+    "description": "Connection/retry status events for WCS TCP, transport, MQTT, drive Modbus.",
+    "envelope": {
+      "v": "number (1)",
+      "type": "string (Event)",
+      "name": "string (ConnectionLog)",
+      "src": "string (lcu)",
+      "meta": "object (empty)"
+    },
+    "body_fields": {
+      "component": "string (e.g., wcs_tcp, transport, mqtt, drive_udp)",
+      "event": "string (e.g., connected, disconnected, waiting, ready)",
+      "message": "string (optional)",
+      "attempt": "number (optional; only when >=0)",
+      "error_code": "number (optional; only when non-zero)"
+    }
+  },
+  "WcsCommandReceivedEvent": {
+    "multicast_group": "239.255.0.1:50100",
+    "topic_config_key": "MQTT_TOPIC_WCS_COMMAND_RX",
+    "defined_in": "main.c",
+    "description": "Event emitted when a WCS command is parsed successfully.",
+    "envelope": {
+      "v": "number (1)",
+      "type": "string (Event)",
+      "name": "string (WcsCommandReceived)",
+      "src": "string (lcu)",
+      "meta": "object (empty)"
+    },
+    "body_fields": {
+      "id": "string",
+      "name": "string",
+      "axis": "string (PAN|TILT|BOTH|1|2|3)",
+      "cmd": "number (CommandType_t enum)",
+      "target_deg": "number (float; 0 if not provided)",
+      "target_pos": "number (float; 0 if not provided)",
+      "velocity": "number (float; 0 if not provided)",
+      "accel": "number (float; 0 if not provided)",
+      "decel": "number (float; 0 if not provided)"
+    }
+  },
+  "WcsEStopExamples": {
+    "transport": "WCS->LCU framed TCP (len_be_u32 + JSON)",
+    "description": "Axis-selective emergency stop payload examples. Use PAN/TILT/BOTH or 2/1/3 respectively.",
+    "examples": {
+      "PAN_only": {
+        "v": 1,
+        "id": "123",
+        "type": "Request",
+        "name": "EStop",
+        "body": { "axis": "PAN" }
+      },
+      "TILT_only": {
+        "v": 1,
+        "id": "124",
+        "type": "Request",
+        "name": "EStop",
+        "body": { "axis": "TILT" }
+      },
+      "BOTH": {
+        "v": 1,
+        "id": "125",
+        "type": "Request",
+        "name": "EStop",
+        "body": { "axis": "BOTH" }
+      }
+    }
+  },
+  "DriveCommandIssuedEvent": {
+    "multicast_group": "239.255.0.1:50100",
+    "topic_config_key": "MQTT_TOPIC_DRIVE_COMMAND",
+    "defined_in": "main.c",
+    "description": "Event emitted when the drive thread starts handling a command.",
+    "envelope": {
+      "v": "number (1)",
+      "type": "string (Event)",
+      "name": "string (DriveCommandIssued)",
+      "src": "string (lcu)",
+      "meta": "object (empty)"
+    },
+    "body_fields": {
+      "id": "string",
+      "name": "string",
+      "axis": "string",
+      "cmd": "number (CommandType_t enum)"
+    }
+  },
+  "DriveCommandResultEvent": {
+    "multicast_group": "239.255.0.1:50100",
+    "topic_config_key": "MQTT_TOPIC_DRIVE_RESPONSE",
+    "defined_in": "main.c",
+    "description": "Event emitted after command execution (result + drive_state snapshot).",
+    "envelope": {
+      "v": "number (1)",
+      "type": "string (Event)",
+      "name": "string (DriveCommandResult)",
+      "src": "string (lcu)",
+      "meta": "object (empty)"
+    },
+    "body_fields": {
+      "id": "string",
+      "name": "string",
+      "axis": "string",
+      "result_code": "string (e.g., OK, INVALID_AXIS, DRIVE_DISCONNECTED)",
+      "drive_state": {
+        "tilt": "object {has_motion_params, velocity, accel, decel, target_deg, target_pos}",
+        "pan": "object {has_motion_params, velocity, accel, decel, target_deg, target_pos}"
+      }
+    }
+  },
+  "WcsStatusReply": {
+    "multicast_group": "239.255.0.1:50100",
+    "topic_config_key": "MQTT_TOPIC_WCS_STATUS_TX",
+    "defined_in": ["ack_builder.c", "wcs_io_commands.c", "main.c"],
+    "description": "ACK/Reply payload corresponding to WCS commands (includes drive_state + optional IO reply).",
+    "envelope": {
+      "v": "number (1)",
+      "id": "string (matches command id)",
+      "type": "string (Reply)",
+      "name": "string (matches command name)",
+      "src": "string (lcu)",
+      "meta": "object (empty)"
+    },
+    "body_fields": {
+      "result": {
+        "ok": "boolean",
+        "code": "string (OK/ERROR/INVALID_AXIS/DRIVE_DISCONNECTED/IO_NOT_READY/etc.)",
+        "message": "string"
+      },
+      "drive_state": {
+        "tilt": "object {has_motion_params, velocity, accel, decel, target_deg, target_pos, last_update_ms}",
+        "pan": "object {has_motion_params, velocity, accel, decel, target_deg, target_pos, last_update_ms}"
+      },
+      "io": {
+        "kind": "string (DI_BIT|DI_ALL|DO_BIT|DO_ALL|DO_WRITE_ACK)",
+        "connected": "boolean",
+        "channel": "number (optional)",
+        "value": "number (optional)",
+        "di_bits": "number (optional)",
+        "di_bits_hex": "string (optional)",
+        "do_bits": "number (optional)",
+        "do_bits_hex": "string (optional)",
+        "mask": "number (optional)",
+        "mask_hex": "string (optional)",
+        "requested": "number (optional)",
+        "requested_hex": "string (optional)"
+      }
+    }
+  },
+  "TelemetryOncePayload": {
+    "multicast_group": "239.255.0.1:50100",
+    "topic_config_key": "MQTT_TOPIC_DRIVE_TELEMETRY",
+    "defined_in": "telemetry.c",
+    "description": "Boot/static telemetry payload (per-axis).",
+    "root_fields": {
+      "type": "string (once)",
+      "axis": "number (Axis_t)",
+      "version": "number (uint16)",
+      "revision": "number (uint16)",
+      "release": "number (uint16)"
+    }
+  },
+  "TelemetryPeriodicEvent": {
+    "multicast_group": "239.255.0.1:50100",
+    "topic_config_key": "MQTT_TOPIC_DRIVE_TELEMETRY",
+    "defined_in": "telemetry.c",
+    "description": "Periodic health/status telemetry (per-axis).",
+    "envelope": {
+      "v": "number (1)",
+      "id": "string (periodic)",
+      "type": "string (Event)",
+      "name": "string (TelemetryPeriodic)",
+      "src": "string (middleware)",
+      "meta": "object (empty)"
+    },
+    "body_fields": {
+      "axis": "number (Axis_t)",
+      "drive_connected": "boolean",
+      "motor_current": "number (float)",
+      "dc_bus": "number (float)",
+      "angle_feedback": "number (float or centi-degrees, depending on sender build)",
+      "angle_feedback_register": "string",
+      "fault_raw": "number (uint16)",
+      "fault_bits": {
+        "short_circuit": "boolean",
+        "system_ok": "boolean",
+        "rated_current": "boolean",
+        "over_temp": "boolean",
+        "over_volt": "boolean",
+        "under_volt": "boolean",
+        "motion_error": "boolean",
+        "drive_disable": "boolean",
+        "eeprom_error": "boolean",
+        "commutation_err": "boolean",
+        "lock_rotor": "boolean",
+        "emergency_err": "boolean",
+        "command_error": "boolean",
+        "motion_complete": "boolean"
+      }
+    }
+  },
+  "TelemetryContinuousPayload": {
+    "multicast_group": "239.255.0.1:50100",
+    "topic_config_key": "MQTT_TOPIC_DRIVE_TELEMETRY",
+    "defined_in": "telemetry.c",
+    "description": "Continuous motion feedback telemetry (per-axis).",
+    "root_fields": {
+      "type": "string (continuous)",
+      "axis": "number (Axis_t)",
+      "actual_pos_mm": "number (float)",
+      "angle_feedback": "number (float, relative angle in -180..180)",
+      "angle_feedback_register": "string",
+      "pos_mm": "number (float)",
+      "rpm": "number (float)",
+      "io_status": "number (uint16)"
+    }
+  },
+  "TelemetryDioPeriodicEvent": {
+    "multicast_group": "239.255.0.1:50100",
+    "topic_config_key": "MQTT_TOPIC_DRIVE_TELEMETRY",
+    "defined_in": "telemetry.c",
+    "description": "Periodic digital I/O telemetry (not axis-specific).",
+    "envelope": {
+      "v": "number (1)",
+      "id": "string (dio_periodic)",
+      "type": "string (Event)",
+      "name": "string (TelemetryDioPeriodic)",
+      "src": "string (middleware)",
+      "meta": "object (empty)"
+    },
+    "body_fields": {
+      "dio_connected": "boolean",
+      "di_bits": "number (uint16)",
+      "do_bits": "number (uint16)"
+    }
+  },
+  "TelemetryDioContinuousEvent": {
+    "multicast_group": "239.255.0.1:50100",
+    "topic_config_key": "MQTT_TOPIC_DRIVE_TELEMETRY",
+    "defined_in": "telemetry.c",
+    "description": "Continuous digital I/O telemetry (not axis-specific).",
+    "envelope": {
+      "v": "number (1)",
+      "id": "string (dio_continuous)",
+      "type": "string (Event)",
+      "name": "string (TelemetryDioContinuous)",
+      "src": "string (middleware)",
+      "meta": "object (empty)"
+    },
+    "body_fields": {
+      "dio_connected": "boolean",
+      "di_bits": "number (uint16)",
+      "do_bits": "number (uint16)"
+    }
+  },
+  "FaultStatus_t": {
+    "multicast_group": "239.255.0.1:50100",
+    "defined_in": "drive_feedback.h",
+    "description": "TelemetryPeriodic source structure (decoded from Modbus fault register, then rendered into JSON fields before multicast publish).",
+    "fields": [
+      { "name": "raw_code", "type": "uint16_t", "size_in_bytes": 2 },
+      { "name": "short_circuit", "type": "uint8_t", "size_in_bytes": 1 },
+      { "name": "system_ok", "type": "uint8_t", "size_in_bytes": 1 },
+      { "name": "rated_current", "type": "uint8_t", "size_in_bytes": 1 },
+      { "name": "over_temp", "type": "uint8_t", "size_in_bytes": 1 },
+      { "name": "over_volt", "type": "uint8_t", "size_in_bytes": 1 },
+      { "name": "under_volt", "type": "uint8_t", "size_in_bytes": 1 },
+      { "name": "motion_error", "type": "uint8_t", "size_in_bytes": 1 },
+      { "name": "drive_disable", "type": "uint8_t", "size_in_bytes": 1 },
+      { "name": "eeprom_error", "type": "uint8_t", "size_in_bytes": 1 },
+      { "name": "commutation_err", "type": "uint8_t", "size_in_bytes": 1 },
+      { "name": "lock_rotor", "type": "uint8_t", "size_in_bytes": 1 },
+      { "name": "emergency_err", "type": "uint8_t", "size_in_bytes": 1 },
+      { "name": "command_error", "type": "uint8_t", "size_in_bytes": 1 },
+      { "name": "motion_complete", "type": "uint8_t", "size_in_bytes": 1 }
+    ],
+    "packed": false,
+    "struct_size_bytes": 16
+  },
+  "DriveAxisState": {
+    "multicast_group": "239.255.0.1:50100",
+    "defined_in": "drive_state.h",
+    "description": "Drive state snapshot included in ack/status JSON payloads before multicast publish.",
+    "fields": [
+      { "name": "has_motion_params", "type": "int", "size_in_bytes": 4 },
+      { "name": "velocity", "type": "float", "size_in_bytes": 4 },
+      { "name": "accel", "type": "float", "size_in_bytes": 4 },
+      { "name": "decel", "type": "float", "size_in_bytes": 4 },
+      { "name": "target_deg", "type": "float", "size_in_bytes": 4 },
+      { "name": "target_pos", "type": "float", "size_in_bytes": 4 },
+      { "name": "last_update_ms", "type": "uint32_t", "size_in_bytes": 4 }
+    ],
+    "packed": false,
+    "struct_size_bytes": 28
+  },
+  "WcsOutboundStatusTopic": {
+    "multicast_group": "239.255.0.1:50100",
+    "topic_config_key": "MQTT_TOPIC_WCS_STATUS_OUTBOUND",
+    "proposed_topic_name": "WcsStatus",
+    "proposed_topic_id": 6001,
+    "schema_version": 1,
+    "defined_in": "proposed WCS outbound multicast contract",
+    "implementation_status": "proposed, documented here for client integration before code implementation",
+    "description": "Dedicated outbound WCS multicast status payload for clients and listeners. This contract separates overall system condition, subsystem link freshness, tracker slewing mode, and per-axis motion/health state so consumers do not infer one state from another.",
+    "publish_recommendation": {
+      "periodic_rate_hz": 5,
+      "transition_publish": true,
+      "publish_on_changes": [
+        "system.condition",
+        "system.reason",
+        "links.*.state",
+        "control.slew_source",
+        "control.tracker_mode",
+        "control.estop_active",
+        "axes.pan.enabled",
+        "axes.pan.locked",
+        "axes.pan.fault_state",
+        "axes.tilt.enabled",
+        "axes.tilt.locked",
+        "axes.tilt.fault_state"
+      ]
+    },
+    "envelope_and_payload": {
+      "header": {
+        "topic": "string (WcsStatus)",
+        "topic_id": "number (6001)",
+        "version": "number (1)",
+        "seq": "number (uint32, monotonic, wrap allowed)",
+        "timestamp_ms": "number (uint64 epoch milliseconds)",
+        "source": "string (for example wcs_control_console_v4)",
+        "instance": "string (deployment identifier, for example WCS-01)"
+      },
+      "system": {
+        "condition": "string enum: OK | DEGRADED | FAULT | LOST",
+        "reason": "string enum: NONE | DRIVE_LINK_STALE | DRIVE_LINK_LOST | TRACKER_STALE | CAMERA_STALE | IMU_STALE | PANEL_IO_STALE | JOYSTICK_STALE | AXIS_FAULT | ESTOP | INTERLOCK | SIMULATION | UNKNOWN",
+        "simulated": "boolean"
+      },
+      "links": {
+        "drive_telemetry": "object LinkState",
+        "tracker_telemetry": "object LinkState",
+        "camera_telemetry": "object LinkState",
+        "imu_telemetry": "object LinkState",
+        "panel_io": "object LinkState",
+        "joystick": "object LinkState"
+      },
+      "control": {
+        "slew_source": "string enum: NONE | MANUAL | TRACKER | HOME | PARK | HOLD",
+        "tracker_mode": "string enum: OFF | WAITING | TRACKING | HOLDING | LOST_TRACK | INVALID | DISABLED",
+        "tracker_enabled": "boolean",
+        "tracker_reason": "string (human-readable diagnostic reason, not for machine branching)",
+        "motion_permitted": "boolean",
+        "estop_active": "boolean",
+        "push_button_interlock_ok": "boolean"
+      },
+      "axes": {
+        "pan": "object AxisState",
+        "tilt": "object AxisState"
+      }
+    },
+    "formal_json_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:scorpion:wcs:multicast:WcsStatus:v1",
+      "title": "WcsStatus",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["header", "system", "links", "control", "axes"],
+      "$defs": {
+        "LinkState": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["state"],
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": ["OK", "STALE", "LOST", "DISABLED", "UNKNOWN"]
+            },
+            "last_rx_age_ms": {
+              "type": ["integer", "null"],
+              "minimum": 0
+            }
+          }
+        },
+        "AxisState": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "locked",
+            "stale",
+            "fault_state",
+            "moving",
+            "actual_deg",
+            "commanded_deg",
+            "velocity_deg_s",
+            "limit_min_active",
+            "limit_max_active",
+            "last_rx_age_ms",
+            "last_topic_id",
+            "last_seq"
+          ],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "locked": { "type": "boolean" },
+            "stale": { "type": "boolean" },
+            "fault_state": {
+              "type": "string",
+              "enum": ["OK", "FAULT", "CRIT", "STALE", "UNKNOWN"]
+            },
+            "moving": { "type": "boolean" },
+            "actual_deg": { "type": ["number", "null"] },
+            "commanded_deg": { "type": ["number", "null"] },
+            "velocity_deg_s": { "type": ["number", "null"] },
+            "limit_min_active": { "type": ["boolean", "null"] },
+            "limit_max_active": { "type": ["boolean", "null"] },
+            "last_rx_age_ms": {
+              "type": ["integer", "null"],
+              "minimum": 0
+            },
+            "last_topic_id": {
+              "type": ["integer", "null"],
+              "minimum": 0
+            },
+            "last_seq": {
+              "type": ["integer", "null"],
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "properties": {
+        "header": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["topic", "topic_id", "version", "seq", "timestamp_ms", "source", "instance"],
+          "properties": {
+            "topic": {
+              "type": "string",
+              "const": "WcsStatus"
+            },
+            "topic_id": {
+              "type": "integer",
+              "const": 6001
+            },
+            "version": {
+              "type": "integer",
+              "const": 1
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "timestamp_ms": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "source": { "type": "string", "minLength": 1 },
+            "instance": { "type": "string", "minLength": 1 }
+          }
+        },
+        "system": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["condition", "reason", "simulated"],
+          "properties": {
+            "condition": {
+              "type": "string",
+              "enum": ["OK", "DEGRADED", "FAULT", "LOST"]
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "DRIVE_LINK_STALE",
+                "DRIVE_LINK_LOST",
+                "TRACKER_STALE",
+                "CAMERA_STALE",
+                "IMU_STALE",
+                "PANEL_IO_STALE",
+                "JOYSTICK_STALE",
+                "AXIS_FAULT",
+                "ESTOP",
+                "INTERLOCK",
+                "SIMULATION",
+                "UNKNOWN"
+              ]
+            },
+            "simulated": { "type": "boolean" }
+          }
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "drive_telemetry",
+            "tracker_telemetry",
+            "camera_telemetry",
+            "imu_telemetry",
+            "panel_io",
+            "joystick"
+          ],
+          "properties": {
+            "drive_telemetry": { "$ref": "#/$defs/LinkState" },
+            "tracker_telemetry": { "$ref": "#/$defs/LinkState" },
+            "camera_telemetry": { "$ref": "#/$defs/LinkState" },
+            "imu_telemetry": { "$ref": "#/$defs/LinkState" },
+            "panel_io": { "$ref": "#/$defs/LinkState" },
+            "joystick": { "$ref": "#/$defs/LinkState" }
+          }
+        },
+        "control": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "slew_source",
+            "tracker_mode",
+            "tracker_enabled",
+            "tracker_reason",
+            "motion_permitted",
+            "estop_active",
+            "push_button_interlock_ok"
+          ],
+          "properties": {
+            "slew_source": {
+              "type": "string",
+              "enum": ["NONE", "MANUAL", "TRACKER", "HOME", "PARK", "HOLD"]
+            },
+            "tracker_mode": {
+              "type": "string",
+              "enum": ["OFF", "WAITING", "TRACKING", "HOLDING", "LOST_TRACK", "INVALID", "DISABLED"]
+            },
+            "tracker_enabled": { "type": "boolean" },
+            "tracker_reason": { "type": "string" },
+            "motion_permitted": { "type": "boolean" },
+            "estop_active": { "type": "boolean" },
+            "push_button_interlock_ok": { "type": "boolean" }
+          }
+        },
+        "axes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pan", "tilt"],
+          "properties": {
+            "pan": { "$ref": "#/$defs/AxisState" },
+            "tilt": { "$ref": "#/$defs/AxisState" }
+          }
+        }
+      }
+    },
+    "field_dictionary": {
+      "header.topic": "Constant string. Clients should require WcsStatus before parsing as this schema.",
+      "header.topic_id": "Fixed numeric topic identifier for routers, gateways, or binary transport wrappers.",
+      "header.version": "Schema version. Increment only on breaking contract changes.",
+      "header.seq": "Monotonic sender sequence. Use for gap detection only, not as a clock.",
+      "header.timestamp_ms": "Sender wall-clock epoch timestamp in milliseconds.",
+      "header.source": "Software sender identity.",
+      "header.instance": "Deployment or station identifier.",
+      "system.condition": "Top-level health summary. Use this first in dashboards and alerting.",
+      "system.reason": "Primary machine-readable reason for non-OK system condition.",
+      "system.simulated": "True when WCS is running in simulated telemetry mode.",
+      "links.*.state": "Freshness/availability of each subsystem feed or interface.",
+      "links.*.last_rx_age_ms": "Milliseconds since the most recent valid update for that subsystem; null if unknown.",
+      "control.slew_source": "Current motion authority source or effective hold mode.",
+      "control.tracker_mode": "Tracker slewing lifecycle state. Use this instead of parsing tracker_reason.",
+      "control.tracker_enabled": "Operator/runtime tracker slew enable flag.",
+      "control.tracker_reason": "Human-readable tracker diagnostic string for logs and operator displays.",
+      "control.motion_permitted": "Effective WCS motion permission after safety and interlock checks.",
+      "control.estop_active": "True if any active emergency stop state is in effect.",
+      "control.push_button_interlock_ok": "True if any required push-button or similar motion interlock is satisfied.",
+      "axes.pan": "PAN axis state snapshot.",
+      "axes.tilt": "TILT axis state snapshot.",
+      "axes.<axis>.enabled": "Drive enable state as understood by WCS.",
+      "axes.<axis>.locked": "Mechanical/electrical lock state as understood by WCS.",
+      "axes.<axis>.stale": "Axis-specific telemetry freshness flag.",
+      "axes.<axis>.fault_state": "Axis health summary separate from transport freshness.",
+      "axes.<axis>.moving": "WCS-derived motion indicator. Clients should not infer this from velocity alone.",
+      "axes.<axis>.actual_deg": "Current measured axis angle in UI degrees, or null when unavailable.",
+      "axes.<axis>.commanded_deg": "Most recent WCS target angle in UI degrees, or null when none is known.",
+      "axes.<axis>.velocity_deg_s": "Current measured axis velocity in UI degrees per second, or null when unavailable.",
+      "axes.<axis>.limit_min_active": "Minimum travel limit indication, or null when unknown.",
+      "axes.<axis>.limit_max_active": "Maximum travel limit indication, or null when unknown.",
+      "axes.<axis>.last_rx_age_ms": "Milliseconds since last valid axis telemetry update, or null when unavailable.",
+      "axes.<axis>.last_topic_id": "Last accepted transport topic ID that updated the axis, or null when unavailable.",
+      "axes.<axis>.last_seq": "Last accepted transport sequence that updated the axis, or null when unavailable."
+    },
+    "consumer_notes": [
+      "Do not infer tracker activity from axis movement alone.",
+      "Do not infer system health from multicast reception alone; evaluate system.condition and links.*.state separately.",
+      "Consumers should keep the payload shape stable and tolerate null measurement fields while still requiring all top-level objects.",
+      "String enums are preferred for the first implementation because they are easier to validate and troubleshoot across mixed clients."
+    ]
+  }
+}

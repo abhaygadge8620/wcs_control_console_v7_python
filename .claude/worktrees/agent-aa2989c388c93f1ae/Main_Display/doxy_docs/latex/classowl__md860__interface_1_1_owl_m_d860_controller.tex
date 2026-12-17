@@ -1,0 +1,2551 @@
+\doxysection{owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller Class Reference}
+\hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller}{}\label{classowl__md860__interface_1_1_owl_m_d860_controller}\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a44259947c3a16bd00d02a2476a9aa535}{\+\_\+\+\_\+init\+\_\+\+\_\+}} (self, str mode=None, \mbox{\hyperlink{classowl__md860__interface_1_1_camera_comm_interface}{Camera\+Comm\+Interface}} comm=None, \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}kwargs)
+\item 
+bool \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a51dddbb9fc4b08b9c142d33e64ca4cef}{check\+\_\+liveliness}} (self)
+\item 
+str \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ad4ea6f5108e8a5a2e5f1de5cc906be6d}{get\+\_\+datetime}} (self)
+\item 
+str \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_aefd71c4f2d06a43c1da331b20193cd3a}{read\+\_\+bist\+\_\+status}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a106555679e7387144076322f66a34067}{lrf\+\_\+single\+\_\+measurement}} (self, int mode=0x01)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a5e05b766159b0328de957cc8b96603ff}{lrf\+\_\+start\+\_\+continuous}} (self, int rate=0x01)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a014f045a9a912ad285573cf07c2c4cf2}{lrf\+\_\+stop\+\_\+continuous}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a1028613751fcddf11975e7f37de01d68}{lrf\+\_\+align\+\_\+pointer}} (self, bool enable)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a97bf701df961a65a5a7d9c6d26384c97}{lrf\+\_\+read\+\_\+range}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ab58031912559233ffbbc5f0e3feac1a4}{tracker\+\_\+enable}} (self, int cam\+\_\+id, int x, int y, bool enable)
+\item 
+Union\mbox{[}dict, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ac3af79ef315fe16b62335c9315c3ed60}{tracker\+\_\+read\+\_\+status}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ac5bb6bea1a9b39470c37df98da6d655b}{tracker\+\_\+set\+\_\+box\+\_\+size}} (self, int cam\+\_\+id, int width, int height)
+\item 
+Union\mbox{[}Tuple\mbox{[}int, int, int\mbox{]}, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a4dd195a8b53c6f033c335e4cf794f677}{tracker\+\_\+read\+\_\+box\+\_\+size}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ae31527446aae9a0ae4648c641047523c}{tracker\+\_\+set\+\_\+mode}} (self, int cam\+\_\+id, int mode)
+\item 
+Union\mbox{[}Tuple\mbox{[}int, int\mbox{]}, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a9e33323d63ce90a62e2614fc9e34075d}{tracker\+\_\+read\+\_\+mode}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ac4896c2e8d70e5aee817263b2be1ea8f}{tracker\+\_\+set\+\_\+lock}} (self, int cam\+\_\+id, int mode)
+\item 
+Union\mbox{[}Tuple\mbox{[}int, int\mbox{]}, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a7096afc66dc110666eeb16d849a09cb1}{tracker\+\_\+read\+\_\+lock\+\_\+mode}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a0c95231d3d2e9b50d58d639455a724df}{tracker\+\_\+auto\+\_\+target\+\_\+detection}} (self, int cam\+\_\+id, int mode, int detect\+\_\+sens, int class\+\_\+sens)
+\item 
+Union\mbox{[}Tuple\mbox{[}int, int, int, int\mbox{]}, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a274460d6c89c2c9e84c3983059415b0e}{tracker\+\_\+read\+\_\+auto\+\_\+detection}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a704d2f14b86f8241e5815b8c902f9d13}{tracker\+\_\+set\+\_\+type}} (self, int cam\+\_\+id, int ttype)
+\item 
+Union\mbox{[}Tuple\mbox{[}int, int\mbox{]}, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_aea68f3168c450de3bc9e6a61d9219c96}{tracker\+\_\+read\+\_\+type}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a72c7867ce4a761b2f7e1a01337660311}{tracker\+\_\+set\+\_\+search\+\_\+area}} (self, int cam\+\_\+id, int percent)
+\item 
+Union\mbox{[}Tuple\mbox{[}int, int\mbox{]}, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a58d1f42bd1cf9b3aa260ca91d0af9032}{tracker\+\_\+read\+\_\+search\+\_\+area}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a05583ee845661e7a0b43a0db701f2bac}{tracker\+\_\+set\+\_\+confidence}} (self, int cam\+\_\+id, float confidence)
+\item 
+Union\mbox{[}Tuple\mbox{[}int, float\mbox{]}, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a1b23bfd1f62f83e28f1d813bfcc87f93}{tracker\+\_\+read\+\_\+confidence}} (self)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a3665b6f2116e67252dcc5979ee0bf9c3}{read\+\_\+icr\+\_\+mode}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ac9b0b9dd4b1524ba3235909eafeb5f25}{write\+\_\+icr\+\_\+mode}} (self, int mode)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a80d4398976b7c2ed137d13ea489771a7}{read\+\_\+ircut\+\_\+filter}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_af581033c9d85d5bb7571b12135cc42fd}{write\+\_\+ircut\+\_\+filter}} (self, int mode)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ab62c0fba28f3653fab556041cda53478}{read\+\_\+video\+\_\+orientation}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a8c73cdc4779d92546352325590cc00d0}{write\+\_\+video\+\_\+orientation}} (self, int mode)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a162df524af0eeaff2531713c6090c365}{read\+\_\+black\+\_\+light\+\_\+comp}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a8cfd5b4b5b6f3e4cf68283e713f91ee0}{write\+\_\+black\+\_\+light\+\_\+comp}} (self, int mode)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a62c043891fdfd23eb42dc3a8785fc747}{read\+\_\+noise\+\_\+reduction}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a2f8394c477d54bd9be62a5e10ecd8efe}{write\+\_\+noise\+\_\+reduction}} (self, int level)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a285b5fe55102926703cf8a30befcac73}{read\+\_\+white\+\_\+balance\+\_\+mode}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a4b04927b4e1c436aab1d43d4359ed0e0}{write\+\_\+white\+\_\+balance\+\_\+mode}} (self, int mode)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_add2b418acd2c6ed2fdef0e0f523cbdb0}{read\+\_\+wdr\+\_\+mode}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ae19426991be47979bdc5c834242e797d}{write\+\_\+wdr\+\_\+mode}} (self, int mode)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a0b9e9255e127956638dc790c13234a40}{read\+\_\+auto\+\_\+exposure}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_aa393932df1ff7c241fc8b8cd202ee302}{write\+\_\+auto\+\_\+exposure}} (self, int mode)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a9e9c79da4f49ac95f618843b6ab55529}{read\+\_\+defog}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ae2a2fdaafaee461887397cd22d4b0401}{write\+\_\+defog}} (self, int mode)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_af86f4b99950548cf64de63b340b4a60f}{read\+\_\+gamma\+\_\+enable}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a0e3089e5b73280e54d96ececf3057b15}{write\+\_\+gamma\+\_\+enable}} (self, int mode)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a91a188a99fc3065f0d0c34ca05a2b62f}{read\+\_\+laser\+\_\+enable}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a2ac8f37e30c748a9f6895d98b1be20c0}{write\+\_\+laser\+\_\+enable}} (self, int mode)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ad51ea51843be6038759c478cd10b4e37}{write\+\_\+day\+\_\+config\+\_\+control}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a4a155e09ebe222db7792e937e5a7d441}{write\+\_\+exposure\+\_\+compensation}} (self, bool enable)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a75ba3b82c36f3da86aa4338370a69a28}{write\+\_\+exposure\+\_\+compensation\+\_\+level}} (self, int level)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a2b2d151893788cb6f6615eaf8b640759}{write\+\_\+exposure\+\_\+mode}} (self, int exposure\+\_\+type, int direction)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_aee57bbcfeaec5d6f9ced9515fdc472e0}{write\+\_\+day\+\_\+zoom}} (self, int mode, int direction, int speed)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ae1f97e6a76938ca69ba2f0360d002aee}{write\+\_\+day\+\_\+focus}} (self, int mode, int direction, int speed)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ad65ee4ef5d58c4f2bd8eb0c9ee78b903}{write\+\_\+day\+\_\+lens\+\_\+stop}} (self, int stop\+\_\+target)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_aebf069f711b9b639fa262d405ac08f45}{write\+\_\+day\+\_\+auto\+\_\+focus}} (self, bool enable)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a3ec6728cc88817097b143e6e58ee93fa}{read\+\_\+day\+\_\+fov}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a55fdce70a9aafd7e970231b424dda707}{write\+\_\+day\+\_\+fov}} (self, int fov\+\_\+index)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a3394b116d89467c21624d3b51b6cd528}{write\+\_\+day\+\_\+focus\+\_\+type}} (self, bool auto)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_aa901f4ded6400aa22d0cd45055c56fe1}{read\+\_\+day\+\_\+focus\+\_\+mode}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_aa177a2047d6f4116c7c5f41851c5cae5}{write\+\_\+day\+\_\+focus\+\_\+mode}} (self, int mode)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_added7037c6aea69e9f051425573d773c}{read\+\_\+day\+\_\+focus\+\_\+sensitivity}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a1d3362469079d40bf3a6ab6764c36d21}{write\+\_\+day\+\_\+focus\+\_\+sensitivity}} (self, bool high)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a6754ee102f9f56c92c10f004d445b46c}{read\+\_\+day\+\_\+dzoom\+\_\+enable}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a5dc1bea4f17b00f9fc3e78c3ea0d652c}{write\+\_\+day\+\_\+dzoom\+\_\+enable}} (self, bool enable)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a3dd281f4eb6c2503eeb15c2f622917ee}{write\+\_\+day\+\_\+dzoom}} (self, int mode, int direction, int speed)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a48986d932457145d09638c0e0beaeb0d}{write\+\_\+day\+\_\+dzoom\+\_\+stop}} (self)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a40281fe0f3b009183177f82ac4b86f90}{read\+\_\+day\+\_\+dzoom\+\_\+direct}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_acb1adb1c85e5753149822a05c2b9adec}{write\+\_\+day\+\_\+dzoom\+\_\+direct}} (self, int level)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ad09eb136796ce21a2df670f1f8ece229}{read\+\_\+day\+\_\+dzoom\+\_\+mode}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a9aea8821204cc131875a9e78e567c52d}{write\+\_\+day\+\_\+dzoom\+\_\+mode}} (self, int mode)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_abfa0e2a0536fe09c977263dfd7f5f67c}{read\+\_\+day\+\_\+absolute\+\_\+focus}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a961ad1c9f53e77377e7e4fe6c108b678}{write\+\_\+day\+\_\+absolute\+\_\+focus}} (self, int value)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a1b7cadced0a265a90b0363b38cc2f00e}{write\+\_\+thermal\+\_\+zoom}} (self, int mode, int direction, int speed)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a52fdb3505f517644f9728dccd4d88e10}{write\+\_\+thermal\+\_\+focus}} (self, int mode, int direction, int speed)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a70f97dc3a43b0ee6a0d6eb32c64a8c52}{write\+\_\+thermal\+\_\+lens\+\_\+stop}} (self, int stop\+\_\+target)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a698b15d356253532de13ba8681ce024a}{write\+\_\+thermal\+\_\+autofocus}} (self)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ac8f669471d2ec8e68ea0495dd54ac1e9}{read\+\_\+thermal\+\_\+fov}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_af3c69f045438e7284ab5d1e5d5484247}{write\+\_\+thermal\+\_\+fov}} (self, int fov\+\_\+index)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_abb4db16115f50edc4318a2faecd5490c}{read\+\_\+thermal\+\_\+lens\+\_\+stepval}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a73146530f18ed972cb4170f60b37a2b0}{write\+\_\+thermal\+\_\+lens\+\_\+stepval}} (self, int step\+\_\+value)
+\item 
+Union\mbox{[}float, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a092fb62aff968d29894058e597093ce3}{read\+\_\+thermal\+\_\+fov\+\_\+deg}} (self)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a49eb50ca07c9fd7f375b86e1cead06cc}{read\+\_\+thermal\+\_\+abs\+\_\+focus}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a5560ddbd199b8c0c37a84e78c13a783a}{write\+\_\+thermal\+\_\+abs\+\_\+focus}} (self, int value)
+\item 
+Union\mbox{[}float, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ae6029455473b834b278fe1bec2aa8044}{read\+\_\+thermal\+\_\+lens\+\_\+temp}} (self)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a6a0f2261aa0e608e8dfaccfc9d5fa0a4}{read\+\_\+thermal\+\_\+zoom\+\_\+speed}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_aafbd783cf1931459ba3e05c9b224dd96}{write\+\_\+thermal\+\_\+zoom\+\_\+speed}} (self, int speed)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a46e075081b090dac399ede4a570e7412}{read\+\_\+thermal\+\_\+focus\+\_\+speed}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a1cd43e2f6e414d1899b125e76e5391de}{write\+\_\+thermal\+\_\+focus\+\_\+speed}} (self, int speed)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a57a0755384a768a146b7b9f56e8f690b}{write\+\_\+thermal\+\_\+config\+\_\+control}} (self)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a6e2a017f3dea8628bffcc9fcbb89d330}{read\+\_\+thermal\+\_\+int\+\_\+time}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a2c4aa4193788e07adb1ce0869c340b43}{write\+\_\+thermal\+\_\+integration\+\_\+time}} (self, int value)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_af62be07cdae3c32605c52123987c5acb}{read\+\_\+thermal\+\_\+video\+\_\+orientation}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ae7177b3d21e162582651b296d44b47ac}{write\+\_\+thermal\+\_\+video\+\_\+orientation}} (self, int mode)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ae4aa7e41792e3be8723664fa9bab8e1d}{read\+\_\+thermal\+\_\+video\+\_\+palette}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a0f6a04d8a6badcb55bf2eee697c62bf9}{write\+\_\+thermal\+\_\+video\+\_\+palette}} (self, int palette)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_adf934343e63f4e9815a0813f58e9be15}{read\+\_\+thermal\+\_\+sharpen}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a0d10c7f5a31e9ae50df704fd8cf02530}{write\+\_\+thermal\+\_\+sharpen}} (self, bool enable)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a98e886981b14bb4854bc371f91ee1b65}{read\+\_\+thermal\+\_\+noise\+\_\+filter}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a0177dd5f0921dffe3f4abbc31fef35a8}{write\+\_\+thermal\+\_\+noise\+\_\+filter}} (self, bool enable)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a9cf9e56cb4f06462e84d6aecbbd38b61}{write\+\_\+thermal\+\_\+do\+\_\+1nuc}} (self)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a234b21fa327addf3b0ad2e064105629c}{read\+\_\+thermal\+\_\+agc\+\_\+type}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_acf5770d53e2be85acd0d9d63bc23fd1b}{write\+\_\+thermal\+\_\+agc\+\_\+type}} (self, int agc\+\_\+type)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a3c2fde727f4d7af1e9f0550e7c724aff}{read\+\_\+thermal\+\_\+plateau\+\_\+value}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_abfd582ada4c2aab6d101e64802a30346}{write\+\_\+thermal\+\_\+plateau\+\_\+value}} (self, int value)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_acf37413dc927d55edd021eff69bf3c0c}{read\+\_\+thermal\+\_\+brightness}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_affe4eaa89593ba5ffeecc4712ac2e9e1}{write\+\_\+thermal\+\_\+brightness}} (self, int value)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a1d844316015b14023c965e99b0bf42e0}{read\+\_\+thermal\+\_\+contrast}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a83cb9ddb0f300f40f7e34a302e1ea3ec}{write\+\_\+thermal\+\_\+contrast}} (self, int value)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a8a9004f7ba7cdec63cb7e086ffff7953}{read\+\_\+thermal\+\_\+reticle\+\_\+cord}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a54cff011f5f2a4b538c1eddd63273abd}{write\+\_\+thermal\+\_\+reticle}} (self, bool enable, int reticle\+\_\+type, int color)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a095ec932342a77892c1880d0e4f834d6}{read\+\_\+thermal\+\_\+enable\+\_\+1nuc}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ad9007f73b9b263632ba4e18c503cd50b}{write\+\_\+thermal\+\_\+enable\+\_\+1nuc}} (self, bool enable)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ac86492dfb48fdb7a3cd164aeb6191269}{read\+\_\+thermal\+\_\+gain\+\_\+limits}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a5d2cc788d32004a910ba9db459527b5c}{write\+\_\+thermal\+\_\+gain\+\_\+limits}} (self, int value)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ab17152fbf9844e5d37f345ac48ec3310}{read\+\_\+thermal\+\_\+bpr}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a1f545b134c6ee399cd430a163d7b6b77}{write\+\_\+thermal\+\_\+bpr}} (self, bool enable)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_abd1ae23e2a708b1febb87ba41ce72089}{read\+\_\+thermal\+\_\+nuc\+\_\+gain}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a5af21aa1ac399dce51e00c81b3dc64d9}{write\+\_\+thermal\+\_\+nuc\+\_\+gain}} (self, bool enable)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_af6a84950624fd4cfe5a9e005fedc443a}{read\+\_\+thermal\+\_\+nuc\+\_\+offset}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a809993a62c0ec4fe76dacc148a0f5bc9}{write\+\_\+thermal\+\_\+nuc\+\_\+offset}} (self, bool enable)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a21cb647dea5073118709212866dcba02}{read\+\_\+thermal\+\_\+fps}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ac7b5d0a7eb89ed82c654b9d3ed6c6ef9}{write\+\_\+thermal\+\_\+fps}} (self, int mode)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a2aa30b243623ca4af7c15cf9555bab71}{write\+\_\+thermal\+\_\+nuc\+\_\+routine}} (self)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a3124eea52e039a91479655de3a7bc2c1}{read\+\_\+thermal\+\_\+roi}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_aa0e37cd13010f452a24dda4df189b3d5}{write\+\_\+thermal\+\_\+roi}} (self, bool enable)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a71fc07252f803297ac98a69c292df3d8}{read\+\_\+thermal\+\_\+focal\+\_\+length}} (self)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ab40dc3db2c3239538c6a4c49617e4d56}{read\+\_\+thermal\+\_\+tail\+\_\+min}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a5aa142b660a266871c079bcd65dac58e}{write\+\_\+thermal\+\_\+tail\+\_\+min}} (self, int value)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ad3a2be204be434ebfe84d4c0c654f6ba}{read\+\_\+thermal\+\_\+tail\+\_\+max}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a4c40a6d671b0dfd5c4646304f01b2579}{write\+\_\+thermal\+\_\+tail\+\_\+max}} (self, int value)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a35b8147856f0d181bd73843b954547ad}{read\+\_\+thermal\+\_\+gain}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a472cbd88239fbd6c1f673ed4b6726ed5}{write\+\_\+thermal\+\_\+gain}} (self, int value)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_af61186c7cd45e61ea46ab2947ef49172}{read\+\_\+thermal\+\_\+itt\+\_\+mean}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a7773c8dc7472f04f8a8a077554196e9d}{write\+\_\+thermal\+\_\+itt\+\_\+mean}} (self, bool enable)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a0321e1afd681dd87b1647b2dfb62c2c2}{read\+\_\+thermal\+\_\+unsharpmask}} (self)
+\item 
+None \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_aed0aca12e2a4c449a108dd996468c9b1}{write\+\_\+thermal\+\_\+unsharp\+\_\+mask}} (self, bool enable)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a5a75be5c868d8ff1d83c4c8d28ccdfb0}{read\+\_\+thermal\+\_\+unsharpmask\+\_\+weight}} (self)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a9641ccf7e3cbe2976c05429d011df688}{read\+\_\+thermal\+\_\+shutter\+\_\+en}} (self)
+\item 
+Union\mbox{[}int, str\mbox{]} \mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_ae8aed8a17185f2765256277a667d1014}{read\+\_\+thermal\+\_\+shutter\+\_\+type}} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classowl__md860__interface_1_1_owl_m_d860_controller_a2dfbedf7fb5471f501200202a75567f7}{comm}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00559}{559}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a44259947c3a16bd00d02a2476a9aa535}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a44259947c3a16bd00d02a2476a9aa535} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!\_\_init\_\_@{\_\_init\_\_}}
+\index{\_\_init\_\_@{\_\_init\_\_}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{\_\_init\_\_()}{\_\_init\_\_()}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+\_\+\+\_\+init\+\_\+\+\_\+ (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{str }]{mode = {\ttfamily None},  }\item[{\mbox{\hyperlink{classowl__md860__interface_1_1_camera_comm_interface}{Camera\+Comm\+Interface}} }]{comm = {\ttfamily None},  }\item[{\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{kwargs }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Initialize communication based on mode or existing comm object.
+
+Args:
+    mode (str): 'serial' or 'udp'
+    comm (CameraCommInterface): Optional existing SerialComm or UDPComm instance
+    **kwargs: Configuration for 'serial' or 'udp' mode
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00560}{560}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a51dddbb9fc4b08b9c142d33e64ca4cef}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a51dddbb9fc4b08b9c142d33e64ca4cef} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!check\_liveliness@{check\_liveliness}}
+\index{check\_liveliness@{check\_liveliness}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{check\_liveliness()}{check\_liveliness()}}
+{\footnotesize\ttfamily  bool owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+check\+\_\+liveliness (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Check camera liveliness with retries.
+
+Tries 3 times to get a valid response within 1 second each attempt.
+Command ID: 0x0001 (Control Interface)
+
+Refer Table 4, Page 7 of ICD.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00586}{586}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ad4ea6f5108e8a5a2e5f1de5cc906be6d}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ad4ea6f5108e8a5a2e5f1de5cc906be6d} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!get\_datetime@{get\_datetime}}
+\index{get\_datetime@{get\_datetime}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{get\_datetime()}{get\_datetime()}}
+{\footnotesize\ttfamily  str owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+get\+\_\+datetime (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Query current date and time from the camera.
+
+Command ID: 0x000C (Control Configuration Interface)
+
+Returns:
+    str: Date and time string in format 'YYYY-MM-DD;HH:MM:SS;' if successful,
+        or error message if response is invalid.
+
+ICD Reference: Table 4, Page 7
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00614}{614}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a1028613751fcddf11975e7f37de01d68}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a1028613751fcddf11975e7f37de01d68} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!lrf\_align\_pointer@{lrf\_align\_pointer}}
+\index{lrf\_align\_pointer@{lrf\_align\_pointer}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{lrf\_align\_pointer()}{lrf\_align\_pointer()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+lrf\+\_\+align\+\_\+pointer (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{enable }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Align the LRF pointer.
+
+Args:
+    enable (bool): True = align on, False = off
+
+ICD Reference: Table 9, CMD 0x03, Addr 0x0007
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00743}{743}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a97bf701df961a65a5a7d9c6d26384c97}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a97bf701df961a65a5a7d9c6d26384c97} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!lrf\_read\_range@{lrf\_read\_range}}
+\index{lrf\_read\_range@{lrf\_read\_range}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{lrf\_read\_range()}{lrf\_read\_range()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+lrf\+\_\+read\+\_\+range (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read last measured LRF range in meters.
+
+Returns:
+    int or str: Range in meters or error message.
+
+ICD Reference: Table 9, CMD 0x03, Addr 0x0008
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00755}{755}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a106555679e7387144076322f66a34067}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a106555679e7387144076322f66a34067} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!lrf\_single\_measurement@{lrf\_single\_measurement}}
+\index{lrf\_single\_measurement@{lrf\_single\_measurement}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{lrf\_single\_measurement()}{lrf\_single\_measurement()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+lrf\+\_\+single\+\_\+measurement (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int }]{mode = {\ttfamily 0x01} }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Trigger a single LRF measurement.
+
+Args:
+    mode (int): 0x01=SMM, 0x02=CH1, 0x03=CH2
+
+ICD Reference: Table 9, Command ID 0x03, Address 0x0001
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00710}{710}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a5e05b766159b0328de957cc8b96603ff}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a5e05b766159b0328de957cc8b96603ff} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!lrf\_start\_continuous@{lrf\_start\_continuous}}
+\index{lrf\_start\_continuous@{lrf\_start\_continuous}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{lrf\_start\_continuous()}{lrf\_start\_continuous()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+lrf\+\_\+start\+\_\+continuous (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int }]{rate = {\ttfamily 0x01} }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Start continuous LRF measurement at a given rate.
+
+Args:
+    rate (int): 0x01=1Hz to 0x06=200Hz
+
+ICD Reference: Table 9, CMD 0x03, Addr 0x0002
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00722}{722}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a014f045a9a912ad285573cf07c2c4cf2}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a014f045a9a912ad285573cf07c2c4cf2} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!lrf\_stop\_continuous@{lrf\_stop\_continuous}}
+\index{lrf\_stop\_continuous@{lrf\_stop\_continuous}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{lrf\_stop\_continuous()}{lrf\_stop\_continuous()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+lrf\+\_\+stop\+\_\+continuous (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Stop continuous LRF measurement.
+
+ICD Reference: Table 9, CMD 0x03, Addr 0x0003
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00734}{734}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a0b9e9255e127956638dc790c13234a40}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a0b9e9255e127956638dc790c13234a40} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_auto\_exposure@{read\_auto\_exposure}}
+\index{read\_auto\_exposure@{read\_auto\_exposure}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_auto\_exposure()}{read\_auto\_exposure()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+auto\+\_\+exposure (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read auto exposure mode.
+
+Returns:
+    int:
+    0x01 = Auto, 0x02 = Manual, 0x03 = Shutter Priority,
+    0x04 = Iris Priority, 0x05 = Bright
+
+ICD Ref: Table 7, Addr 0x000B
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01161}{1161}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_aefd71c4f2d06a43c1da331b20193cd3a}\label{classowl__md860__interface_1_1_owl_m_d860_controller_aefd71c4f2d06a43c1da331b20193cd3a} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_bist\_status@{read\_bist\_status}}
+\index{read\_bist\_status@{read\_bist\_status}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_bist\_status()}{read\_bist\_status()}}
+{\footnotesize\ttfamily  str owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+bist\+\_\+status (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Query the Built-In Self Test (BIST) status of the camera.
+
+Command ID: 0x000E (Control Configuration)
+Returns:
+    str: 'PASS' if BIST succeeded, failure description if failed, or error message.
+
+ICD Reference: Table 4, Page 8
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00656}{656}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a162df524af0eeaff2531713c6090c365}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a162df524af0eeaff2531713c6090c365} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_black\_light\_comp@{read\_black\_light\_comp}}
+\index{read\_black\_light\_comp@{read\_black\_light\_comp}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_black\_light\_comp()}{read\_black\_light\_comp()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+black\+\_\+light\+\_\+comp (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read black light compensation setting.
+
+Returns:
+    int: 0x01 = On, 0x02 = Off
+    str: Error message
+
+ICD Ref: Table 7, Addr 0x0009
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01054}{1054}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_abfa0e2a0536fe09c977263dfd7f5f67c}\label{classowl__md860__interface_1_1_owl_m_d860_controller_abfa0e2a0536fe09c977263dfd7f5f67c} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_day\_absolute\_focus@{read\_day\_absolute\_focus}}
+\index{read\_day\_absolute\_focus@{read\_day\_absolute\_focus}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_day\_absolute\_focus()}{read\_day\_absolute\_focus()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+day\+\_\+absolute\+\_\+focus (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read absolute focus value (2 bytes: 0x1000 to 0xF000).
+
+ICD Ref: Table 8, Addr 0x010D
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01615}{1615}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a40281fe0f3b009183177f82ac4b86f90}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a40281fe0f3b009183177f82ac4b86f90} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_day\_dzoom\_direct@{read\_day\_dzoom\_direct}}
+\index{read\_day\_dzoom\_direct@{read\_day\_dzoom\_direct}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_day\_dzoom\_direct()}{read\_day\_dzoom\_direct()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+day\+\_\+dzoom\+\_\+direct (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read current digital zoom direct level (1–12).
+
+ICD Ref: Table 8, Addr 0x010B
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01557}{1557}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a6754ee102f9f56c92c10f004d445b46c}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a6754ee102f9f56c92c10f004d445b46c} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_day\_dzoom\_enable@{read\_day\_dzoom\_enable}}
+\index{read\_day\_dzoom\_enable@{read\_day\_dzoom\_enable}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_day\_dzoom\_enable()}{read\_day\_dzoom\_enable()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+day\+\_\+dzoom\+\_\+enable (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read digital zoom enable status for the day camera.
+
+Returns:
+    int: 0x01 = Enabled, 0x02 = Disabled
+    str: "ERROR" if response is invalid
+
+ICD Ref: Table 8, Addr 0x0108
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01497}{1497}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ad09eb136796ce21a2df670f1f8ece229}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ad09eb136796ce21a2df670f1f8ece229} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_day\_dzoom\_mode@{read\_day\_dzoom\_mode}}
+\index{read\_day\_dzoom\_mode@{read\_day\_dzoom\_mode}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_day\_dzoom\_mode()}{read\_day\_dzoom\_mode()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+day\+\_\+dzoom\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read digital zoom mode.
+
+Returns:
+    int:
+        0x01 = Combine
+        0x02 = Separate
+
+ICD Ref: Table 8, Addr 0x010C
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01581}{1581}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_aa901f4ded6400aa22d0cd45055c56fe1}\label{classowl__md860__interface_1_1_owl_m_d860_controller_aa901f4ded6400aa22d0cd45055c56fe1} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_day\_focus\_mode@{read\_day\_focus\_mode}}
+\index{read\_day\_focus\_mode@{read\_day\_focus\_mode}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_day\_focus\_mode()}{read\_day\_focus\_mode()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+day\+\_\+focus\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read current focus mode setting.
+
+Returns:
+    int: 0x01 = Normal, 0x02 = Interval, 0x03 = ZeroTrigger
+    str: "ERROR" if response is invalid
+
+ICD Ref: Table 8, Addr 0x0106
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01430}{1430}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_added7037c6aea69e9f051425573d773c}\label{classowl__md860__interface_1_1_owl_m_d860_controller_added7037c6aea69e9f051425573d773c} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_day\_focus\_sensitivity@{read\_day\_focus\_sensitivity}}
+\index{read\_day\_focus\_sensitivity@{read\_day\_focus\_sensitivity}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_day\_focus\_sensitivity()}{read\_day\_focus\_sensitivity()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+day\+\_\+focus\+\_\+sensitivity (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read the focus sensitivity setting.
+
+Returns:
+    int: 0x01 = Low, 0x02 = High
+    str: "ERROR" if response is invalid
+
+ICD Ref: Table 8, Addr 0x0107
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01465}{1465}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a3ec6728cc88817097b143e6e58ee93fa}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a3ec6728cc88817097b143e6e58ee93fa} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_day\_fov@{read\_day\_fov}}
+\index{read\_day\_fov@{read\_day\_fov}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_day\_fov()}{read\_day\_fov()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+day\+\_\+fov (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read day lens FOV index (range 1–30).
+
+ICD Ref: Table 8, Addr 0x0104
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01393}{1393}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a9e9c79da4f49ac95f618843b6ab55529}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a9e9c79da4f49ac95f618843b6ab55529} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_defog@{read\_defog}}
+\index{read\_defog@{read\_defog}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_defog()}{read\_defog()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+defog (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read defog mode.
+
+Returns:
+    int: 0x01 = Low, 0x02 = Mid, 0x03 = High, 0x04 = Off
+
+ICD Ref: Table 7, Addr 0x000D
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01188}{1188}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_af86f4b99950548cf64de63b340b4a60f}\label{classowl__md860__interface_1_1_owl_m_d860_controller_af86f4b99950548cf64de63b340b4a60f} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_gamma\_enable@{read\_gamma\_enable}}
+\index{read\_gamma\_enable@{read\_gamma\_enable}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_gamma\_enable()}{read\_gamma\_enable()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+gamma\+\_\+enable (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read gamma enable status.
+
+Returns:
+    int: 0x01 = On, 0x02 = Off
+
+ICD Ref: Table 7, Addr 0x000E
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01213}{1213}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a3665b6f2116e67252dcc5979ee0bf9c3}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a3665b6f2116e67252dcc5979ee0bf9c3} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_icr\_mode@{read\_icr\_mode}}
+\index{read\_icr\_mode@{read\_icr\_mode}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_icr\_mode()}{read\_icr\_mode()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+icr\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read the ICR mode of the day camera.
+
+Returns:
+    int: 0x01 = Auto, 0x02 = Manual
+    str: Error message if failed
+
+ICD Ref: Table 7, Addr 0x0004
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00967}{967}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a80d4398976b7c2ed137d13ea489771a7}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a80d4398976b7c2ed137d13ea489771a7} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_ircut\_filter@{read\_ircut\_filter}}
+\index{read\_ircut\_filter@{read\_ircut\_filter}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_ircut\_filter()}{read\_ircut\_filter()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+ircut\+\_\+filter (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read IRCUT filter mode (valid only if ICR_Mode is Manual).
+
+Returns:
+    int: 0x01 = On, 0x02 = Off
+    str: Error message if failed
+
+ICD Ref: Table 7, Addr 0x0005
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00996}{996}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a91a188a99fc3065f0d0c34ca05a2b62f}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a91a188a99fc3065f0d0c34ca05a2b62f} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_laser\_enable@{read\_laser\_enable}}
+\index{read\_laser\_enable@{read\_laser\_enable}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_laser\_enable()}{read\_laser\_enable()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+laser\+\_\+enable (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read laser ON/OFF status.
+
+Returns:
+    int: 0x01 = On, 0x02 = Off
+
+ICD Ref: Table 7, Addr 0x000F
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01239}{1239}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a62c043891fdfd23eb42dc3a8785fc747}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a62c043891fdfd23eb42dc3a8785fc747} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_noise\_reduction@{read\_noise\_reduction}}
+\index{read\_noise\_reduction@{read\_noise\_reduction}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_noise\_reduction()}{read\_noise\_reduction()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+noise\+\_\+reduction (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read noise reduction level (0–5).
+
+ICD Ref: Table 7, Addr 0x0006
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01083}{1083}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a49eb50ca07c9fd7f375b86e1cead06cc}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a49eb50ca07c9fd7f375b86e1cead06cc} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_abs\_focus@{read\_thermal\_abs\_focus}}
+\index{read\_thermal\_abs\_focus@{read\_thermal\_abs\_focus}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_abs\_focus()}{read\_thermal\_abs\_focus()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+abs\+\_\+focus (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read absolute focus value of thermal camera.
+
+Returns:
+    int: Absolute focus (2-byte)
+    str: "ERROR" if invalid
+
+ICD Ref: Table 6, Addr 0x0107
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01768}{1768}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a234b21fa327addf3b0ad2e064105629c}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a234b21fa327addf3b0ad2e064105629c} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_agc\_type@{read\_thermal\_agc\_type}}
+\index{read\_thermal\_agc\_type@{read\_thermal\_agc\_type}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_agc\_type()}{read\_thermal\_agc\_type()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+agc\+\_\+type (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of AGC Type.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0009
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02022}{2022}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ab17152fbf9844e5d37f345ac48ec3310}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ab17152fbf9844e5d37f345ac48ec3310} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_bpr@{read\_thermal\_bpr}}
+\index{read\_thermal\_bpr@{read\_thermal\_bpr}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_bpr()}{read\_thermal\_bpr()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+bpr (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of BPR.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0011
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02191}{2191}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_acf37413dc927d55edd021eff69bf3c0c}\label{classowl__md860__interface_1_1_owl_m_d860_controller_acf37413dc927d55edd021eff69bf3c0c} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_brightness@{read\_thermal\_brightness}}
+\index{read\_thermal\_brightness@{read\_thermal\_brightness}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_brightness()}{read\_thermal\_brightness()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+brightness (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Brightness.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x000B
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02070}{2070}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a1d844316015b14023c965e99b0bf42e0}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a1d844316015b14023c965e99b0bf42e0} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_contrast@{read\_thermal\_contrast}}
+\index{read\_thermal\_contrast@{read\_thermal\_contrast}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_contrast()}{read\_thermal\_contrast()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+contrast (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Contrast.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x000C
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02094}{2094}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a095ec932342a77892c1880d0e4f834d6}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a095ec932342a77892c1880d0e4f834d6} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_enable\_1nuc@{read\_thermal\_enable\_1nuc}}
+\index{read\_thermal\_enable\_1nuc@{read\_thermal\_enable\_1nuc}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_enable\_1nuc()}{read\_thermal\_enable\_1nuc()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+enable\+\_\+1nuc (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Enable 1NUC.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x000F
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02143}{2143}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a71fc07252f803297ac98a69c292df3d8}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a71fc07252f803297ac98a69c292df3d8} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_focal\_length@{read\_thermal\_focal\_length}}
+\index{read\_thermal\_focal\_length@{read\_thermal\_focal\_length}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_focal\_length()}{read\_thermal\_focal\_length()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+focal\+\_\+length (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Focal Length.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0017
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02319}{2319}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a46e075081b090dac399ede4a570e7412}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a46e075081b090dac399ede4a570e7412} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_focus\_speed@{read\_thermal\_focus\_speed}}
+\index{read\_thermal\_focus\_speed@{read\_thermal\_focus\_speed}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_focus\_speed()}{read\_thermal\_focus\_speed()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+focus\+\_\+speed (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read current thermal focus motor speed setting.
+
+Returns:
+    int: Speed (0–7)
+    str: "ERROR" if invalid
+
+ICD Ref: Table 6, Addr 0x010A
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01846}{1846}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ac8f669471d2ec8e68ea0495dd54ac1e9}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ac8f669471d2ec8e68ea0495dd54ac1e9} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_fov@{read\_thermal\_fov}}
+\index{read\_thermal\_fov@{read\_thermal\_fov}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_fov()}{read\_thermal\_fov()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+fov (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read thermal camera field-of-view (FOV) index.
+
+Returns:
+    int: FOV Index
+    str: "ERROR" if invalid response
+
+ICD Ref: Table 6, Addr 0x0104
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01690}{1690}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a092fb62aff968d29894058e597093ce3}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a092fb62aff968d29894058e597093ce3} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_fov\_deg@{read\_thermal\_fov\_deg}}
+\index{read\_thermal\_fov\_deg@{read\_thermal\_fov\_deg}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_fov\_deg()}{read\_thermal\_fov\_deg()}}
+{\footnotesize\ttfamily  Union\mbox{[}float, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+fov\+\_\+deg (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read current thermal camera FOV in degrees.
+
+Returns:
+    float: FOV in degrees
+    str: "ERROR" if invalid
+
+ICD Ref: Table 6, Addr 0x0106
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01751}{1751}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a21cb647dea5073118709212866dcba02}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a21cb647dea5073118709212866dcba02} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_fps@{read\_thermal\_fps}}
+\index{read\_thermal\_fps@{read\_thermal\_fps}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_fps()}{read\_thermal\_fps()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+fps (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of FPS.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0014
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02263}{2263}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a35b8147856f0d181bd73843b954547ad}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a35b8147856f0d181bd73843b954547ad} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_gain@{read\_thermal\_gain}}
+\index{read\_thermal\_gain@{read\_thermal\_gain}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_gain()}{read\_thermal\_gain()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+gain (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Gain.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x001A
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02384}{2384}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ac86492dfb48fdb7a3cd164aeb6191269}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ac86492dfb48fdb7a3cd164aeb6191269} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_gain\_limits@{read\_thermal\_gain\_limits}}
+\index{read\_thermal\_gain\_limits@{read\_thermal\_gain\_limits}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_gain\_limits()}{read\_thermal\_gain\_limits()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+gain\+\_\+limits (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Gain Limits.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0010
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02167}{2167}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a6e2a017f3dea8628bffcc9fcbb89d330}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a6e2a017f3dea8628bffcc9fcbb89d330} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_int\_time@{read\_thermal\_int\_time}}
+\index{read\_thermal\_int\_time@{read\_thermal\_int\_time}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_int\_time()}{read\_thermal\_int\_time()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+int\+\_\+time (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Int Time.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0003
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01887}{1887}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_af61186c7cd45e61ea46ab2947ef49172}\label{classowl__md860__interface_1_1_owl_m_d860_controller_af61186c7cd45e61ea46ab2947ef49172} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_itt\_mean@{read\_thermal\_itt\_mean}}
+\index{read\_thermal\_itt\_mean@{read\_thermal\_itt\_mean}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_itt\_mean()}{read\_thermal\_itt\_mean()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+itt\+\_\+mean (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of ITT Mean.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x001B
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02409}{2409}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_abb4db16115f50edc4318a2faecd5490c}\label{classowl__md860__interface_1_1_owl_m_d860_controller_abb4db16115f50edc4318a2faecd5490c} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_lens\_stepval@{read\_thermal\_lens\_stepval}}
+\index{read\_thermal\_lens\_stepval@{read\_thermal\_lens\_stepval}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_lens\_stepval()}{read\_thermal\_lens\_stepval()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+lens\+\_\+stepval (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read thermal lens step value (position of focus mechanism).
+
+Returns:
+    int: Step value (0–255)
+    str: "ERROR" if invalid
+
+ICD Ref: Table 6, Addr 0x0105
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01720}{1720}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ae6029455473b834b278fe1bec2aa8044}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ae6029455473b834b278fe1bec2aa8044} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_lens\_temp@{read\_thermal\_lens\_temp}}
+\index{read\_thermal\_lens\_temp@{read\_thermal\_lens\_temp}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_lens\_temp()}{read\_thermal\_lens\_temp()}}
+{\footnotesize\ttfamily  Union\mbox{[}float, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+lens\+\_\+temp (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read lens temperature of the thermal camera.
+
+Returns:
+    float: Temperature in °C (from signed short, scaled by 100)
+    str: "ERROR" if invalid
+
+ICD Ref: Table 6, Addr 0x0108
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01798}{1798}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a98e886981b14bb4854bc371f91ee1b65}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a98e886981b14bb4854bc371f91ee1b65} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_noise\_filter@{read\_thermal\_noise\_filter}}
+\index{read\_thermal\_noise\_filter@{read\_thermal\_noise\_filter}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_noise\_filter()}{read\_thermal\_noise\_filter()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+noise\+\_\+filter (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Noise Filter.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0007
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01989}{1989}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_abd1ae23e2a708b1febb87ba41ce72089}\label{classowl__md860__interface_1_1_owl_m_d860_controller_abd1ae23e2a708b1febb87ba41ce72089} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_nuc\_gain@{read\_thermal\_nuc\_gain}}
+\index{read\_thermal\_nuc\_gain@{read\_thermal\_nuc\_gain}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_nuc\_gain()}{read\_thermal\_nuc\_gain()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+nuc\+\_\+gain (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of NUC Gain.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0012
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02215}{2215}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_af6a84950624fd4cfe5a9e005fedc443a}\label{classowl__md860__interface_1_1_owl_m_d860_controller_af6a84950624fd4cfe5a9e005fedc443a} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_nuc\_offset@{read\_thermal\_nuc\_offset}}
+\index{read\_thermal\_nuc\_offset@{read\_thermal\_nuc\_offset}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_nuc\_offset()}{read\_thermal\_nuc\_offset()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+nuc\+\_\+offset (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of NUC Offset.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0013
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02239}{2239}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a3c2fde727f4d7af1e9f0550e7c724aff}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a3c2fde727f4d7af1e9f0550e7c724aff} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_plateau\_value@{read\_thermal\_plateau\_value}}
+\index{read\_thermal\_plateau\_value@{read\_thermal\_plateau\_value}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_plateau\_value()}{read\_thermal\_plateau\_value()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+plateau\+\_\+value (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Plateau Value.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x000A
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02046}{2046}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a8a9004f7ba7cdec63cb7e086ffff7953}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a8a9004f7ba7cdec63cb7e086ffff7953} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_reticle\_cord@{read\_thermal\_reticle\_cord}}
+\index{read\_thermal\_reticle\_cord@{read\_thermal\_reticle\_cord}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_reticle\_cord()}{read\_thermal\_reticle\_cord()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+reticle\+\_\+cord (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Reticle Cord.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x000D
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02118}{2118}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a3124eea52e039a91479655de3a7bc2c1}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a3124eea52e039a91479655de3a7bc2c1} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_roi@{read\_thermal\_roi}}
+\index{read\_thermal\_roi@{read\_thermal\_roi}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_roi()}{read\_thermal\_roi()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+roi (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of ROI.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0016
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02295}{2295}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_adf934343e63f4e9815a0813f58e9be15}\label{classowl__md860__interface_1_1_owl_m_d860_controller_adf934343e63f4e9815a0813f58e9be15} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_sharpen@{read\_thermal\_sharpen}}
+\index{read\_thermal\_sharpen@{read\_thermal\_sharpen}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_sharpen()}{read\_thermal\_sharpen()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+sharpen (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Sharpen.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0006
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01964}{1964}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a9641ccf7e3cbe2976c05429d011df688}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a9641ccf7e3cbe2976c05429d011df688} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_shutter\_en@{read\_thermal\_shutter\_en}}
+\index{read\_thermal\_shutter\_en@{read\_thermal\_shutter\_en}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_shutter\_en()}{read\_thermal\_shutter\_en()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+shutter\+\_\+en (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Shutter En.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x002F
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02908}{2908}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ae8aed8a17185f2765256277a667d1014}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ae8aed8a17185f2765256277a667d1014} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_shutter\_type@{read\_thermal\_shutter\_type}}
+\index{read\_thermal\_shutter\_type@{read\_thermal\_shutter\_type}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_shutter\_type()}{read\_thermal\_shutter\_type()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+shutter\+\_\+type (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Shutter Type.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0030
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02934}{2934}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ad3a2be204be434ebfe84d4c0c654f6ba}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ad3a2be204be434ebfe84d4c0c654f6ba} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_tail\_max@{read\_thermal\_tail\_max}}
+\index{read\_thermal\_tail\_max@{read\_thermal\_tail\_max}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_tail\_max()}{read\_thermal\_tail\_max()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+tail\+\_\+max (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Tail Max.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0019
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02360}{2360}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ab40dc3db2c3239538c6a4c49617e4d56}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ab40dc3db2c3239538c6a4c49617e4d56} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_tail\_min@{read\_thermal\_tail\_min}}
+\index{read\_thermal\_tail\_min@{read\_thermal\_tail\_min}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_tail\_min()}{read\_thermal\_tail\_min()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+tail\+\_\+min (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Tail Min.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0018
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02336}{2336}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a0321e1afd681dd87b1647b2dfb62c2c2}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a0321e1afd681dd87b1647b2dfb62c2c2} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_unsharpmask@{read\_thermal\_unsharpmask}}
+\index{read\_thermal\_unsharpmask@{read\_thermal\_unsharpmask}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_unsharpmask()}{read\_thermal\_unsharpmask()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+unsharpmask (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of UnSharpMask.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x001C
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02435}{2435}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a5a75be5c868d8ff1d83c4c8d28ccdfb0}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a5a75be5c868d8ff1d83c4c8d28ccdfb0} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_unsharpmask\_weight@{read\_thermal\_unsharpmask\_weight}}
+\index{read\_thermal\_unsharpmask\_weight@{read\_thermal\_unsharpmask\_weight}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_unsharpmask\_weight()}{read\_thermal\_unsharpmask\_weight()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+unsharpmask\+\_\+weight (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of UnSharpMask Weight.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x001D
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02461}{2461}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_af62be07cdae3c32605c52123987c5acb}\label{classowl__md860__interface_1_1_owl_m_d860_controller_af62be07cdae3c32605c52123987c5acb} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_video\_orientation@{read\_thermal\_video\_orientation}}
+\index{read\_thermal\_video\_orientation@{read\_thermal\_video\_orientation}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_video\_orientation()}{read\_thermal\_video\_orientation()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+video\+\_\+orientation (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Video Orientation.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0004
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01913}{1913}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ae4aa7e41792e3be8723664fa9bab8e1d}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ae4aa7e41792e3be8723664fa9bab8e1d} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_video\_palette@{read\_thermal\_video\_palette}}
+\index{read\_thermal\_video\_palette@{read\_thermal\_video\_palette}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_video\_palette()}{read\_thermal\_video\_palette()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+video\+\_\+palette (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read value of Video Palette.
+
+Returns:
+    int: Value from camera
+    str: "ERROR" if invalid
+
+ICD Ref: Table 5, Addr 0x0005
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01939}{1939}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a6a0f2261aa0e608e8dfaccfc9d5fa0a4}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a6a0f2261aa0e608e8dfaccfc9d5fa0a4} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_thermal\_zoom\_speed@{read\_thermal\_zoom\_speed}}
+\index{read\_thermal\_zoom\_speed@{read\_thermal\_zoom\_speed}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_thermal\_zoom\_speed()}{read\_thermal\_zoom\_speed()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+thermal\+\_\+zoom\+\_\+speed (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read current thermal zoom motor speed setting.
+
+Returns:
+    int: Speed (0–7)
+    str: "ERROR" if invalid
+
+ICD Ref: Table 6, Addr 0x0109
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01816}{1816}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ab62c0fba28f3653fab556041cda53478}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ab62c0fba28f3653fab556041cda53478} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_video\_orientation@{read\_video\_orientation}}
+\index{read\_video\_orientation@{read\_video\_orientation}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_video\_orientation()}{read\_video\_orientation()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+video\+\_\+orientation (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read video orientation setting for day camera.
+
+Returns:
+    int: 0x01 = Normal, 0x02 = Invert, 0x03 = Revert, 0x04 = Invert_Revert
+    str: Error string if read failed
+
+ICD Ref: Table 7, Addr 0x0007
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01025}{1025}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_add2b418acd2c6ed2fdef0e0f523cbdb0}\label{classowl__md860__interface_1_1_owl_m_d860_controller_add2b418acd2c6ed2fdef0e0f523cbdb0} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_wdr\_mode@{read\_wdr\_mode}}
+\index{read\_wdr\_mode@{read\_wdr\_mode}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_wdr\_mode()}{read\_wdr\_mode()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+wdr\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read Wide Dynamic Range (WDR) mode.
+
+Returns:
+    int: 0x01 = On, 0x02 = Off
+
+ICD Ref: Table 7, Addr 0x000A
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01133}{1133}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a285b5fe55102926703cf8a30befcac73}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a285b5fe55102926703cf8a30befcac73} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!read\_white\_balance\_mode@{read\_white\_balance\_mode}}
+\index{read\_white\_balance\_mode@{read\_white\_balance\_mode}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{read\_white\_balance\_mode()}{read\_white\_balance\_mode()}}
+{\footnotesize\ttfamily  Union\mbox{[}int, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+read\+\_\+white\+\_\+balance\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read white balance mode.
+
+Returns:
+    int: 0x01 = Auto, 0x02 = Outdoor
+
+ICD Ref: Table 7, Addr 0x0008
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01105}{1105}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a0c95231d3d2e9b50d58d639455a724df}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a0c95231d3d2e9b50d58d639455a724df} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_auto\_target\_detection@{tracker\_auto\_target\_detection}}
+\index{tracker\_auto\_target\_detection@{tracker\_auto\_target\_detection}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_auto\_target\_detection()}{tracker\_auto\_target\_detection()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+auto\+\_\+target\+\_\+detection (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{cam\+\_\+id,  }\item[{int}]{mode,  }\item[{int}]{detect\+\_\+sens,  }\item[{int}]{class\+\_\+sens }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00899}{899}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ab58031912559233ffbbc5f0e3feac1a4}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ab58031912559233ffbbc5f0e3feac1a4} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_enable@{tracker\_enable}}
+\index{tracker\_enable@{tracker\_enable}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_enable()}{tracker\_enable()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+enable (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{cam\+\_\+id,  }\item[{int}]{x,  }\item[{int}]{y,  }\item[{bool}]{enable }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable/Disable Tracker at given coordinates with box size.
+
+Args:
+    cam_id (int): 0x01=Thermal, 0x02=Day
+    x, y (int): Reticle coordinates
+    enable (bool): True=Start, False=Stop
+
+ICD Ref: Table 10, Address 0x0001
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00785}{785}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a274460d6c89c2c9e84c3983059415b0e}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a274460d6c89c2c9e84c3983059415b0e} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_read\_auto\_detection@{tracker\_read\_auto\_detection}}
+\index{tracker\_read\_auto\_detection@{tracker\_read\_auto\_detection}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_read\_auto\_detection()}{tracker\_read\_auto\_detection()}}
+{\footnotesize\ttfamily  Union\mbox{[}Tuple\mbox{[}int, int, int, int\mbox{]}, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+read\+\_\+auto\+\_\+detection (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read auto detection mode and sensitivities.
+Returns: (cam_id, mode, detect_sens, class_sens)
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00904}{904}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a4dd195a8b53c6f033c335e4cf794f677}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a4dd195a8b53c6f033c335e4cf794f677} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_read\_box\_size@{tracker\_read\_box\_size}}
+\index{tracker\_read\_box\_size@{tracker\_read\_box\_size}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_read\_box\_size()}{tracker\_read\_box\_size()}}
+{\footnotesize\ttfamily  Union\mbox{[}Tuple\mbox{[}int, int, int\mbox{]}, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+read\+\_\+box\+\_\+size (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read current tracker box size (Cam ID, width, height)
+
+ICD Ref: Table 10, Addr 0x0002
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00839}{839}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a1b23bfd1f62f83e28f1d813bfcc87f93}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a1b23bfd1f62f83e28f1d813bfcc87f93} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_read\_confidence@{tracker\_read\_confidence}}
+\index{tracker\_read\_confidence@{tracker\_read\_confidence}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_read\_confidence()}{tracker\_read\_confidence()}}
+{\footnotesize\ttfamily  Union\mbox{[}Tuple\mbox{[}int, float\mbox{]}, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+read\+\_\+confidence (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00954}{954}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a7096afc66dc110666eeb16d849a09cb1}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a7096afc66dc110666eeb16d849a09cb1} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_read\_lock\_mode@{tracker\_read\_lock\_mode}}
+\index{tracker\_read\_lock\_mode@{tracker\_read\_lock\_mode}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_read\_lock\_mode()}{tracker\_read\_lock\_mode()}}
+{\footnotesize\ttfamily  Union\mbox{[}Tuple\mbox{[}int, int\mbox{]}, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+read\+\_\+lock\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read target lock mode (cam_id, mode)
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00888}{888}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a9e33323d63ce90a62e2614fc9e34075d}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a9e33323d63ce90a62e2614fc9e34075d} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_read\_mode@{tracker\_read\_mode}}
+\index{tracker\_read\_mode@{tracker\_read\_mode}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_read\_mode()}{tracker\_read\_mode()}}
+{\footnotesize\ttfamily  Union\mbox{[}Tuple\mbox{[}int, int\mbox{]}, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+read\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read current tracking mode.
+
+Returns: (cam_id, mode) or error
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00863}{863}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a58d1f42bd1cf9b3aa260ca91d0af9032}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a58d1f42bd1cf9b3aa260ca91d0af9032} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_read\_search\_area@{tracker\_read\_search\_area}}
+\index{tracker\_read\_search\_area@{tracker\_read\_search\_area}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_read\_search\_area()}{tracker\_read\_search\_area()}}
+{\footnotesize\ttfamily  Union\mbox{[}Tuple\mbox{[}int, int\mbox{]}, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+read\+\_\+search\+\_\+area (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00937}{937}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ac3af79ef315fe16b62335c9315c3ed60}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ac3af79ef315fe16b62335c9315c3ed60} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_read\_status@{tracker\_read\_status}}
+\index{tracker\_read\_status@{tracker\_read\_status}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_read\_status()}{tracker\_read\_status()}}
+{\footnotesize\ttfamily  Union\mbox{[}dict, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+read\+\_\+status (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Read current tracker status including position, size, and error.
+
+ICD Ref: Table 10, Address 0x0001
+
+Returns:
+    dict or str: Parsed tracker status or error message
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00801}{801}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_aea68f3168c450de3bc9e6a61d9219c96}\label{classowl__md860__interface_1_1_owl_m_d860_controller_aea68f3168c450de3bc9e6a61d9219c96} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_read\_type@{tracker\_read\_type}}
+\index{tracker\_read\_type@{tracker\_read\_type}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_read\_type()}{tracker\_read\_type()}}
+{\footnotesize\ttfamily  Union\mbox{[}Tuple\mbox{[}int, int\mbox{]}, str\mbox{]} owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+read\+\_\+type (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00924}{924}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ac5bb6bea1a9b39470c37df98da6d655b}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ac5bb6bea1a9b39470c37df98da6d655b} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_set\_box\_size@{tracker\_set\_box\_size}}
+\index{tracker\_set\_box\_size@{tracker\_set\_box\_size}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_set\_box\_size()}{tracker\_set\_box\_size()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+set\+\_\+box\+\_\+size (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{cam\+\_\+id,  }\item[{int}]{width,  }\item[{int}]{height }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00834}{834}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a05583ee845661e7a0b43a0db701f2bac}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a05583ee845661e7a0b43a0db701f2bac} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_set\_confidence@{tracker\_set\_confidence}}
+\index{tracker\_set\_confidence@{tracker\_set\_confidence}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_set\_confidence()}{tracker\_set\_confidence()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+set\+\_\+confidence (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{cam\+\_\+id,  }\item[{float}]{confidence }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Confidence: 0.0 to 1.0 → scaled as int(0–10)
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00945}{945}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ac4896c2e8d70e5aee817263b2be1ea8f}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ac4896c2e8d70e5aee817263b2be1ea8f} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_set\_lock@{tracker\_set\_lock}}
+\index{tracker\_set\_lock@{tracker\_set\_lock}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_set\_lock()}{tracker\_set\_lock()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+set\+\_\+lock (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{cam\+\_\+id,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set lock mode: 0x01-Off, 0x02-Auto, 0x03-Reacquire
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00879}{879}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ae31527446aae9a0ae4648c641047523c}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ae31527446aae9a0ae4648c641047523c} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_set\_mode@{tracker\_set\_mode}}
+\index{tracker\_set\_mode@{tracker\_set\_mode}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_set\_mode()}{tracker\_set\_mode()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+set\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{cam\+\_\+id,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set tracking mode: 0x01-Person, 0x02-Vehicle, etc.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00854}{854}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a72c7867ce4a761b2f7e1a01337660311}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a72c7867ce4a761b2f7e1a01337660311} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_set\_search\_area@{tracker\_set\_search\_area}}
+\index{tracker\_set\_search\_area@{tracker\_set\_search\_area}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_set\_search\_area()}{tracker\_set\_search\_area()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+set\+\_\+search\+\_\+area (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{cam\+\_\+id,  }\item[{int}]{percent }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00932}{932}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a704d2f14b86f8241e5815b8c902f9d13}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a704d2f14b86f8241e5815b8c902f9d13} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!tracker\_set\_type@{tracker\_set\_type}}
+\index{tracker\_set\_type@{tracker\_set\_type}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{tracker\_set\_type()}{tracker\_set\_type()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+tracker\+\_\+set\+\_\+type (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{cam\+\_\+id,  }\item[{int}]{ttype }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Tracking type: 0x01-Correlation, 0x02-Edge, 0x03-Centroid
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00916}{916}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_aa393932df1ff7c241fc8b8cd202ee302}\label{classowl__md860__interface_1_1_owl_m_d860_controller_aa393932df1ff7c241fc8b8cd202ee302} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_auto\_exposure@{write\_auto\_exposure}}
+\index{write\_auto\_exposure@{write\_auto\_exposure}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_auto\_exposure()}{write\_auto\_exposure()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+auto\+\_\+exposure (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set auto exposure mode.
+
+ICD Ref: Table 7, Addr 0x000B
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01179}{1179}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a8cfd5b4b5b6f3e4cf68283e713f91ee0}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a8cfd5b4b5b6f3e4cf68283e713f91ee0} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_black\_light\_comp@{write\_black\_light\_comp}}
+\index{write\_black\_light\_comp@{write\_black\_light\_comp}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_black\_light\_comp()}{write\_black\_light\_comp()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+black\+\_\+light\+\_\+comp (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable or disable black light compensation.
+
+Args:
+    mode (int): 0x01 = On, 0x02 = Off
+
+ICD Ref: Table 7, Addr 0x0009
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01071}{1071}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a961ad1c9f53e77377e7e4fe6c108b678}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a961ad1c9f53e77377e7e4fe6c108b678} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_absolute\_focus@{write\_day\_absolute\_focus}}
+\index{write\_day\_absolute\_focus@{write\_day\_absolute\_focus}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_absolute\_focus()}{write\_day\_absolute\_focus()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+absolute\+\_\+focus (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{value }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set absolute focus value (0x1000 to 0xF000).
+
+ICD Ref: Table 8, Addr 0x010D
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01628}{1628}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_aebf069f711b9b639fa262d405ac08f45}\label{classowl__md860__interface_1_1_owl_m_d860_controller_aebf069f711b9b639fa262d405ac08f45} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_auto\_focus@{write\_day\_auto\_focus}}
+\index{write\_day\_auto\_focus@{write\_day\_auto\_focus}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_auto\_focus()}{write\_day\_auto\_focus()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+auto\+\_\+focus (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{enable }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable or disable auto focus on the day lens.
+
+Args:
+    enable (bool): True = enable (0x01), False = disable (0x02)
+
+ICD Ref: Table 8, Addr 0x0103
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01378}{1378}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ad51ea51843be6038759c478cd10b4e37}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ad51ea51843be6038759c478cd10b4e37} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_config\_control@{write\_day\_config\_control}}
+\index{write\_day\_config\_control@{write\_day\_config\_control}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_config\_control()}{write\_day\_config\_control()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+config\+\_\+control (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Save current configuration as default for next power-on.
+
+This is a write-only command.
+
+Data:
+    0x01 = Save current configuration
+
+ICD Ref: Table 7, Addr 0x0001
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01264}{1264}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a3dd281f4eb6c2503eeb15c2f622917ee}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a3dd281f4eb6c2503eeb15c2f622917ee} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_dzoom@{write\_day\_dzoom}}
+\index{write\_day\_dzoom@{write\_day\_dzoom}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_dzoom()}{write\_day\_dzoom()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+dzoom (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode,  }\item[{int}]{direction,  }\item[{int}]{speed }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Control digital zoom of the day camera.
+
+Args:
+    mode (int):      0x01 = Continuous, 0x02 = Manual
+    direction (int): 0x01 = Zoom In, 0x02 = Zoom Out
+    speed (int):     1–7 for continuous mode, 0 for manual
+
+ICD Ref: Table 8, Addr 0x0109
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01529}{1529}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_acb1adb1c85e5753149822a05c2b9adec}\label{classowl__md860__interface_1_1_owl_m_d860_controller_acb1adb1c85e5753149822a05c2b9adec} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_dzoom\_direct@{write\_day\_dzoom\_direct}}
+\index{write\_day\_dzoom\_direct@{write\_day\_dzoom\_direct}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_dzoom\_direct()}{write\_day\_dzoom\_direct()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+dzoom\+\_\+direct (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{level }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set digital zoom directly (level 1–12).
+
+ICD Ref: Table 8, Addr 0x010B
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01572}{1572}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a5dc1bea4f17b00f9fc3e78c3ea0d652c}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a5dc1bea4f17b00f9fc3e78c3ea0d652c} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_dzoom\_enable@{write\_day\_dzoom\_enable}}
+\index{write\_day\_dzoom\_enable@{write\_day\_dzoom\_enable}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_dzoom\_enable()}{write\_day\_dzoom\_enable()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+dzoom\+\_\+enable (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{enable }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable or disable digital zoom for the day camera.
+
+Args:
+    enable (bool): True to enable (0x01), False to disable (0x02)
+
+ICD Ref: Table 8, Addr 0x0108
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01516}{1516}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a9aea8821204cc131875a9e78e567c52d}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a9aea8821204cc131875a9e78e567c52d} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_dzoom\_mode@{write\_day\_dzoom\_mode}}
+\index{write\_day\_dzoom\_mode@{write\_day\_dzoom\_mode}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_dzoom\_mode()}{write\_day\_dzoom\_mode()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+dzoom\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set digital zoom mode.
+
+Args:
+    mode (int):
+        0x01 = Combine
+        0x02 = Separate
+
+ICD Ref: Table 8, Addr 0x010C
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01601}{1601}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a48986d932457145d09638c0e0beaeb0d}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a48986d932457145d09638c0e0beaeb0d} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_dzoom\_stop@{write\_day\_dzoom\_stop}}
+\index{write\_day\_dzoom\_stop@{write\_day\_dzoom\_stop}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_dzoom\_stop()}{write\_day\_dzoom\_stop()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+dzoom\+\_\+stop (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Stop the ongoing digital zoom operation.
+
+ICD Ref: Table 8, Addr 0x010A
+Data:
+    0x01 = Stop Digital Zoom
+
+This is a write-only command.
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01544}{1544}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ae1f97e6a76938ca69ba2f0360d002aee}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ae1f97e6a76938ca69ba2f0360d002aee} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_focus@{write\_day\_focus}}
+\index{write\_day\_focus@{write\_day\_focus}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_focus()}{write\_day\_focus()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+focus (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode,  }\item[{int}]{direction,  }\item[{int}]{speed }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Control day lens focus.
+
+Args:
+    mode (int): 0x01 = Continuous, 0x02 = Manual
+    direction (int): 0x01 = Far, 0x02 = Near
+    speed (int): 0–7 (0 for manual)
+
+ICD Ref: Table 8, Addr 0x0101
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01349}{1349}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_aa177a2047d6f4116c7c5f41851c5cae5}\label{classowl__md860__interface_1_1_owl_m_d860_controller_aa177a2047d6f4116c7c5f41851c5cae5} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_focus\_mode@{write\_day\_focus\_mode}}
+\index{write\_day\_focus\_mode@{write\_day\_focus\_mode}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_focus\_mode()}{write\_day\_focus\_mode()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+focus\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set focus mode for the day camera.
+
+Args:
+    mode (int):
+        0x01 = Normal
+        0x02 = Interval
+        0x03 = ZeroTrigger
+
+ICD Ref: Table 8, Addr 0x0106
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01449}{1449}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a1d3362469079d40bf3a6ab6764c36d21}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a1d3362469079d40bf3a6ab6764c36d21} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_focus\_sensitivity@{write\_day\_focus\_sensitivity}}
+\index{write\_day\_focus\_sensitivity@{write\_day\_focus\_sensitivity}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_focus\_sensitivity()}{write\_day\_focus\_sensitivity()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+focus\+\_\+sensitivity (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{high }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set the focus sensitivity for the day camera.
+
+Args:
+    high (bool): True = High sensitivity (0x02), False = Low (0x01)
+
+ICD Ref: Table 8, Addr 0x0107
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01484}{1484}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a3394b116d89467c21624d3b51b6cd528}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a3394b116d89467c21624d3b51b6cd528} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_focus\_type@{write\_day\_focus\_type}}
+\index{write\_day\_focus\_type@{write\_day\_focus\_type}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_focus\_type()}{write\_day\_focus\_type()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+focus\+\_\+type (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{auto }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set the focus type for the day camera.
+
+Args:
+    auto (bool): True = Auto (0x01), False = Manual (0x02)
+
+ICD Ref: Table 8, Addr 0x0105
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01416}{1416}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a55fdce70a9aafd7e970231b424dda707}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a55fdce70a9aafd7e970231b424dda707} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_fov@{write\_day\_fov}}
+\index{write\_day\_fov@{write\_day\_fov}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_fov()}{write\_day\_fov()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+fov (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{fov\+\_\+index }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set FOV index for day lens (range 1–30).
+
+ICD Ref: Table 8, Addr 0x0104
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01406}{1406}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ad65ee4ef5d58c4f2bd8eb0c9ee78b903}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ad65ee4ef5d58c4f2bd8eb0c9ee78b903} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_lens\_stop@{write\_day\_lens\_stop}}
+\index{write\_day\_lens\_stop@{write\_day\_lens\_stop}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_lens\_stop()}{write\_day\_lens\_stop()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+lens\+\_\+stop (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{stop\+\_\+target }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Stop zoom or focus movement.
+
+Args:
+    stop_target (int): 0x01 = Zoom, 0x02 = Focus
+
+ICD Ref: Table 8, Addr 0x0102
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01365}{1365}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_aee57bbcfeaec5d6f9ced9515fdc472e0}\label{classowl__md860__interface_1_1_owl_m_d860_controller_aee57bbcfeaec5d6f9ced9515fdc472e0} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_day\_zoom@{write\_day\_zoom}}
+\index{write\_day\_zoom@{write\_day\_zoom}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_day\_zoom()}{write\_day\_zoom()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+day\+\_\+zoom (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode,  }\item[{int}]{direction,  }\item[{int}]{speed }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Control day lens zoom.
+
+Args:
+    mode (int): 0x01 = Continuous, 0x02 = Manual
+    direction (int): 0x01 = In, 0x02 = Out
+    speed (int): 0–7 (speed step, 0 for manual)
+
+ICD Ref: Table 8, Addr 0x0100
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01333}{1333}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ae2a2fdaafaee461887397cd22d4b0401}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ae2a2fdaafaee461887397cd22d4b0401} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_defog@{write\_defog}}
+\index{write\_defog@{write\_defog}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_defog()}{write\_defog()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+defog (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set defog mode.
+
+ICD Ref: Table 7, Addr 0x000D
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01204}{1204}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a4a155e09ebe222db7792e937e5a7d441}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a4a155e09ebe222db7792e937e5a7d441} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_exposure\_compensation@{write\_exposure\_compensation}}
+\index{write\_exposure\_compensation@{write\_exposure\_compensation}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_exposure\_compensation()}{write\_exposure\_compensation()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+exposure\+\_\+compensation (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{enable }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable or disable exposure compensation.
+
+Args:
+    enable (bool): True = ON (0x01), False = OFF (0x02)
+
+ICD Ref: Table 7, Addr 0x0002
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01279}{1279}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a75ba3b82c36f3da86aa4338370a69a28}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a75ba3b82c36f3da86aa4338370a69a28} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_exposure\_compensation\_level@{write\_exposure\_compensation\_level}}
+\index{write\_exposure\_compensation\_level@{write\_exposure\_compensation\_level}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_exposure\_compensation\_level()}{write\_exposure\_compensation\_level()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+exposure\+\_\+compensation\+\_\+level (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{level }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Adjust exposure compensation level.
+
+Args:
+    level (int):
+        0x01 = Up
+        0x02 = Down
+        0x03 = Reset
+
+NOTE: Valid only if Exposure Compensation is set to ON.
+
+ICD Ref: Table 7, Addr 0x0003
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01292}{1292}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a2b2d151893788cb6f6615eaf8b640759}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a2b2d151893788cb6f6615eaf8b640759} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_exposure\_mode@{write\_exposure\_mode}}
+\index{write\_exposure\_mode@{write\_exposure\_mode}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_exposure\_mode()}{write\_exposure\_mode()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+exposure\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{exposure\+\_\+type,  }\item[{int}]{direction }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set Exposure Mode when Auto Exposure is set to Manual.
+
+Args:
+    exposure_type (int):
+        0x01 = Iris
+        0x02 = Gain
+        0x03 = Shutter
+
+    direction (int):
+        0x01 = Up
+        0x02 = Down
+        0x03 = Reset
+
+ICD Ref: Table 7, Addr 0x000C
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01309}{1309}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a0e3089e5b73280e54d96ececf3057b15}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a0e3089e5b73280e54d96ececf3057b15} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_gamma\_enable@{write\_gamma\_enable}}
+\index{write\_gamma\_enable@{write\_gamma\_enable}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_gamma\_enable()}{write\_gamma\_enable()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+gamma\+\_\+enable (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable or disable gamma correction.
+
+ICD Ref: Table 7, Addr 0x000E
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01230}{1230}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ac9b0b9dd4b1524ba3235909eafeb5f25}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ac9b0b9dd4b1524ba3235909eafeb5f25} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_icr\_mode@{write\_icr\_mode}}
+\index{write\_icr\_mode@{write\_icr\_mode}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_icr\_mode()}{write\_icr\_mode()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+icr\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set the ICR mode of the day camera.
+
+Args:
+    mode (int): 0x01 = Auto, 0x02 = Manual
+
+ICD Ref: Table 7, Addr 0x0004
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00984}{984}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_af581033c9d85d5bb7571b12135cc42fd}\label{classowl__md860__interface_1_1_owl_m_d860_controller_af581033c9d85d5bb7571b12135cc42fd} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_ircut\_filter@{write\_ircut\_filter}}
+\index{write\_ircut\_filter@{write\_ircut\_filter}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_ircut\_filter()}{write\_ircut\_filter()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+ircut\+\_\+filter (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set IRCUT filter mode (valid only if ICR_Mode is Manual).
+
+Args:
+    mode (int): 0x01 = On, 0x02 = Off
+
+ICD Ref: Table 7, Addr 0x0005
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01013}{1013}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a2ac8f37e30c748a9f6895d98b1be20c0}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a2ac8f37e30c748a9f6895d98b1be20c0} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_laser\_enable@{write\_laser\_enable}}
+\index{write\_laser\_enable@{write\_laser\_enable}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_laser\_enable()}{write\_laser\_enable()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+laser\+\_\+enable (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable or disable laser.
+
+ICD Ref: Table 7, Addr 0x000F
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01255}{1255}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a2f8394c477d54bd9be62a5e10ecd8efe}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a2f8394c477d54bd9be62a5e10ecd8efe} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_noise\_reduction@{write\_noise\_reduction}}
+\index{write\_noise\_reduction@{write\_noise\_reduction}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_noise\_reduction()}{write\_noise\_reduction()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+noise\+\_\+reduction (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{level }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set noise reduction level (0–5).
+
+ICD Ref: Table 7, Addr 0x0006
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01096}{1096}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a5560ddbd199b8c0c37a84e78c13a783a}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a5560ddbd199b8c0c37a84e78c13a783a} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_abs\_focus@{write\_thermal\_abs\_focus}}
+\index{write\_thermal\_abs\_focus@{write\_thermal\_abs\_focus}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_abs\_focus()}{write\_thermal\_abs\_focus()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+abs\+\_\+focus (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{value }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set absolute focus value for thermal lens.
+
+Args:
+    value (int): 2-byte unsigned value
+
+ICD Ref: Table 6, Addr 0x0107
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01785}{1785}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_acf5770d53e2be85acd0d9d63bc23fd1b}\label{classowl__md860__interface_1_1_owl_m_d860_controller_acf5770d53e2be85acd0d9d63bc23fd1b} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_agc\_type@{write\_thermal\_agc\_type}}
+\index{write\_thermal\_agc\_type@{write\_thermal\_agc\_type}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_agc\_type()}{write\_thermal\_agc\_type()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+agc\+\_\+type (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{agc\+\_\+type }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set AGC type. Refer ICD Table 5 for values.
+CMD ID: 0x01, Address: 0x0009
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02039}{2039}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a698b15d356253532de13ba8681ce024a}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a698b15d356253532de13ba8681ce024a} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_autofocus@{write\_thermal\_autofocus}}
+\index{write\_thermal\_autofocus@{write\_thermal\_autofocus}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_autofocus()}{write\_thermal\_autofocus()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+autofocus (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Trigger autofocus on thermal lens.
+
+ICD Ref: Table 6, Addr 0x000B
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01681}{1681}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a1f545b134c6ee399cd430a163d7b6b77}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a1f545b134c6ee399cd430a163d7b6b77} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_bpr@{write\_thermal\_bpr}}
+\index{write\_thermal\_bpr@{write\_thermal\_bpr}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_bpr()}{write\_thermal\_bpr()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+bpr (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{enable }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable or disable BPR
+CMD ID: 0x01, Address: 0x0011
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02208}{2208}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_affe4eaa89593ba5ffeecc4712ac2e9e1}\label{classowl__md860__interface_1_1_owl_m_d860_controller_affe4eaa89593ba5ffeecc4712ac2e9e1} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_brightness@{write\_thermal\_brightness}}
+\index{write\_thermal\_brightness@{write\_thermal\_brightness}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_brightness()}{write\_thermal\_brightness()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+brightness (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{value }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set brightness (1-255)
+CMD ID: 0x01, Address: 0x000B
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02087}{2087}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a57a0755384a768a146b7b9f56e8f690b}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a57a0755384a768a146b7b9f56e8f690b} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_config\_control@{write\_thermal\_config\_control}}
+\index{write\_thermal\_config\_control@{write\_thermal\_config\_control}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_config\_control()}{write\_thermal\_config\_control()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+config\+\_\+control (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Save current thermal configuration.
+CMD ID: 0x01, Address: 0x0002
+ICD Ref: Table 5
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01879}{1879}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a83cb9ddb0f300f40f7e34a302e1ea3ec}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a83cb9ddb0f300f40f7e34a302e1ea3ec} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_contrast@{write\_thermal\_contrast}}
+\index{write\_thermal\_contrast@{write\_thermal\_contrast}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_contrast()}{write\_thermal\_contrast()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+contrast (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{value }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set contrast (1-255)
+CMD ID: 0x01, Address: 0x000C
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02111}{2111}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a9cf9e56cb4f06462e84d6aecbbd38b61}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a9cf9e56cb4f06462e84d6aecbbd38b61} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_do\_1nuc@{write\_thermal\_do\_1nuc}}
+\index{write\_thermal\_do\_1nuc@{write\_thermal\_do\_1nuc}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_do\_1nuc()}{write\_thermal\_do\_1nuc()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+do\+\_\+1nuc (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Trigger 1-NUC operation
+CMD ID: 0x01, Address: 0x0008
+ICD Ref: Table 5
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02014}{2014}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ad9007f73b9b263632ba4e18c503cd50b}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ad9007f73b9b263632ba4e18c503cd50b} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_enable\_1nuc@{write\_thermal\_enable\_1nuc}}
+\index{write\_thermal\_enable\_1nuc@{write\_thermal\_enable\_1nuc}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_enable\_1nuc()}{write\_thermal\_enable\_1nuc()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+enable\+\_\+1nuc (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{enable }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable or disable 1NUC.
+CMD ID: 0x01, Address: 0x000F
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02160}{2160}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a52fdb3505f517644f9728dccd4d88e10}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a52fdb3505f517644f9728dccd4d88e10} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_focus@{write\_thermal\_focus}}
+\index{write\_thermal\_focus@{write\_thermal\_focus}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_focus()}{write\_thermal\_focus()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+focus (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode,  }\item[{int}]{direction,  }\item[{int}]{speed }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Perform thermal lens focus.
+
+Args:
+    direction (int): 0x01 = Far, 0x02 = Near
+    speed (int): Focus speed (0–7)
+
+ICD Ref: Table 6, Addr 0x0101
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01655}{1655}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a1cd43e2f6e414d1899b125e76e5391de}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a1cd43e2f6e414d1899b125e76e5391de} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_focus\_speed@{write\_thermal\_focus\_speed}}
+\index{write\_thermal\_focus\_speed@{write\_thermal\_focus\_speed}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_focus\_speed()}{write\_thermal\_focus\_speed()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+focus\+\_\+speed (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{speed }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set focus motor speed for thermal lens.
+
+Args:
+    speed (int): 0–7
+
+ICD Ref: Table 6, Addr 0x010A
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01863}{1863}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_af3c69f045438e7284ab5d1e5d5484247}\label{classowl__md860__interface_1_1_owl_m_d860_controller_af3c69f045438e7284ab5d1e5d5484247} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_fov@{write\_thermal\_fov}}
+\index{write\_thermal\_fov@{write\_thermal\_fov}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_fov()}{write\_thermal\_fov()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+fov (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{fov\+\_\+index }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set FOV index for thermal camera.
+
+Args:
+    fov_index (int): Index 1–3 depending on lens type
+
+ICD Ref: Table 6, Addr 0x0104
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01707}{1707}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ac7b5d0a7eb89ed82c654b9d3ed6c6ef9}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ac7b5d0a7eb89ed82c654b9d3ed6c6ef9} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_fps@{write\_thermal\_fps}}
+\index{write\_thermal\_fps@{write\_thermal\_fps}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_fps()}{write\_thermal\_fps()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+fps (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set thermal camera FPS
+0x01 = 25Hz, 0x02 = 50Hz, 0x03 = 100Hz
+CMD ID: 0x01, Address: 0x0014
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02280}{2280}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a472cbd88239fbd6c1f673ed4b6726ed5}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a472cbd88239fbd6c1f673ed4b6726ed5} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_gain@{write\_thermal\_gain}}
+\index{write\_thermal\_gain@{write\_thermal\_gain}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_gain()}{write\_thermal\_gain()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+gain (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{value }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set thermal gain level.
+ICD Ref: Table 5, Addr 0x001A
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02401}{2401}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a5d2cc788d32004a910ba9db459527b5c}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a5d2cc788d32004a910ba9db459527b5c} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_gain\_limits@{write\_thermal\_gain\_limits}}
+\index{write\_thermal\_gain\_limits@{write\_thermal\_gain\_limits}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_gain\_limits()}{write\_thermal\_gain\_limits()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+gain\+\_\+limits (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{value }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set gain limits (1-255)
+CMD ID: 0x01, Address: 0x0010
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02184}{2184}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a2c4aa4193788e07adb1ce0869c340b43}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a2c4aa4193788e07adb1ce0869c340b43} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_integration\_time@{write\_thermal\_integration\_time}}
+\index{write\_thermal\_integration\_time@{write\_thermal\_integration\_time}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_integration\_time()}{write\_thermal\_integration\_time()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+integration\+\_\+time (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{value }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set thermal integration time in microseconds (multiply ms by 1000).
+CMD ID: 0x01, Address: 0x0003
+ICD Ref: Table 5
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01904}{1904}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a7773c8dc7472f04f8a8a077554196e9d}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a7773c8dc7472f04f8a8a077554196e9d} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_itt\_mean@{write\_thermal\_itt\_mean}}
+\index{write\_thermal\_itt\_mean@{write\_thermal\_itt\_mean}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_itt\_mean()}{write\_thermal\_itt\_mean()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+itt\+\_\+mean (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{enable }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable/Disable ITT_Mean.
+ICD Ref: Table 5, Addr 0x001B
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02426}{2426}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a73146530f18ed972cb4170f60b37a2b0}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a73146530f18ed972cb4170f60b37a2b0} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_lens\_stepval@{write\_thermal\_lens\_stepval}}
+\index{write\_thermal\_lens\_stepval@{write\_thermal\_lens\_stepval}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_lens\_stepval()}{write\_thermal\_lens\_stepval()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+lens\+\_\+stepval (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{step\+\_\+value }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set lens step value directly (position of focus mechanism).
+
+Args:
+    step_value (int): 0–255
+
+ICD Ref: Table 6, Addr 0x0105
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01737}{1737}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a70f97dc3a43b0ee6a0d6eb32c64a8c52}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a70f97dc3a43b0ee6a0d6eb32c64a8c52} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_lens\_stop@{write\_thermal\_lens\_stop}}
+\index{write\_thermal\_lens\_stop@{write\_thermal\_lens\_stop}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_lens\_stop()}{write\_thermal\_lens\_stop()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+lens\+\_\+stop (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{stop\+\_\+target }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Stop thermal zoom or focus motor.
+
+Args:
+    stop_target (int): 0x01 = Stop Zoom, 0x02 = Stop Focus
+
+ICD Ref: Table 6, Addr 0x0102
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01669}{1669}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a0177dd5f0921dffe3f4abbc31fef35a8}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a0177dd5f0921dffe3f4abbc31fef35a8} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_noise\_filter@{write\_thermal\_noise\_filter}}
+\index{write\_thermal\_noise\_filter@{write\_thermal\_noise\_filter}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_noise\_filter()}{write\_thermal\_noise\_filter()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+noise\+\_\+filter (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{enable }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable or disable noise smoothing
+CMD ID: 0x01, Address: 0x0007
+ICD Ref: Table 5
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02006}{2006}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a5af21aa1ac399dce51e00c81b3dc64d9}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a5af21aa1ac399dce51e00c81b3dc64d9} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_nuc\_gain@{write\_thermal\_nuc\_gain}}
+\index{write\_thermal\_nuc\_gain@{write\_thermal\_nuc\_gain}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_nuc\_gain()}{write\_thermal\_nuc\_gain()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+nuc\+\_\+gain (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{enable }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable or disable NUC Gain
+CMD ID: 0x01, Address: 0x0012
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02232}{2232}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a809993a62c0ec4fe76dacc148a0f5bc9}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a809993a62c0ec4fe76dacc148a0f5bc9} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_nuc\_offset@{write\_thermal\_nuc\_offset}}
+\index{write\_thermal\_nuc\_offset@{write\_thermal\_nuc\_offset}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_nuc\_offset()}{write\_thermal\_nuc\_offset()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+nuc\+\_\+offset (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{enable }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable or disable NUC Offset
+CMD ID: 0x01, Address: 0x0013
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02256}{2256}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a2aa30b243623ca4af7c15cf9555bab71}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a2aa30b243623ca4af7c15cf9555bab71} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_nuc\_routine@{write\_thermal\_nuc\_routine}}
+\index{write\_thermal\_nuc\_routine@{write\_thermal\_nuc\_routine}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_nuc\_routine()}{write\_thermal\_nuc\_routine()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+nuc\+\_\+routine (\begin{DoxyParamCaption}\item[{}]{self }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Trigger full NUC routine
+CMD ID: 0x01, Address: 0x0015
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02288}{2288}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_abfd582ada4c2aab6d101e64802a30346}\label{classowl__md860__interface_1_1_owl_m_d860_controller_abfd582ada4c2aab6d101e64802a30346} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_plateau\_value@{write\_thermal\_plateau\_value}}
+\index{write\_thermal\_plateau\_value@{write\_thermal\_plateau\_value}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_plateau\_value()}{write\_thermal\_plateau\_value()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+plateau\+\_\+value (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{value }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set plateau value for AGC (1-512)
+CMD ID: 0x01, Address: 0x000A
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02063}{2063}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a54cff011f5f2a4b538c1eddd63273abd}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a54cff011f5f2a4b538c1eddd63273abd} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_reticle@{write\_thermal\_reticle}}
+\index{write\_thermal\_reticle@{write\_thermal\_reticle}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_reticle()}{write\_thermal\_reticle()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+reticle (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{enable,  }\item[{int}]{reticle\+\_\+type,  }\item[{int}]{color }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set reticle display on thermal feed.
+CMD ID: 0x01, Address: 0x000E
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02135}{2135}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_aa0e37cd13010f452a24dda4df189b3d5}\label{classowl__md860__interface_1_1_owl_m_d860_controller_aa0e37cd13010f452a24dda4df189b3d5} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_roi@{write\_thermal\_roi}}
+\index{write\_thermal\_roi@{write\_thermal\_roi}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_roi()}{write\_thermal\_roi()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+roi (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{enable }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable or disable ROI
+CMD ID: 0x01, Address: 0x0016
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02312}{2312}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a0d10c7f5a31e9ae50df704fd8cf02530}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a0d10c7f5a31e9ae50df704fd8cf02530} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_sharpen@{write\_thermal\_sharpen}}
+\index{write\_thermal\_sharpen@{write\_thermal\_sharpen}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_sharpen()}{write\_thermal\_sharpen()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+sharpen (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{enable }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable or disable image sharpening
+CMD ID: 0x01, Address: 0x0006
+ICD Ref: Table 5
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01981}{1981}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a4c40a6d671b0dfd5c4646304f01b2579}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a4c40a6d671b0dfd5c4646304f01b2579} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_tail\_max@{write\_thermal\_tail\_max}}
+\index{write\_thermal\_tail\_max@{write\_thermal\_tail\_max}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_tail\_max()}{write\_thermal\_tail\_max()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+tail\+\_\+max (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{value }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set AGC Linear Max Tail
+CMD ID: 0x01, Address: 0x0019
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02377}{2377}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a5aa142b660a266871c079bcd65dac58e}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a5aa142b660a266871c079bcd65dac58e} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_tail\_min@{write\_thermal\_tail\_min}}
+\index{write\_thermal\_tail\_min@{write\_thermal\_tail\_min}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_tail\_min()}{write\_thermal\_tail\_min()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+tail\+\_\+min (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{value }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set AGC Linear Min Tail
+CMD ID: 0x01, Address: 0x0018
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02353}{2353}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_aed0aca12e2a4c449a108dd996468c9b1}\label{classowl__md860__interface_1_1_owl_m_d860_controller_aed0aca12e2a4c449a108dd996468c9b1} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_unsharp\_mask@{write\_thermal\_unsharp\_mask}}
+\index{write\_thermal\_unsharp\_mask@{write\_thermal\_unsharp\_mask}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_unsharp\_mask()}{write\_thermal\_unsharp\_mask()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+unsharp\+\_\+mask (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{bool}]{enable }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Enable/Disable UnSharpMask.
+ICD Ref: Table 5, Addr 0x001C
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l02452}{2452}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ae7177b3d21e162582651b296d44b47ac}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ae7177b3d21e162582651b296d44b47ac} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_video\_orientation@{write\_thermal\_video\_orientation}}
+\index{write\_thermal\_video\_orientation@{write\_thermal\_video\_orientation}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_video\_orientation()}{write\_thermal\_video\_orientation()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+video\+\_\+orientation (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set thermal video orientation.
+Modes: 0x01-Normal, 0x02-Revert, 0x03-Invert, 0x04-Invert_Revert
+CMD ID: 0x01, Address: 0x0004
+ICD Ref: Table 5
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01930}{1930}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a0f6a04d8a6badcb55bf2eee697c62bf9}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a0f6a04d8a6badcb55bf2eee697c62bf9} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_video\_palette@{write\_thermal\_video\_palette}}
+\index{write\_thermal\_video\_palette@{write\_thermal\_video\_palette}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_video\_palette()}{write\_thermal\_video\_palette()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+video\+\_\+palette (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{palette }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set video polarity: 0x01-White_Hot, 0x02-Black_Hot
+CMD ID: 0x01, Address: 0x0005
+ICD Ref: Table 5
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01956}{1956}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a1b7cadced0a265a90b0363b38cc2f00e}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a1b7cadced0a265a90b0363b38cc2f00e} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_zoom@{write\_thermal\_zoom}}
+\index{write\_thermal\_zoom@{write\_thermal\_zoom}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_zoom()}{write\_thermal\_zoom()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+zoom (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode,  }\item[{int}]{direction,  }\item[{int}]{speed }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Perform thermal lens zoom.
+
+Args:
+    direction (int): 0x01 = Zoom In, 0x02 = Zoom Out
+    speed (int): Zoom speed (0–7)
+
+ICD Ref: Table 6, Addr 0x0008
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01641}{1641}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_aafbd783cf1931459ba3e05c9b224dd96}\label{classowl__md860__interface_1_1_owl_m_d860_controller_aafbd783cf1931459ba3e05c9b224dd96} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_thermal\_zoom\_speed@{write\_thermal\_zoom\_speed}}
+\index{write\_thermal\_zoom\_speed@{write\_thermal\_zoom\_speed}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_thermal\_zoom\_speed()}{write\_thermal\_zoom\_speed()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+thermal\+\_\+zoom\+\_\+speed (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{speed }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set zoom motor speed for thermal lens.
+
+Args:
+    speed (int): 0–7
+
+ICD Ref: Table 6, Addr 0x0109
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01833}{1833}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a8c73cdc4779d92546352325590cc00d0}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a8c73cdc4779d92546352325590cc00d0} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_video\_orientation@{write\_video\_orientation}}
+\index{write\_video\_orientation@{write\_video\_orientation}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_video\_orientation()}{write\_video\_orientation()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+video\+\_\+orientation (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set video orientation of day camera.
+
+Args:
+    mode (int): 0x01 = Normal, 0x02 = Invert, 0x03 = Revert, 0x04 = Invert_Revert
+
+ICD Ref: Table 7, Addr 0x0007
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01042}{1042}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_ae19426991be47979bdc5c834242e797d}\label{classowl__md860__interface_1_1_owl_m_d860_controller_ae19426991be47979bdc5c834242e797d} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_wdr\_mode@{write\_wdr\_mode}}
+\index{write\_wdr\_mode@{write\_wdr\_mode}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_wdr\_mode()}{write\_wdr\_mode()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+wdr\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set WDR mode.
+
+Args:
+    mode (int): 0x01 = On, 0x02 = Off
+
+ICD Ref: Table 7, Addr 0x000A
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01149}{1149}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a4b04927b4e1c436aab1d43d4359ed0e0}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a4b04927b4e1c436aab1d43d4359ed0e0} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!write\_white\_balance\_mode@{write\_white\_balance\_mode}}
+\index{write\_white\_balance\_mode@{write\_white\_balance\_mode}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{write\_white\_balance\_mode()}{write\_white\_balance\_mode()}}
+{\footnotesize\ttfamily  None owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+write\+\_\+white\+\_\+balance\+\_\+mode (\begin{DoxyParamCaption}\item[{}]{self,  }\item[{int}]{mode }\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Set white balance mode.
+
+Args:
+    mode (int): 0x01 = Auto, 0x02 = Outdoor
+
+ICD Ref: Table 7, Addr 0x0008
+\end{DoxyVerb}
+ 
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l01121}{1121}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classowl__md860__interface_1_1_owl_m_d860_controller_a2dfbedf7fb5471f501200202a75567f7}\label{classowl__md860__interface_1_1_owl_m_d860_controller_a2dfbedf7fb5471f501200202a75567f7} 
+\index{owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}!comm@{comm}}
+\index{comm@{comm}!owl\_md860\_interface.OwlMD860Controller@{owl\_md860\_interface.OwlMD860Controller}}
+\doxysubsubsection{\texorpdfstring{comm}{comm}}
+{\footnotesize\ttfamily owl\+\_\+md860\+\_\+interface.\+Owl\+MD860\+Controller.\+comm}
+
+
+
+Definition at line \mbox{\hyperlink{owl__md860__interface_8py_source_l00570}{570}} of file \mbox{\hyperlink{owl__md860__interface_8py_source}{owl\+\_\+md860\+\_\+interface.\+py}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+D\+:/\+Organised/\+Development/\+Python/\+Bouncing\+Ball\+Generator/\+UI Project/modules/owl\+\_\+md860\+\_\+interface.\+py\end{DoxyCompactItemize}

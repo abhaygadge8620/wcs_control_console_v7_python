@@ -1,0 +1,249 @@
+\doxysection{mount\+\_\+controller.\+py}
+\hypertarget{mount__controller_8py_source}{}\label{mount__controller_8py_source}\index{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/mount\_controller.py@{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/mount\_controller.py}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00001}00001\ \textcolor{keyword}{import}\ time}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00002}00002\ \textcolor{keyword}{import}\ numpy\ \textcolor{keyword}{as}\ np}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00003}00003\ \textcolor{keyword}{import}\ threading}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00005}00005\ \textcolor{keyword}{from}\ modules.pid\_controller\ \textcolor{keyword}{import}\ KalmanFilter1D,\ PIDController}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00007}\mbox{\hyperlink{classmount__controller_1_1_mount_controller}{00007}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classmount__controller_1_1_mount_controller}{MountController}}:}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00008}00008\ \ \ \ \ \textcolor{keyword}{def\ }\_\_init\_\_(self,\ servo,\ frame\_width,\ frame\_height,\ fov\_h,\ fov\_v):}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00009}00009\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}\ =\ servo}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00011}00011\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_acb3835fc5e30dde75bd0ca87bb1e685b}{frame\_width}}\ =\ frame\_width}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00012}00012\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aab9a4910dd461024615d958f77b22a3b}{frame\_height}}\ =\ frame\_height}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00013}00013\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aed31631a01d71175727dc303a1cf5d9f}{fov\_h}}\ =\ fov\_h}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00014}00014\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a9974e5305ae2715f287fa077098d23e3}{fov\_v}}\ =\ fov\_v}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00016}00016\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a9a07e4ee3de9f5c8e0c6eb3ec67397f8}{deg\_per\_pixel\_x}}\ =\ fov\_h\ /\ frame\_width}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00017}00017\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a362c10bb888abaa56c86f70e1db207b1}{deg\_per\_pixel\_y}}\ =\ fov\_v\ /\ frame\_height}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00019}00019\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Kalman\ filters}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00020}00020\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4c2f1c571dabbf8133a3c7966d232a05}{kf\_pan}}\ =\ KalmanFilter1D()}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00021}00021\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a882dc5e49592242ed04209df97c77739}{kf\_tilt}}\ =\ KalmanFilter1D()}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00023}00023\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ PID\ controllers}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00024}00024\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ kp\ is\ proportional\ gain;\ Higher\ kp\ →\ faster\ reaction,\ but\ too\ high\ →\ overshoot\ or\ oscillation.}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00025}00025\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ ki\ is\ integral\ gain;\ Too\ high\ ki\ →\ overshoot\ or\ instability\ due\ to\ accumulated\ error}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00026}00026\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ kd\ is\ derivative\ gain;\ smoother,\ more\ stable\ reaction}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00027}00027\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a04e63c5c5645011710ecec980daa5974}{pid\_pan}}\ =\ PIDController(kp=00.8,\ ki=0.25,\ kd=0.09,\ output\_limits=(-\/100,\ 100))}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00028}00028\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aed91306c0fd38e3137ce83a268184179}{pid\_tilt}}\ =\ PIDController(kp=0.65,\ ki=0.25,\ kd=0.00,\ output\_limits=(-\/10,\ 10))}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00031}00031\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ AGC\ tracking\ (min/max\ observed)}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00032}00032\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_af5cdeada563c8952a6cb40926c406469}{pid\_pan\_minmax}}\ =\ \{\textcolor{stringliteral}{'kp'}:\ float(\textcolor{stringliteral}{'inf'}),\ \textcolor{stringliteral}{'ki'}:\ float(\textcolor{stringliteral}{'inf'}),\ \textcolor{stringliteral}{'kd'}:\ float(\textcolor{stringliteral}{'inf'})\}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00033}00033\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ae7c07455ae8494801cb1c2790be294b1}{pid\_pan\_maxmax}}\ =\ \{\textcolor{stringliteral}{'kp'}:\ float(\textcolor{stringliteral}{'-\/inf'}),\ \textcolor{stringliteral}{'ki'}:\ float(\textcolor{stringliteral}{'-\/inf'}),\ \textcolor{stringliteral}{'kd'}:\ float(\textcolor{stringliteral}{'-\/inf'})\}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00034}00034\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_adfce25b599e8ecd5282a2dceabb32447}{pid\_tilt\_minmax}}\ =\ \{\textcolor{stringliteral}{'kp'}:\ float(\textcolor{stringliteral}{'inf'}),\ \textcolor{stringliteral}{'ki'}:\ float(\textcolor{stringliteral}{'inf'}),\ \textcolor{stringliteral}{'kd'}:\ float(\textcolor{stringliteral}{'inf'})\}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00035}00035\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a564e3368e877159bb700172df1f92f21}{pid\_tilt\_maxmax}}\ =\ \{\textcolor{stringliteral}{'kp'}:\ float(\textcolor{stringliteral}{'-\/inf'}),\ \textcolor{stringliteral}{'ki'}:\ float(\textcolor{stringliteral}{'-\/inf'}),\ \textcolor{stringliteral}{'kd'}:\ float(\textcolor{stringliteral}{'-\/inf'})\}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00037}00037\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a617b2ed150a7c5fd2bb33bb697ddf48e}{pan\_speed\_min}}\ =\ float(\textcolor{stringliteral}{'inf'})}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00038}00038\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ab749995c23ba0a40a7099d35546fbb3d}{pan\_speed\_max}}\ =\ float(\textcolor{stringliteral}{'-\/inf'})}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00039}00039\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4a1ae126864639d8b9a58f6102e965a2}{pan\_accel\_min}}\ =\ float(\textcolor{stringliteral}{'inf'})}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00040}00040\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a80c97a2d64551b70332313758d6d6179}{pan\_accel\_max}}\ =\ float(\textcolor{stringliteral}{'-\/inf'})}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00042}00042\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a12f3c35efc341d4630fe4296a3632d7f}{tilt\_speed\_min}}\ =\ float(\textcolor{stringliteral}{'inf'})}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00043}00043\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7875e85ca0f92b21fbc1521a39b86dd3}{tilt\_speed\_max}}\ =\ float(\textcolor{stringliteral}{'-\/inf'})}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00044}00044\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ace05669145de6874ca058107980911d0}{tilt\_accel\_min}}\ =\ float(\textcolor{stringliteral}{'inf'})}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00045}00045\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a948f17de71225a3575b0263f06b9c71d}{tilt\_accel\_max}}\ =\ float(\textcolor{stringliteral}{'-\/inf'})}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00046}00046\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a72c666e434848e604fd6c8131e355d39}{last\_time}}\ =\ time.time()}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00048}00048\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a5c06f6597f7763d20070feb8609bfbfd}{pan\_cmd}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00049}00049\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ae9803efdab77098c2c93fe54874b8654}{tilt\_cmd}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00051}00051\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aa19295828931e3de5510b3ced1f39569}{debug}}\ =\ \{}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00052}00052\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'pan\_cmd'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00053}00053\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'pan\_act'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00054}00054\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'pan\_error'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00055}00055\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'pan\_velocity'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00056}00056\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'tilt\_cmd'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00057}00057\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'tilt\_act'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00058}00058\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'tilt\_error'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00059}00059\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'tilt\_velocity'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00060}00060\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'speed\_pan'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00061}00061\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'accel\_pan'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00062}00062\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'min\_speed\_pan'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'max\_speed\_pan'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00064}00064\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'min\_accel\_pan'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00065}00065\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'max\_accel\_pan'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00067}00067\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'speed\_tilt'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00068}00068\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'accel\_tilt'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'min\_speed\_tilt'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00070}00070\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'max\_speed\_tilt'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00071}00071\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'min\_accel\_tilt'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00072}00072\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'max\_accel\_tilt'}:\ 0,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00073}00073\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00074}00074\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ threaded\ control\ loop}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00075}00075\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a68abf5efaf3dd15b695b01c7f6dced5f}{offset\_x}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00076}00076\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_afbcae46d43765ff4debd5c304a833f31}{offset\_y}}\ =\ 0}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00077}00077\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7045c379d4b3b201a3c47d25838dbb29}{tracking\_active}}\ =\ \textcolor{keyword}{False}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00078}00078\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a0393d7ffdcc612b3e11e44b9536d8539}{control\_thread}}\ =\ threading.Thread(target=self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_acf83e9317cf13010fb9141058f17cc04}{\_control\_loop}},\ daemon=\textcolor{keyword}{True})}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00079}00079\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a0393d7ffdcc612b3e11e44b9536d8539}{control\_thread}}.start()}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00080}00080\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4bbcdac6cac069a17177940ee6e2ffe2}{offset\_lock}}\ =\ threading.Lock()}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00082}00082\ \ \ \ \ \textcolor{keyword}{def\ }set\_offset(self,\ offset\_x,\ offset\_y):}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00083}00083\ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4bbcdac6cac069a17177940ee6e2ffe2}{offset\_lock}}:}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00084}00084\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a68abf5efaf3dd15b695b01c7f6dced5f}{offset\_x}}\ =\ offset\_x}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00085}00085\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_afbcae46d43765ff4debd5c304a833f31}{offset\_y}}\ =\ offset\_y}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00086}00086\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a5c06f6597f7763d20070feb8609bfbfd}{pan\_cmd}},\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ae9803efdab77098c2c93fe54874b8654}{tilt\_cmd}}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00087}00087\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00088}00088\ \ \ \ \ \textcolor{keyword}{def\ }\_update(self):}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00089}00089\ \ \ \ \ \ \ \ \ now\ =\ time.time()}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00090}00090\ \ \ \ \ \ \ \ \ dt\ =\ now\ -\/\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a72c666e434848e604fd6c8131e355d39}{last\_time}}\ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a72c666e434848e604fd6c8131e355d39}{last\_time}}\ \textcolor{keywordflow}{else}\ 1e-\/2}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00091}00091\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a72c666e434848e604fd6c8131e355d39}{last\_time}}\ =\ now}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00092}00092\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00093}00093\ \ \ \ \ \ \ \ \ \textcolor{keyword}{with}\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4bbcdac6cac069a17177940ee6e2ffe2}{offset\_lock}}:}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00094}00094\ \ \ \ \ \ \ \ \ \ \ \ \ current\_offset\_x\ =\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a68abf5efaf3dd15b695b01c7f6dced5f}{offset\_x}}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00095}00095\ \ \ \ \ \ \ \ \ \ \ \ \ current\_offset\_y\ =\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_afbcae46d43765ff4debd5c304a833f31}{offset\_y}}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00097}00097\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Convert\ offset\ to\ angle}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00098}00098\ \ \ \ \ \ \ \ \ error\_angle\_pan\ =\ current\_offset\_x\ *\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a9a07e4ee3de9f5c8e0c6eb3ec67397f8}{deg\_per\_pixel\_x}}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00099}00099\ \ \ \ \ \ \ \ \ error\_angle\_tilt\ =\ current\_offset\_y\ *\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a362c10bb888abaa56c86f70e1db207b1}{deg\_per\_pixel\_y}}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00100}00100\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00101}00101\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Kalman\ AGC\ per\ axis\ (now\ neatly\ encapsulated)}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00102}00102\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4c2f1c571dabbf8133a3c7966d232a05}{kf\_pan}}.adapt\_gain(error\_angle\_pan,\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4c2f1c571dabbf8133a3c7966d232a05}{kf\_pan}}.get\_state()[1])}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00103}00103\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a882dc5e49592242ed04209df97c77739}{kf\_tilt}}.adapt\_gain(error\_angle\_tilt,\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a882dc5e49592242ed04209df97c77739}{kf\_tilt}}.get\_state()[1])}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00104}00104\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00105}00105\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00106}00106\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Update\ Kalman\ Filters}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00107}00107\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4c2f1c571dabbf8133a3c7966d232a05}{kf\_pan}}.update(error\_angle\_pan)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00108}00108\ \ \ \ \ \ \ \ \ pred\_pan\ =\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4c2f1c571dabbf8133a3c7966d232a05}{kf\_pan}}.predict()}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00110}00110\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a882dc5e49592242ed04209df97c77739}{kf\_tilt}}.update(error\_angle\_tilt)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00111}00111\ \ \ \ \ \ \ \ \ pred\_tilt\ =\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a882dc5e49592242ed04209df97c77739}{kf\_tilt}}.predict()}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00112}00112\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00113}00113\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Pan\ AGC}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00114}00114\ \ \ \ \ \ \ \ \ kp,\ ki,\ kd\ =\ PIDController.adapt\_gain(error\_angle\_pan,\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4c2f1c571dabbf8133a3c7966d232a05}{kf\_pan}}.get\_state()[1])}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00115}00115\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a04e63c5c5645011710ecec980daa5974}{pid\_pan}}.kp\ =\ kp}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00116}00116\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a04e63c5c5645011710ecec980daa5974}{pid\_pan}}.ki\ =\ ki}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00117}00117\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a04e63c5c5645011710ecec980daa5974}{pid\_pan}}.kd\ =\ kd}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00118}00118\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00119}00119\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Tilt\ AGC}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00120}00120\ \ \ \ \ \ \ \ \ kp,\ ki,\ kd\ =\ PIDController.adapt\_gain(error\_angle\_tilt,\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a882dc5e49592242ed04209df97c77739}{kf\_tilt}}.get\_state()[1])}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00121}00121\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aed91306c0fd38e3137ce83a268184179}{pid\_tilt}}.kp\ =\ kp}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00122}00122\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aed91306c0fd38e3137ce83a268184179}{pid\_tilt}}.ki\ =\ ki}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00123}00123\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aed91306c0fd38e3137ce83a268184179}{pid\_tilt}}.kd\ =\ kd}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00124}00124\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00125}00125\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ PAN\ min/max}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00126}00126\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_af5cdeada563c8952a6cb40926c406469}{pid\_pan\_minmax}}[\textcolor{stringliteral}{'kp'}]\ =\ min(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_af5cdeada563c8952a6cb40926c406469}{pid\_pan\_minmax}}[\textcolor{stringliteral}{'kp'}],\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a04e63c5c5645011710ecec980daa5974}{pid\_pan}}.kp)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00127}00127\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ae7c07455ae8494801cb1c2790be294b1}{pid\_pan\_maxmax}}[\textcolor{stringliteral}{'kp'}]\ =\ max(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ae7c07455ae8494801cb1c2790be294b1}{pid\_pan\_maxmax}}[\textcolor{stringliteral}{'kp'}],\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a04e63c5c5645011710ecec980daa5974}{pid\_pan}}.kp)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00128}00128\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_af5cdeada563c8952a6cb40926c406469}{pid\_pan\_minmax}}[\textcolor{stringliteral}{'ki'}]\ =\ min(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_af5cdeada563c8952a6cb40926c406469}{pid\_pan\_minmax}}[\textcolor{stringliteral}{'ki'}],\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a04e63c5c5645011710ecec980daa5974}{pid\_pan}}.ki)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00129}00129\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ae7c07455ae8494801cb1c2790be294b1}{pid\_pan\_maxmax}}[\textcolor{stringliteral}{'ki'}]\ =\ max(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ae7c07455ae8494801cb1c2790be294b1}{pid\_pan\_maxmax}}[\textcolor{stringliteral}{'ki'}],\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a04e63c5c5645011710ecec980daa5974}{pid\_pan}}.ki)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00130}00130\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_af5cdeada563c8952a6cb40926c406469}{pid\_pan\_minmax}}[\textcolor{stringliteral}{'kd'}]\ =\ min(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_af5cdeada563c8952a6cb40926c406469}{pid\_pan\_minmax}}[\textcolor{stringliteral}{'kd'}],\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a04e63c5c5645011710ecec980daa5974}{pid\_pan}}.kd)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00131}00131\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ae7c07455ae8494801cb1c2790be294b1}{pid\_pan\_maxmax}}[\textcolor{stringliteral}{'kd'}]\ =\ max(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ae7c07455ae8494801cb1c2790be294b1}{pid\_pan\_maxmax}}[\textcolor{stringliteral}{'kd'}],\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a04e63c5c5645011710ecec980daa5974}{pid\_pan}}.kd)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00132}00132\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00133}00133\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ TILT\ min/max}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00134}00134\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_adfce25b599e8ecd5282a2dceabb32447}{pid\_tilt\_minmax}}[\textcolor{stringliteral}{'kp'}]\ =\ min(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_adfce25b599e8ecd5282a2dceabb32447}{pid\_tilt\_minmax}}[\textcolor{stringliteral}{'kp'}],\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aed91306c0fd38e3137ce83a268184179}{pid\_tilt}}.kp)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00135}00135\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a564e3368e877159bb700172df1f92f21}{pid\_tilt\_maxmax}}[\textcolor{stringliteral}{'kp'}]\ =\ max(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a564e3368e877159bb700172df1f92f21}{pid\_tilt\_maxmax}}[\textcolor{stringliteral}{'kp'}],\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aed91306c0fd38e3137ce83a268184179}{pid\_tilt}}.kp)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00136}00136\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_adfce25b599e8ecd5282a2dceabb32447}{pid\_tilt\_minmax}}[\textcolor{stringliteral}{'ki'}]\ =\ min(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_adfce25b599e8ecd5282a2dceabb32447}{pid\_tilt\_minmax}}[\textcolor{stringliteral}{'ki'}],\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aed91306c0fd38e3137ce83a268184179}{pid\_tilt}}.ki)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00137}00137\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a564e3368e877159bb700172df1f92f21}{pid\_tilt\_maxmax}}[\textcolor{stringliteral}{'ki'}]\ =\ max(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a564e3368e877159bb700172df1f92f21}{pid\_tilt\_maxmax}}[\textcolor{stringliteral}{'ki'}],\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aed91306c0fd38e3137ce83a268184179}{pid\_tilt}}.ki)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00138}00138\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_adfce25b599e8ecd5282a2dceabb32447}{pid\_tilt\_minmax}}[\textcolor{stringliteral}{'kd'}]\ =\ min(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_adfce25b599e8ecd5282a2dceabb32447}{pid\_tilt\_minmax}}[\textcolor{stringliteral}{'kd'}],\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aed91306c0fd38e3137ce83a268184179}{pid\_tilt}}.kd)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00139}00139\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a564e3368e877159bb700172df1f92f21}{pid\_tilt\_maxmax}}[\textcolor{stringliteral}{'kd'}]\ =\ max(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a564e3368e877159bb700172df1f92f21}{pid\_tilt\_maxmax}}[\textcolor{stringliteral}{'kd'}],\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aed91306c0fd38e3137ce83a268184179}{pid\_tilt}}.kd)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00140}00140\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00141}00141\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00142}00142\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00143}00143\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00144}00144\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Compute\ PID\ control}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00145}00145\ \ \ \ \ \ \ \ \ pan\_correction\ =\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a04e63c5c5645011710ecec980daa5974}{pid\_pan}}.compute(pred\_pan,\ dt)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00146}00146\ \ \ \ \ \ \ \ \ tilt\_correction\ =\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aed91306c0fd38e3137ce83a268184179}{pid\_tilt}}.compute(pred\_tilt,\ dt)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00147}00147\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00148}00148\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Get\ current\ angles\ from\ feedback}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00149}00149\ \ \ \ \ \ \ \ \ pan\_angle\_now\ =\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.pan\_angle\_deg\ \textcolor{keywordflow}{or}\ (self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.MIN\_ANGLE\_PAN\ +\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.MAX\_ANGLE\_PAN)\ /\ 2}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00150}00150\ \ \ \ \ \ \ \ \ tilt\_angle\_now\ =\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.tilt\_angle\_deg\ \textcolor{keywordflow}{or}\ (self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.MIN\_ANGLE\_TILT\ +\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.MAX\_ANGLE\_TILT)\ /\ 2}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00151}00151\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00152}00152\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Target\ angles}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00153}00153\ \ \ \ \ \ \ \ \ target\_pan\ =\ np.clip(pan\_angle\_now\ +\ pan\_correction,\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.MIN\_ANGLE\_PAN,\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.MAX\_ANGLE\_PAN)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00154}00154\ \ \ \ \ \ \ \ \ target\_tilt\ =\ np.clip(tilt\_angle\_now\ -\/\ tilt\_correction,\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.MIN\_ANGLE\_TILT,\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.MAX\_ANGLE\_TILT)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00155}00155\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00156}00156\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Apply\ drive\ parameters}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00157}00157\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00158}00158\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ PAN}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00159}00159\ \ \ \ \ \ \ \ \ pan\_speed\ =\ int(min(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.BASE\_SPEED\ +\ 100\ *\ abs(pan\_correction),\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.MAX\_SPEED))}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00160}00160\ \ \ \ \ \ \ \ \ pan\_accel\ =\ int(min(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.BASE\_ACCEL\ +\ 50\ *\ abs(pan\_correction),\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.MAX\_ACCEL))}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00161}00161\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00162}00162\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00163}00163\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00164}00164\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00165}00165\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00166}00166\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a617b2ed150a7c5fd2bb33bb697ddf48e}{pan\_speed\_min}}\ =\ min(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a617b2ed150a7c5fd2bb33bb697ddf48e}{pan\_speed\_min}},\ pan\_speed)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00167}00167\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ab749995c23ba0a40a7099d35546fbb3d}{pan\_speed\_max}}\ =\ max(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ab749995c23ba0a40a7099d35546fbb3d}{pan\_speed\_max}},\ pan\_speed)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00168}00168\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4a1ae126864639d8b9a58f6102e965a2}{pan\_accel\_min}}\ =\ min(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4a1ae126864639d8b9a58f6102e965a2}{pan\_accel\_min}},\ pan\_accel)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00169}00169\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a80c97a2d64551b70332313758d6d6179}{pan\_accel\_max}}\ =\ max(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a80c97a2d64551b70332313758d6d6179}{pan\_accel\_max}},\ pan\_accel)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00170}00170\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00171}00171\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ TILT}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00172}00172\ \ \ \ \ \ \ \ \ tilt\_speed\ =\ int(min(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.BASE\_SPEED\ +\ 60\ *\ abs(tilt\_correction),\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.MAX\_SPEED))}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00173}00173\ \ \ \ \ \ \ \ \ tilt\_accel\ =\ int(min(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.BASE\_ACCEL\ +\ 30\ *\ abs(tilt\_correction),\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.MAX\_ACCEL))}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00174}00174\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00175}00175\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a12f3c35efc341d4630fe4296a3632d7f}{tilt\_speed\_min}}\ =\ min(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a12f3c35efc341d4630fe4296a3632d7f}{tilt\_speed\_min}},\ tilt\_speed)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00176}00176\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7875e85ca0f92b21fbc1521a39b86dd3}{tilt\_speed\_max}}\ =\ max(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7875e85ca0f92b21fbc1521a39b86dd3}{tilt\_speed\_max}},\ tilt\_speed)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00177}00177\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ace05669145de6874ca058107980911d0}{tilt\_accel\_min}}\ =\ min(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ace05669145de6874ca058107980911d0}{tilt\_accel\_min}},\ tilt\_accel)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00178}00178\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a948f17de71225a3575b0263f06b9c71d}{tilt\_accel\_max}}\ =\ max(self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a948f17de71225a3575b0263f06b9c71d}{tilt\_accel\_max}},\ tilt\_accel)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00179}00179\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00180}00180\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00181}00181\ \ \ \ \ \ \ \ \ \textcolor{comment}{\#\ Apply\ to\ controller}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00182}00182\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.pan\_speed\ =\ pan\_speed}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00183}00183\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.pan\_accel\ =\ pan\_accel}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00184}00184\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.tilt\_speed\ =\ tilt\_speed}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00185}00185\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.tilt\_accel\ =\ tilt\_accel}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00186}00186\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00187}00187\ \ \ \ \ \ \ \ \ angle\_threshold\ =\ 360/4095\ \ \textcolor{comment}{\#\ degrees}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00188}00188\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00189}00189\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00190}00190\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ abs(target\_pan\ -\/\ pan\_angle\_now)\ >\ angle\_threshold:}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00191}00191\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.send\_command(target\_pan,\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.PAN\_ID)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00192}00192\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00193}00193\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[SERVO]\ Pan\ in\ deadzone."{}})}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00194}00194\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00195}00195\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ abs(target\_tilt\ -\/\ tilt\_angle\_now)\ >\ angle\_threshold:}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00196}00196\ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.send\_command(target\_tilt,\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7d5efcfa3077c2edaf70969a86bc4e68}{servo}}.TILT\_ID)}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00197}00197\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}:}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00198}00198\ \ \ \ \ \ \ \ \ \ \ \ \ print(\textcolor{stringliteral}{"{}[SERVO]\ Tilt\ in\ deadzone."{}})}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00199}00199\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00200}00200\ \ \ \ \ \ \ \ \ pan\_velocity\ =\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4c2f1c571dabbf8133a3c7966d232a05}{kf\_pan}}.get\_state()[1]\ \ \textcolor{comment}{\#\ degrees/sec}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00201}00201\ \ \ \ \ \ \ \ \ tilt\_velocity\ =\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a882dc5e49592242ed04209df97c77739}{kf\_tilt}}.get\_state()[1]}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00202}00202\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00203}00203\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00204}00204\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aa19295828931e3de5510b3ced1f39569}{debug}}\ =\ \{}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00205}00205\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'pan\_cmd'}:\ target\_pan,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00206}00206\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'pan\_act'}:\ pan\_angle\_now,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00207}00207\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'pan\_error'}:\ pred\_pan,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00208}00208\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'pan\_velocity'}:\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4c2f1c571dabbf8133a3c7966d232a05}{kf\_pan}}.get\_state()[1],}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00209}00209\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'tilt\_cmd'}:\ target\_tilt,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00210}00210\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'tilt\_act'}:\ tilt\_angle\_now,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00211}00211\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'tilt\_error'}:\ pred\_tilt,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00212}00212\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'tilt\_velocity'}:\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a882dc5e49592242ed04209df97c77739}{kf\_tilt}}.get\_state()[1],}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00213}00213\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'speed\_pan'}:\ pan\_speed,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00214}00214\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'accel\_pan'}:\ pan\_accel,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00215}00215\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'min\_speed\_pan'}:\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a617b2ed150a7c5fd2bb33bb697ddf48e}{pan\_speed\_min}},}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00216}00216\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'max\_speed\_pan'}:\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ab749995c23ba0a40a7099d35546fbb3d}{pan\_speed\_max}},}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00217}00217\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'min\_accel\_pan'}:\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4a1ae126864639d8b9a58f6102e965a2}{pan\_accel\_min}},}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00218}00218\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'max\_accel\_pan'}:\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a80c97a2d64551b70332313758d6d6179}{pan\_accel\_max}},}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00219}00219\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00220}00220\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'speed\_tilt'}:\ tilt\_speed,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00221}00221\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'accel\_tilt'}:\ tilt\_accel,}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00222}00222\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'min\_speed\_tilt'}:\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a12f3c35efc341d4630fe4296a3632d7f}{tilt\_speed\_min}},}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00223}00223\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'max\_speed\_tilt'}:\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7875e85ca0f92b21fbc1521a39b86dd3}{tilt\_speed\_max}},}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00224}00224\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'min\_accel\_tilt'}:\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ace05669145de6874ca058107980911d0}{tilt\_accel\_min}},}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00225}00225\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{'max\_accel\_tilt'}:\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a948f17de71225a3575b0263f06b9c71d}{tilt\_accel\_max}},}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00226}00226\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00227}00227\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a5c06f6597f7763d20070feb8609bfbfd}{pan\_cmd}}\ =\ target\_pan}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00228}00228\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_ae9803efdab77098c2c93fe54874b8654}{tilt\_cmd}}\ =\ target\_tilt}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00229}00229\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ target\_pan,\ target\_tilt}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00230}00230\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00231}00231\ \ \ \ \ \textcolor{keyword}{def\ }reset(self):}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00232}00232\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a4c2f1c571dabbf8133a3c7966d232a05}{kf\_pan}}\ =\ KalmanFilter1D()}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00233}00233\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a882dc5e49592242ed04209df97c77739}{kf\_tilt}}\ =\ KalmanFilter1D()}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00234}00234\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a04e63c5c5645011710ecec980daa5974}{pid\_pan}}.reset()}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00235}00235\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aed91306c0fd38e3137ce83a268184179}{pid\_tilt}}.reset()}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00236}00236\ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a72c666e434848e604fd6c8131e355d39}{last\_time}}\ =\ time.time()}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00237}00237\ }
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00238}00238\ \ \ \ \ \textcolor{keyword}{def\ }\_control\_loop(self):}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00239}00239\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ \textcolor{keyword}{True}:}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00240}00240\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_a7045c379d4b3b201a3c47d25838dbb29}{tracking\_active}}:}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00241}00241\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ self.\mbox{\hyperlink{classmount__controller_1_1_mount_controller_aea42b2a595a4b8c8640e4af05fe6c69a}{\_update}}()}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00242}00242\ \ \ \ \ \ \ \ \ \ \ \ \ time.sleep(0.001)\ \ \textcolor{comment}{\#\ 100\ Hz}}
+\DoxyCodeLine{\Hypertarget{mount__controller_8py_source_l00243}00243\ }
+
+\end{DoxyCode}

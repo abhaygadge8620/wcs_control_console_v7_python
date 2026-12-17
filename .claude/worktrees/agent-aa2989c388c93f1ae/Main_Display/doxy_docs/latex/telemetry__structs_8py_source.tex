@@ -1,0 +1,53 @@
+\doxysection{telemetry\+\_\+structs.\+py}
+\hypertarget{telemetry__structs_8py_source}{}\label{telemetry__structs_8py_source}\index{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/telemetry\_structs.py@{D:/Organised/Development/Python/BouncingBallGenerator/UI Project/modules/telemetry\_structs.py}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00001}00001\ \textcolor{keyword}{from}\ dataclasses\ \textcolor{keyword}{import}\ dataclass}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00002}00002\ \textcolor{keyword}{from}\ typing\ \textcolor{keyword}{import}\ Literal}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00004}00004\ \textcolor{preprocessor}{@dataclass}}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00005}\mbox{\hyperlink{classtelemetry__structs_1_1_telemetry_data}{00005}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classtelemetry__structs_1_1_telemetry_data}{TelemetryData}}:}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00006}00006\ \ \ \ \ telemetry\_version:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00008}00008\ \ \ \ \ lrf\_range\_m:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00010}00010\ \ \ \ \ thermal\_reticle\_x:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00011}00011\ \ \ \ \ thermal\_reticle\_y:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00012}00012\ \ \ \ \ thermal\_fov\_index:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00013}00013\ \ \ \ \ thermal\_fov\_deg:\ float}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00014}00014\ \ \ \ \ thermal\_nuc\_cap:\ bool}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00016}00016\ \ \ \ \ day\_reticle\_x:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00017}00017\ \ \ \ \ day\_reticle\_y:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00018}00018\ \ \ \ \ day\_fov\_index:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00019}00019\ \ \ \ \ day\_fov\_deg:\ float}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00021}00021\ \ \ \ \ tracker\_enabled:\ bool}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00022}00022\ \ \ \ \ tracker\_x:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00023}00023\ \ \ \ \ tracker\_y:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00024}00024\ \ \ \ \ tracker\_width:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00025}00025\ \ \ \ \ tracker\_height:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00026}00026\ \ \ \ \ tracker\_pan\_error:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00027}00027\ \ \ \ \ tracker\_tilt\_error:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00029}00029\ \ \ \ \ system\_temp\_c:\ float}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00031}00031\ \ \ \ \ gps\_latitude:\ float}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00032}00032\ \ \ \ \ gps\_lat\_dir:\ Literal[\textcolor{stringliteral}{"{}N"{}},\ \textcolor{stringliteral}{"{}S"{}}]}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00033}00033\ \ \ \ \ gps\_longitude:\ float}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00034}00034\ \ \ \ \ gps\_long\_dir:\ Literal[\textcolor{stringliteral}{"{}E"{}},\ \textcolor{stringliteral}{"{}W"{}}]}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00035}00035\ \ \ \ \ gps\_altitude\_m:\ float}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00036}00036\ \ \ \ \ gps\_satellites:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00037}00037\ \ \ \ \ gps\_quality:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00039}00039\ \ \ \ \ power\_day\_cam:\ Literal[\textcolor{stringliteral}{"{}ON"{}},\ \textcolor{stringliteral}{"{}OFF"{}}]}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00040}00040\ \ \ \ \ power\_thermal\_cam:\ Literal[\textcolor{stringliteral}{"{}ON"{}},\ \textcolor{stringliteral}{"{}OFF"{}}]}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00041}00041\ \ \ \ \ power\_plcb:\ Literal[\textcolor{stringliteral}{"{}ON"{}},\ \textcolor{stringliteral}{"{}OFF"{}}]}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00042}00042\ \ \ \ \ power\_lrf:\ Literal[\textcolor{stringliteral}{"{}ON"{}},\ \textcolor{stringliteral}{"{}OFF"{}}]}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00043}00043\ \ \ \ \ total\_power\_w:\ int}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00045}\mbox{\hyperlink{classtelemetry__structs_1_1_telemetry_data_a2dace73d9e58afc8f814cf6839e6b063}{00045}}\ \ \ \ \ \textcolor{keyword}{def\ }\mbox{\hyperlink{classtelemetry__structs_1_1_telemetry_data_a2dace73d9e58afc8f814cf6839e6b063}{as\_dict}}(self):}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00046}00046\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}"{}"{}\ Convert\ to\ JSON-\/serializable\ dictionary.\ "{}"{}"{}}}
+\DoxyCodeLine{\Hypertarget{telemetry__structs_8py_source_l00047}00047\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ self.\_\_dict\_\_}
+
+\end{DoxyCode}
